@@ -1,7 +1,7 @@
 {
   "status": "public-finetuned",
-  "vocabulary": "four",
   "weights_sha256": "b2c720c7452e4131b60f088743f5d41aaade129640b35aa7eb3a5988cc2f2525",
+  "vocabulary": "four",
   "settings": {
     "confidence": 0.45,
     "score_floor": 0.001,
@@ -23,6 +23,5 @@
     "refiner_classes": [
       "apple"
     ]
-  },
-  "selection": "Conservative 0.9 unknown-class rejection, no class relabeling; checked on development only."
+  }
 }
