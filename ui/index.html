@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>СчётФрукт</title>
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-inner"><a class="brand" href="/"><span class="mark" aria-hidden="true">●</span>СчётФрукт</a><span id="model" class="model"></span></div>
+  </header>
+  <main class="wrap">
+    <h1>Фрукты на фото</h1>
+    <div class="layout">
+      <section class="card scene" aria-labelledby="scene-title">
+        <div class="card-top"><h2 id="scene-title">Распознавание</h2><button id="show-boxes" class="small secondary" type="button" hidden aria-pressed="true">Скрыть рамки</button></div>
+        <div id="drop-zone" class="stage">
+          <div id="empty" class="empty">
+            <div class="frame-icon" aria-hidden="true">+</div>
+            <h3>Перетащите фотографию</h3>
+            <p>JPEG или PNG, до 16 МБ</p>
+            <button id="choose" class="primary" type="button">Выбрать фото</button>
+          </div>
+          <div id="image-frame" class="image-frame" hidden>
+            <img id="photo" alt="Фотография сцены">
+            <div id="boxes" class="overlay" aria-hidden="true"></div>
+          </div>
+        </div>
+        <input id="upload" type="file" accept="image/jpeg,image/png,.jpeg,.jpg,.png" hidden>
+        <div class="scene-footer">
+          <div class="scene-meta"><strong id="image-name">Фото ещё не загружено</strong><span id="image-info"></span></div>
+          <div class="actions"><button id="replace" class="secondary" type="button" hidden>Другое фото</button><button id="save" class="primary" type="button" disabled>Сохранить</button></div>
+        </div>
+        <p id="status" class="status" role="status" aria-live="polite" hidden></p>
+      </section>
+      <aside class="card summary" aria-labelledby="summary-title">
+        <div class="card-top"><h2 id="summary-title">Результат</h2></div>
+        <div class="total"><span>Найдено объектов</span><strong id="total">—</strong></div>
+        <ul class="counts" id="counts"></ul>
+        <div class="details" id="details" hidden><details><summary>Объекты и уверенность</summary><ol id="objects"></ol></details></div>
+        <p id="threshold" class="hint" hidden></p>
+      </aside>
+    </div>
+    <section class="card history" aria-labelledby="history-title">
+      <div class="card-top">
+        <h2 id="history-title">История</h2>
+        <div class="actions exports" aria-label="Экспорт истории">
+          <label for="format">Формат</label><select id="format"><option value="csv">CSV</option><option value="json">JSON</option></select>
+          <button id="export-one" class="secondary small" disabled>Выбранная запись</button>
+          <button id="export-all" class="secondary small" disabled>Вся история</button>
+        </div>
+      </div>
+      <p class="history-empty" id="history-empty">Здесь появятся сохранённые фотографии.</p>
+      <ul class="history-list" id="history-list" hidden></ul>
+    </section>
+  </main>
+</body>
+</html>

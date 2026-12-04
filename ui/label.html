@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Разметка СчётФрукт</title>
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/label.js"></script>
+</head>
+<body>
+  <header class="top"><div class="wrap top-inner"><strong class="brand">СчётФрукт</strong><span id="progress" class="model"></span></div></header>
+  <main class="wrap">
+    <h1>Разметка фото</h1>
+    <div class="layout">
+      <section class="card scene">
+        <div class="card-top"><h2 id="filename">Загрузка</h2></div>
+        <div class="stage">
+          <div class="image-frame labeling" id="frame" hidden><img id="image" alt="Фото для разметки" draggable="false"><div class="overlay" id="boxes"></div></div>
+        </div>
+        <div class="scene-footer">
+          <div class="actions"><button class="secondary" id="previous">Предыдущее</button><button class="secondary" id="next">Следующее</button></div>
+          <button class="primary" id="save">Сохранить и далее</button>
+        </div>
+        <p id="status" class="status" role="status" hidden></p>
+      </section>
+      <aside class="card summary">
+        <div class="card-top"><h2>Класс новой рамки</h2></div>
+        <div class="label-controls" id="classes"></div>
+        <p class="hint">Проведите рамку мышью по крайним видимым точкам фрукта.</p>
+        <p class="hint">Пустое фото сохраните с нулём рамок.</p>
+        <h2 class="details" id="count">0 рамок</h2>
+        <ol class="label-controls" id="list"></ol>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>

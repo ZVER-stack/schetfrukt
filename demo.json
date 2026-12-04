@@ -1,0 +1,6 @@
+{
+  "status": "public-pretrained-demo",
+  "vocabulary": "open-images",
+  "weights_sha256": "21ffa3718c577ac23e708e4c0544c49a20682efa03914d5f816166b54e8fd3fe",
+  "settings": {"confidence": 0.25, "score_floor": 0.001, "nms_iou": 0.6, "image_size": 640, "max_det": 100}
+}
