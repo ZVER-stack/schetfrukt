@@ -1,0 +1,44 @@
+test_coordinates_and_truncated_crop_edges (test_detection_views.ViewTests.test_coordinates_and_truncated_crop_edges) ... ok
+test_merge_removes_same_instance_but_retains_neighbors_and_other_classes (test_detection_views.ViewTests.test_merge_removes_same_instance_but_retains_neighbors_and_other_classes) ... ok
+test_overlap_preserves_multiple_instances_seen_in_one_view (test_detection_views.ViewTests.test_overlap_preserves_multiple_instances_seen_in_one_view) ... ok
+test_views_cover_boundaries_and_have_bounded_cost (test_detection_views.ViewTests.test_views_cover_boundaries_and_have_bounded_cost) ... ok
+test_same_weights_new_settings_preserve_old_result_and_expose_new_signature (test_model_settings.ModelSettingsHistoryTests.test_same_weights_new_settings_preserve_old_result_and_expose_new_signature) ... 127.0.0.1 - - [04/Dec/2026 23:39:35] "POST /api/detect HTTP/1.1" 201 -
+127.0.0.1 - - [04/Dec/2026 23:39:35] "POST /api/scenes/6cc11f9204c6449b976ef6368d87622c HTTP/1.1" 201 -
+127.0.0.1 - - [04/Dec/2026 23:39:35] "GET /api/status HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 23:39:36] "GET /api/status HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 23:39:36] "GET /api/scenes/6cc11f9204c6449b976ef6368d87622c HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 23:39:36] "GET /api/export?format=csv HTTP/1.1" 200 -
+ok
+test_invalid_upload_and_unrelated_origin (test_project.AppTests.test_invalid_upload_and_unrelated_origin) ... 127.0.0.1 - - [04/Dec/2026 23:39:36] "POST /api/detect HTTP/1.1" 400 -
+127.0.0.1 - - [04/Dec/2026 23:39:36] "POST /api/detect HTTP/1.1" 403 -
+ok
+test_jpeg_and_png_then_save_reopen_export (test_project.AppTests.test_jpeg_and_png_then_save_reopen_export) ... 127.0.0.1 - - [04/Dec/2026 23:39:37] "POST /api/detect HTTP/1.1" 201 -
+127.0.0.1 - - [04/Dec/2026 23:39:37] "POST /api/detect HTTP/1.1" 201 -
+127.0.0.1 - - [04/Dec/2026 23:39:37] "GET /api/history HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 23:39:37] "POST /api/scenes/413a22f4469b4614a068fa99c45159b4 HTTP/1.1" 201 -
+127.0.0.1 - - [04/Dec/2026 23:39:37] "POST /api/scenes/413a22f4469b4614a068fa99c45159b4 HTTP/1.1" 201 -
+127.0.0.1 - - [04/Dec/2026 23:39:37] "GET /api/history HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 23:39:37] "GET /api/scenes/413a22f4469b4614a068fa99c45159b4 HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 23:39:37] "GET /api/scenes/413a22f4469b4614a068fa99c45159b4/photo HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 23:39:37] "GET /api/export?format=json&id=413a22f4469b4614a068fa99c45159b4 HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 23:39:37] "GET /api/export?format=csv HTTP/1.1" 200 -
+ok
+test_editor_saves_a_box_and_a_negative_frame (test_project.DatasetTests.test_editor_saves_a_box_and_a_negative_frame) ... 127.0.0.1 - - [04/Dec/2026 23:39:38] "POST /api/item/0 HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 23:39:38] "POST /api/item/1 HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 23:39:38] "GET /api/item/0 HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 23:39:38] "GET /api/list HTTP/1.1" 200 -
+ok
+test_minima_include_sixty_per_class_overall (test_project.DatasetTests.test_minima_include_sixty_per_class_overall) ... ok
+test_refuses_cross_split_series_and_missing_labels (test_project.DatasetTests.test_refuses_cross_split_series_and_missing_labels) ... ok
+test_coco_perfect_boxes (test_project.MetricTests.test_coco_perfect_boxes) ... ok
+test_duplicate_and_negative_frame_count (test_project.MetricTests.test_duplicate_and_negative_frame_count) ... ok
+test_apple_only_filter_leaves_high_confidence_banana_untouched (test_refinement.CropRefinementTests.test_apple_only_filter_leaves_high_confidence_banana_untouched) ... ok
+test_filter_does_not_merge_nested_individual_fruit_without_relabeling (test_refinement.CropRefinementTests.test_filter_does_not_merge_nested_individual_fruit_without_relabeling) ... ok
+test_rejects_high_score_peach_confusion_without_losing_other_proposals (test_refinement.CropRefinementTests.test_rejects_high_score_peach_confusion_without_losing_other_proposals) ... ok
+test_tiny_low_score_fruit_survives_when_crop_classifier_cannot_process_it (test_refinement.CropRefinementTests.test_tiny_low_score_fruit_survives_when_crop_classifier_cannot_process_it) ... ok
+test_review_excludes_ambiguous_frames_and_does_not_mutate_source (test_robust.ReviewedValidationTests.test_review_excludes_ambiguous_frames_and_does_not_mutate_source) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 3.553s
+
+OK

@@ -24,6 +24,7 @@ let history = [];
 let busy = false;
 let showBoxes = true;
 let activeModelHash = null;
+let activeModelSignature = null;
 
 function status(message, error = false) {
   elements.status.hidden = !message;
@@ -120,8 +121,11 @@ function drawHistory() {
     button.append(name, description);
     button.addEventListener('click', () => {
       draw(record);
-      status(activeModelHash && record.weights_sha256 !== activeModelHash
-        ? 'Сохранён результат предыдущей версии модели. Нажмите «Распознать заново» для новой проверки.'
+      const previousVersion = activeModelSignature
+        ? record.model_signature !== activeModelSignature
+        : activeModelHash && record.weights_sha256 !== activeModelHash;
+      status(previousVersion
+        ? 'Сохранён результат прежней версии или настроек модели. Нажмите «Распознать заново» для новой проверки.'
         : 'Открыта сохранённая сцена.');
       elements['scene-title'].scrollIntoView({block: 'nearest'});
     });
@@ -222,5 +226,6 @@ draw(null);
 request('/api/history').then(records => { history = records; drawHistory(); }).catch(error => status(error.message, true));
 request('/api/status').then(info => {
   activeModelHash = info.weights_sha256;
+  activeModelSignature = info.model_signature;
   elements.model.textContent = info.frozen ? 'Локальная модель · зафиксированные веса' : info.public_weights ? 'YOLO · обучение на открытых фото' : 'Локальная модель';
 }).catch(error => status(error.message, true));

@@ -1,6 +1,6 @@
-> Версия 2: [результаты и ограничения](docs/real-scenes-v2.md). Запуск start.cmd. Сохранённые старые сцены можно обработать кнопкой «Распознать заново».
+> Версия 3: [проверка похожих фруктов, результаты и ограничения](docs/lookalikes-v3.md). Запуск start.cmd. Детектор V2 сохранён, добавлен локальный фильтр ложных яблок. Сохранённые старые сцены можно обработать кнопкой «Распознать заново».
 
-Для коллеги: [скачать данные и продолжить обучение](docs/continue-training.md). [Готовая сборка, данные и контрольные точки](https://github.com/ZVER-stack/schetfrukt/releases/tag/v0.3.0-real-scenes).
+Для коллеги: [продолжить обучение](docs/continue-training.md), [данные и команды следующего этапа](docs/lookalikes-v3.md). [Последняя готовая сборка и эксперимент](https://github.com/ZVER-stack/schetfrukt/releases/tag/v0.3.1-lookalikes); [V2, её данные и контрольные точки](https://github.com/ZVER-stack/schetfrukt/releases/tag/v0.3.0-real-scenes).
 
 # СчётФрукт
 

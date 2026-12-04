@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "weights_sha256": "b2c720c7452e4131b60f088743f5d41aaade129640b35aa7eb3a5988cc2f2525",
+  "checks": [
+    "two local weight files and config hash",
+    "real HTTP same detector with new refinement settings",
+    "peaches false apples 4 -> 0",
+    "sommerbirnen five pears retained",
+    "old saved result and history unchanged",
+    "model signature changes when settings change despite same detector hash"
+  ],
+  "inference_ms": {
+    "peaches_reanalyzed": 522.9,
+    "sommerbirnen": 435.7
+  }
+}

@@ -1,0 +1,344 @@
+{
+  "source": "87 development val only; user cases trained; previous 13-photo test excluded from selection and training but now known regression, not independent test",
+  "candidates": [
+    {
+      "name": "deployed-v2",
+      "path": "C:\\Users\\andre\\Documents\\Codex\\2026-12-04\\new-chat\\work\\fruit_tuning\\round2\\final\\fruit-real-scenes.pt",
+      "sha256": "b2c720c7452e4131b60f088743f5d41aaade129640b35aa7eb3a5988cc2f2525",
+      "val": {
+        "images": 87,
+        "map50": 0.8524010799359578,
+        "map50_95": 0.5039236156973329,
+        "classes": {
+          "apple": {
+            "precision": 0.7894736842105263,
+            "recall": 0.8108108108108109,
+            "f1": 0.8,
+            "gt": 37,
+            "tp": 30,
+            "fp": 8,
+            "fn": 7,
+            "mae": 0.1724137931034483
+          },
+          "banana": {
+            "precision": 0.9361702127659575,
+            "recall": 0.8,
+            "f1": 0.8627450980392157,
+            "gt": 55,
+            "tp": 44,
+            "fp": 3,
+            "fn": 11,
+            "mae": 0.13793103448275862
+          },
+          "pear": {
+            "precision": 0.875,
+            "recall": 0.7777777777777778,
+            "f1": 0.823529411764706,
+            "gt": 9,
+            "tp": 7,
+            "fp": 1,
+            "fn": 2,
+            "mae": 0.034482758620689655
+          },
+          "orange": {
+            "precision": 0.9047619047619048,
+            "recall": 0.8636363636363636,
+            "f1": 0.8837209302325582,
+            "gt": 22,
+            "tp": 19,
+            "fp": 2,
+            "fn": 3,
+            "mae": 0.05747126436781609
+          }
+        },
+        "macro_f1": 0.84249886000912,
+        "count_mae": 0.26436781609195403,
+        "iou": 0.5,
+        "confidence": 0.45,
+        "negative_images": 11,
+        "negative_frames_with_false_positives": 4,
+        "mean_inference_ms": 57.33793103448276
+      }
+    },
+    {
+      "name": "epoch-2",
+      "path": "C:\\Users\\andre\\Documents\\Codex\\2026-12-04\\new-chat\\work\\fruit_tuning\\round2\\round3\\fit\\weights\\epoch1.pt",
+      "sha256": "7d9e9716ff70dd40d6c4db21cddb0651adcb3df1e8c796d7260d4984c9756a93",
+      "val": {
+        "map50": 0.8348636745197578,
+        "map50_95": 0.5358142033229996,
+        "classes": {
+          "apple": {
+            "precision": 0.7714285714285715,
+            "recall": 0.7297297297297297,
+            "f1": 0.75,
+            "gt": 37,
+            "tp": 27,
+            "fp": 8,
+            "fn": 10,
+            "mae": 0.20689655172413793
+          },
+          "banana": {
+            "precision": 0.9574468085106383,
+            "recall": 0.8181818181818182,
+            "f1": 0.8823529411764706,
+            "gt": 55,
+            "tp": 45,
+            "fp": 2,
+            "fn": 10,
+            "mae": 0.11494252873563218
+          },
+          "pear": {
+            "precision": 0.42857142857142855,
+            "recall": 1.0,
+            "f1": 0.6,
+            "gt": 9,
+            "tp": 9,
+            "fp": 12,
+            "fn": 0,
+            "mae": 0.13793103448275862
+          },
+          "orange": {
+            "precision": 0.9285714285714286,
+            "recall": 0.5909090909090909,
+            "f1": 0.7222222222222223,
+            "gt": 22,
+            "tp": 13,
+            "fp": 1,
+            "fn": 9,
+            "mae": 0.09195402298850575
+          }
+        },
+        "macro_f1": 0.7386437908496732,
+        "count_mae": 0.41379310344827586,
+        "iou": 0.5,
+        "confidence": 0.45
+      }
+    },
+    {
+      "name": "epoch-4",
+      "path": "C:\\Users\\andre\\Documents\\Codex\\2026-12-04\\new-chat\\work\\fruit_tuning\\round2\\round3\\fit\\weights\\epoch3.pt",
+      "sha256": "3dffe8b4e5835f6e88ad12ccc4ad961dbdc07872f30f46f811ca1a33fa07106e",
+      "val": {
+        "map50": 0.760822538107303,
+        "map50_95": 0.49353486703849553,
+        "classes": {
+          "apple": {
+            "precision": 0.7307692307692307,
+            "recall": 0.5135135135135135,
+            "f1": 0.6031746031746031,
+            "gt": 37,
+            "tp": 19,
+            "fp": 7,
+            "fn": 18,
+            "mae": 0.28735632183908044
+          },
+          "banana": {
+            "precision": 0.9230769230769231,
+            "recall": 0.6545454545454545,
+            "f1": 0.7659574468085106,
+            "gt": 55,
+            "tp": 36,
+            "fp": 3,
+            "fn": 19,
+            "mae": 0.1839080459770115
+          },
+          "pear": {
+            "precision": 0.8,
+            "recall": 0.8888888888888888,
+            "f1": 0.8421052631578948,
+            "gt": 9,
+            "tp": 8,
+            "fp": 2,
+            "fn": 1,
+            "mae": 0.034482758620689655
+          },
+          "orange": {
+            "precision": 0.9230769230769231,
+            "recall": 0.5454545454545454,
+            "f1": 0.6857142857142856,
+            "gt": 22,
+            "tp": 12,
+            "fp": 1,
+            "fn": 10,
+            "mae": 0.10344827586206896
+          }
+        },
+        "macro_f1": 0.7242378997138236,
+        "count_mae": 0.5402298850574713,
+        "iou": 0.5,
+        "confidence": 0.6
+      }
+    },
+    {
+      "name": "blend-0.25",
+      "path": "C:\\Users\\andre\\Documents\\Codex\\2026-12-04\\new-chat\\work\\fruit_tuning\\round2\\round3\\evaluation\\blend-0.25.pt",
+      "sha256": "1b1ade47125587d5d64b9b5772ac70098360de525e1112ea39d568b951df0529",
+      "val": {
+        "map50": 0.8660821182531547,
+        "map50_95": 0.5296594719616778,
+        "classes": {
+          "apple": {
+            "precision": 0.725,
+            "recall": 0.7837837837837838,
+            "f1": 0.7532467532467533,
+            "gt": 37,
+            "tp": 29,
+            "fp": 11,
+            "fn": 8,
+            "mae": 0.21839080459770116
+          },
+          "banana": {
+            "precision": 0.9361702127659575,
+            "recall": 0.8,
+            "f1": 0.8627450980392157,
+            "gt": 55,
+            "tp": 44,
+            "fp": 3,
+            "fn": 11,
+            "mae": 0.13793103448275862
+          },
+          "pear": {
+            "precision": 0.7777777777777778,
+            "recall": 0.7777777777777778,
+            "f1": 0.7777777777777778,
+            "gt": 9,
+            "tp": 7,
+            "fp": 2,
+            "fn": 2,
+            "mae": 0.04597701149425287
+          },
+          "orange": {
+            "precision": 0.9,
+            "recall": 0.8181818181818182,
+            "f1": 0.8571428571428572,
+            "gt": 22,
+            "tp": 18,
+            "fp": 2,
+            "fn": 4,
+            "mae": 0.06896551724137931
+          }
+        },
+        "macro_f1": 0.812728121551651,
+        "count_mae": 0.3103448275862069,
+        "iou": 0.5,
+        "confidence": 0.4
+      }
+    },
+    {
+      "name": "blend-0.5",
+      "path": "C:\\Users\\andre\\Documents\\Codex\\2026-12-04\\new-chat\\work\\fruit_tuning\\round2\\round3\\evaluation\\blend-0.5.pt",
+      "sha256": "ca1afac4c66e4e6bf94eb98f8fb78b5da85e86235f8c614ebe1793f8914b24c3",
+      "val": {
+        "map50": 0.8498136813576126,
+        "map50_95": 0.5352960513891617,
+        "classes": {
+          "apple": {
+            "precision": 0.7352941176470589,
+            "recall": 0.6756756756756757,
+            "f1": 0.7042253521126761,
+            "gt": 37,
+            "tp": 25,
+            "fp": 9,
+            "fn": 12,
+            "mae": 0.2413793103448276
+          },
+          "banana": {
+            "precision": 0.9565217391304348,
+            "recall": 0.8,
+            "f1": 0.8712871287128713,
+            "gt": 55,
+            "tp": 44,
+            "fp": 2,
+            "fn": 11,
+            "mae": 0.12643678160919541
+          },
+          "pear": {
+            "precision": 0.9,
+            "recall": 1.0,
+            "f1": 0.9473684210526316,
+            "gt": 9,
+            "tp": 9,
+            "fp": 1,
+            "fn": 0,
+            "mae": 0.011494252873563218
+          },
+          "orange": {
+            "precision": 0.9333333333333333,
+            "recall": 0.6363636363636364,
+            "f1": 0.7567567567567568,
+            "gt": 22,
+            "tp": 14,
+            "fp": 1,
+            "fn": 8,
+            "mae": 0.10344827586206896
+          }
+        },
+        "macro_f1": 0.819909414658734,
+        "count_mae": 0.41379310344827586,
+        "iou": 0.5,
+        "confidence": 0.5
+      }
+    }
+  ],
+  "selected": {
+    "name": "deployed-v2",
+    "path": "C:\\Users\\andre\\Documents\\Codex\\2026-12-04\\new-chat\\work\\fruit_tuning\\round2\\final\\fruit-real-scenes.pt",
+    "sha256": "b2c720c7452e4131b60f088743f5d41aaade129640b35aa7eb3a5988cc2f2525",
+    "val": {
+      "images": 87,
+      "map50": 0.8524010799359578,
+      "map50_95": 0.5039236156973329,
+      "classes": {
+        "apple": {
+          "precision": 0.7894736842105263,
+          "recall": 0.8108108108108109,
+          "f1": 0.8,
+          "gt": 37,
+          "tp": 30,
+          "fp": 8,
+          "fn": 7,
+          "mae": 0.1724137931034483
+        },
+        "banana": {
+          "precision": 0.9361702127659575,
+          "recall": 0.8,
+          "f1": 0.8627450980392157,
+          "gt": 55,
+          "tp": 44,
+          "fp": 3,
+          "fn": 11,
+          "mae": 0.13793103448275862
+        },
+        "pear": {
+          "precision": 0.875,
+          "recall": 0.7777777777777778,
+          "f1": 0.823529411764706,
+          "gt": 9,
+          "tp": 7,
+          "fp": 1,
+          "fn": 2,
+          "mae": 0.034482758620689655
+        },
+        "orange": {
+          "precision": 0.9047619047619048,
+          "recall": 0.8636363636363636,
+          "f1": 0.8837209302325582,
+          "gt": 22,
+          "tp": 19,
+          "fp": 2,
+          "fn": 3,
+          "mae": 0.05747126436781609
+        }
+      },
+      "macro_f1": 0.84249886000912,
+      "count_mae": 0.26436781609195403,
+      "iou": 0.5,
+      "confidence": 0.45,
+      "negative_images": 11,
+      "negative_frames_with_false_positives": 4,
+      "mean_inference_ms": 57.33793103448276
+    }
+  },
+  "gate": "Count MAE within 0.02 of V2 and no class F1 drop over 0.08; maximize macro F1."
+}

@@ -1,0 +1,135 @@
+{
+  "val": {
+    "map50": 0.8525346733472741,
+    "map50_95": 0.5039930591755651,
+    "classes": {
+      "apple": {
+        "precision": 0.7894736842105263,
+        "recall": 0.8108108108108109,
+        "f1": 0.8,
+        "gt": 37,
+        "tp": 30,
+        "fp": 8,
+        "fn": 7,
+        "mae": 0.1724137931034483
+      },
+      "banana": {
+        "precision": 0.9361702127659575,
+        "recall": 0.8,
+        "f1": 0.8627450980392157,
+        "gt": 55,
+        "tp": 44,
+        "fp": 3,
+        "fn": 11,
+        "mae": 0.13793103448275862
+      },
+      "pear": {
+        "precision": 0.875,
+        "recall": 0.7777777777777778,
+        "f1": 0.823529411764706,
+        "gt": 9,
+        "tp": 7,
+        "fp": 1,
+        "fn": 2,
+        "mae": 0.034482758620689655
+      },
+      "orange": {
+        "precision": 0.9047619047619048,
+        "recall": 0.8636363636363636,
+        "f1": 0.8837209302325582,
+        "gt": 22,
+        "tp": 19,
+        "fp": 2,
+        "fn": 3,
+        "mae": 0.05747126436781609
+      }
+    },
+    "macro_f1": 0.84249886000912,
+    "count_mae": 0.26436781609195403,
+    "iou": 0.5,
+    "confidence": 0.45
+  },
+  "users": [
+    {
+      "image": "case-1.jpg",
+      "counts": {
+        "apple": 2,
+        "banana": 0,
+        "pear": 0,
+        "orange": 0
+      },
+      "inference_ms": 474.4
+    },
+    {
+      "image": "case-2.jpg",
+      "counts": {
+        "apple": 0,
+        "banana": 1,
+        "pear": 0,
+        "orange": 0
+      },
+      "inference_ms": 294.1
+    },
+    {
+      "image": "case-3.jpg",
+      "counts": {
+        "apple": 9,
+        "banana": 0,
+        "pear": 0,
+        "orange": 0
+      },
+      "inference_ms": 763.1
+    },
+    {
+      "image": "case-4.jpg",
+      "counts": {
+        "apple": 0,
+        "banana": 0,
+        "pear": 5,
+        "orange": 0
+      },
+      "inference_ms": 457.4
+    },
+    {
+      "image": "case-5.jpg",
+      "counts": {
+        "apple": 0,
+        "banana": 0,
+        "pear": 1,
+        "orange": 0
+      },
+      "inference_ms": 308.1
+    },
+    {
+      "image": "case-6.jpg",
+      "counts": {
+        "apple": 0,
+        "banana": 0,
+        "pear": 5,
+        "orange": 0
+      },
+      "inference_ms": 502.2
+    },
+    {
+      "image": "case-7.jpg",
+      "counts": {
+        "apple": 7,
+        "banana": 0,
+        "pear": 0,
+        "orange": 0
+      },
+      "inference_ms": 759.0
+    },
+    {
+      "image": "case-8.jpg",
+      "counts": {
+        "apple": 0,
+        "banana": 0,
+        "pear": 0,
+        "orange": 0
+      },
+      "inference_ms": 411.9
+    }
+  ],
+  "warning": "User examples are training/development diagnostics, not independent test. Previous 13-photo test not used for filter calibration."
+}
