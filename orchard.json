@@ -1,0 +1,27 @@
+{
+  "status": "public-finetuned",
+  "vocabulary": "four",
+  "weights_sha256": "38e9f99acc2920e1e04434581159978a3ee952eaf54a45be1c942ebf816f0b22",
+  "settings": {
+    "confidence": 0.6,
+    "score_floor": 0.001,
+    "nms_iou": 0.6,
+    "image_size": 640,
+    "max_det": 100,
+    "augment": true,
+    "tile_size": 0,
+    "tile_overlap": 0.35,
+    "merge_iou": 0.5,
+    "merge_ios": 0.85,
+    "refiner": true,
+    "refiner_sha256": "33cf87ef77f238feb6d3273f209ebf4f57f14164ae01aa629680db0c176b76da",
+    "refiner_reject": 0.9,
+    "refiner_relabel": 1.0,
+    "refiner_margin": 0.15,
+    "refiner_fusion": false,
+    "refiner_min_score": 0.03,
+    "refiner_classes": [
+      "apple"
+    ]
+  }
+}

@@ -73,3 +73,6 @@ button:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{
 #filename{overflow-wrap:anywhere}
 @media(max-width:820px){.layout{grid-template-columns:minmax(0,1fr) 248px}.stage{min-height:290px}}
 @media(max-width:660px){.wrap{width:calc(100% - 24px)}.layout{grid-template-columns:1fr;gap:12px}.stage{min-height:250px}.history{margin-top:12px}.model{text-align:right}.history .card-top{align-items:flex-start;flex-direction:column}.scene-footer{align-items:flex-start;flex-wrap:wrap}h1{margin-top:29px}}
+
+.mode-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-bottom: .75rem; }
+.mode-controls[hidden] { display: none; }

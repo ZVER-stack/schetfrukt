@@ -23,6 +23,7 @@ let current = null;
 let history = [];
 let busy = false;
 let showBoxes = true;
+let orchardSignature = null;
 let activeModelHash = null;
 let activeModelSignature = null;
 
@@ -49,6 +50,7 @@ async function request(path, options) {
 
 function setControls() {
   elements.choose.disabled = busy;
+  elements['detect-mode'].disabled = busy;
   elements.replace.disabled = busy;
   elements.reanalyze.disabled = busy || !current;
   elements.save.disabled = busy || !current || Boolean(current.saved_at);
@@ -97,8 +99,9 @@ function draw(record) {
     elements['image-name'].textContent = record.filename;
     const time = record.saved_at ? ` · ${localDate(record.saved_at)}` : '';
     elements['image-info'].textContent = `${record.width} × ${record.height} · ${Math.round(record.inference_ms)} мс${time}`;
+    const mode = record.mode === 'orchard' ? ' · Недоспелые плоды' : '';
     const source = record.model ? ` · ${record.model}` : '';
-    elements.threshold.textContent = `Порог уверенности ${percent(record.confidence_threshold)}${source}`;
+    elements.threshold.textContent = `Порог уверенности ${percent(record.confidence_threshold)}${source}${mode}`;
     for (const box of record.boxes) addBox(box, record);
   }
   drawHistory();
@@ -122,7 +125,7 @@ function drawHistory() {
     button.addEventListener('click', () => {
       draw(record);
       const previousVersion = activeModelSignature
-        ? record.model_signature !== activeModelSignature
+        ? record.model_signature !== (record.mode === 'orchard' ? orchardSignature : activeModelSignature)
         : activeModelHash && record.weights_sha256 !== activeModelHash;
       status(previousVersion
         ? 'Сохранён результат прежней версии или настроек модели. Нажмите «Распознать заново» для новой проверки.'
@@ -141,7 +144,8 @@ async function detect(file, name = file.name, repeated = false) {
   setControls();
   status('Обрабатываем фотографию…');
   try {
-    const record = await request('/api/detect', {method: 'POST', headers: {'X-Filename': encodeURIComponent(name)}, body: file});
+    const mode = elements['detect-mode'].value;
+    const record = await request(`/api/detect?mode=${encodeURIComponent(mode)}`, {method: 'POST', headers: {'X-Filename': encodeURIComponent(name)}, body: file});
     draw(record);
     status(record.boxes.length
       ? repeated ? 'Повторное распознавание завершено. Новый результат можно сохранить отдельно.' : 'Распознавание завершено.'
@@ -225,6 +229,8 @@ elements['export-all'].addEventListener('click', () => exportRecords());
 draw(null);
 request('/api/history').then(records => { history = records; drawHistory(); }).catch(error => status(error.message, true));
 request('/api/status').then(info => {
+  orchardSignature = info.orchard_model_signature;
+  elements['mode-controls'].hidden = !orchardSignature;
   activeModelHash = info.weights_sha256;
   activeModelSignature = info.model_signature;
   elements.model.textContent = info.frozen ? 'Локальная модель · зафиксированные веса' : info.public_weights ? 'YOLO · обучение на открытых фото' : 'Локальная модель';

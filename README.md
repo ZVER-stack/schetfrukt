@@ -135,3 +135,9 @@ data/own/
 - Для публикации создайте пустой репозиторий, подключите его как `origin` и отправьте ветку и тег. Проверьте доступ организаторов до отправки ссылки. Если финальные веса размещены отдельно, скачанный `final.pt` должен совпадать с хешем в `release.json`.
 - [YOLOv8 и Open Images V7](https://docs.ultralytics.com/datasets/detect/open-images-v7/), [YOLO11 и исходные веса](https://github.com/ultralytics/assets/releases/tag/v8.3.0), [COCO Detection Evaluation](https://cocodataset.org/dataset/detection-eval.htm). Веса Ultralytics распространяются по AGPL-3.0, текст лицензии находится в `docs/AGPL-3.0.txt`.
 - Фото сложного примера — [Fruit bowl.jpg, Yosarian](https://commons.wikimedia.org/wiki/File:Fruit_bowl.jpg), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), оригинал в `examples/fruit-bowl.jpg`. Фото с двумя яблоками и грушей — [Frutas manzanas y peras.jpg, Susana Alonso](https://commons.wikimedia.org/wiki/File:Frutas_manzanas_y_peras.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), оригинал в `examples/apples-and-pear.jpg`. В снимках интерфейса оригиналы масштабированы и дополнены рамками с сохранением лицензий соответствующих фото.
+
+## Режим недоспелых плодов
+
+Перед загрузкой выберите «Недоспелые плоды» для садовых кадров и бананов разного цвета. Для обычных кадров используйте «Обычное фото». Можно сменить режим и повторно обработать сохранённый снимок кнопкой «Распознать заново». В результате сохраняется использованный режим.
+
+В Colab модель прошла 14 эпох на 695 снимках. На 35 садовых фото число пропусков и ложных рамок снизилось с 85 до 52, на 67 фото бананов с 13 до 6. На 13 известных обычных сценах число ошибок выросло с 20 до 28, поэтому в приложении доступен выбор режима. Подробные результаты находятся в reports/colab/comparison.json.

@@ -16,6 +16,10 @@
     <div class="layout">
       <section class="card scene" aria-labelledby="scene-title">
         <div class="card-top"><h2 id="scene-title">Распознавание</h2><button id="show-boxes" class="small secondary" type="button" hidden aria-pressed="true">Скрыть рамки</button></div>
+        <div id="mode-controls" class="mode-controls" hidden>
+          <label for="detect-mode">Режим распознавания</label>
+          <select id="detect-mode"><option value="general">Обычное фото</option><option value="orchard">Недоспелые плоды</option></select>
+        </div>
         <div id="drop-zone" class="stage">
           <div id="empty" class="empty">
             <div class="frame-icon" aria-hidden="true">+</div>

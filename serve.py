@@ -139,7 +139,8 @@ class Handler(BaseHTTPRequestHandler):
             return self.json(store.history())
         if url.path == '/api/status':
             return self.json({'model': self.server.detector.name, 'weights_sha256': self.server.detector.weights_hash,
-                'model_signature':model_signature(self.server.detector),'frozen': self.server.frozen, 'public_weights': self.server.public_weights})
+                'model_signature':model_signature(self.server.detector),'frozen': self.server.frozen, 'public_weights': self.server.public_weights,
+                'orchard_model_signature': model_signature(self.server.orchard) if self.server.orchard else None})
         if url.path == '/api/export':
             arguments = parse_qs(url.query)
             scene_id = arguments.get('id', [None])[0]
@@ -164,8 +165,13 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
         if not self.local_request():
             return self.bad_address()
-        path = urlsplit(self.path).path
+        request = urlsplit(self.path)
+        path = request.path
         if path == '/api/detect':
+            mode = parse_qs(request.query).get('mode', ['general'])[0]
+            if mode not in {'general', 'orchard'} or mode == 'orchard' and self.server.orchard is None:
+                return self.json({'error': 'Этот режим распознавания недоступен.'}, 400)
+            detector = self.server.orchard if mode == 'orchard' else self.server.detector
             try:
                 size = int(self.headers.get('Content-Length', '0'))
                 if size <= 0 or size > MAX_BYTES:
@@ -178,7 +184,6 @@ class Handler(BaseHTTPRequestHandler):
                 return self.json({'error': str(exc)}, 400)
             filename = unquote(self.headers.get('X-Filename', 'photo.jpg')).replace('\\', '/').rsplit('/', 1)[-1]
             filename = ''.join(c for c in filename if c.isprintable())[:240] or 'photo.jpg'
-            detector = self.server.detector
             try:
                 boxes, elapsed = detector.predict(photo)
             except Exception as exc:
@@ -189,7 +194,8 @@ class Handler(BaseHTTPRequestHandler):
                       'photo_url': f'/api/scenes/{scene_id}/photo', 'saved_at': None, 'detected_at': now(),
                       'counts': counts(boxes), 'boxes': boxes, 'inference_ms': elapsed, 'model': detector.name,
                       'confidence_threshold': detector.settings.confidence, 'weights_sha256': detector.weights_hash,
-                      'model_signature':model_signature(detector),'model_settings':asdict(detector.settings)}
+                      'model_signature':model_signature(detector),'model_settings':asdict(detector.settings),
+                      'mode':mode}
             self.server.store.stage(record, photo_bytes(photo))
             return self.json(record, 201)
         match = RECORD_ROUTE.fullmatch(path)
@@ -200,10 +206,11 @@ class Handler(BaseHTTPRequestHandler):
         return self.missing()
 
 
-def server(detector, db, port=8000, frozen=False, public_weights=False):
+def server(detector, db, port=8000, frozen=False, public_weights=False, *, orchard=None):
     instance = ThreadingHTTPServer(('127.0.0.1', port), Handler)
     instance.store = SceneStore(db)
     instance.detector = detector
+    instance.orchard = orchard
     instance.frozen = frozen
     instance.public_weights = public_weights
     return instance
@@ -218,6 +225,7 @@ if __name__ == '__main__':
     parser.add_argument('--device', default='cpu')
     parser.add_argument('--open', action='store_true', help='Открыть приложение в браузере.')
     args = parser.parse_args()
+    default_mode = args.weights is None and args.config is None
     release_weights = ROOT / 'weights/final.pt'
     release_config = ROOT / 'release.json'
     if args.weights is None and args.config is None and release_weights.is_file() and release_config.is_file():
@@ -230,8 +238,17 @@ if __name__ == '__main__':
     except (ValueError, OSError, ImportError) as exc:
         parser.exit(1, f'{exc}\n')
     stage = json.loads(args.config.read_text(encoding='utf-8-sig')).get('status')
+    orchard = None
+    orchard_config = ROOT / 'orchard.json'
+    if default_mode and stage == 'public-finetuned' and orchard_config.is_file():
+        try:
+            orchard_options, orchard_hash, orchard_vocab = config(orchard_config)
+            orchard = Detector(ROOT / 'weights/orchard-fruit.pt', orchard_options, orchard_hash,
+                               args.device, orchard_vocab)
+        except (ValueError, OSError, ImportError) as exc:
+            print(f'Режим недоспелых плодов недоступен: {exc}', flush=True)
     with server(detector, args.db, args.port, frozen=stage == 'frozen-after-own-validation',
-                public_weights=stage == 'public-finetuned') as instance:
+                public_weights=stage == 'public-finetuned', orchard=orchard) as instance:
         address = f'http://127.0.0.1:{instance.server_port}'
         print(f'СчётФрукт — {address}', flush=True)
         if args.open:
