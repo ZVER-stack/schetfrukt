@@ -13,6 +13,7 @@ if __name__ == "__main__":
     p.add_argument("--size", type=int, default=416)
     p.add_argument("--device", default="cpu")
     p.add_argument("--lr", type=float, default=0.001)
+    p.add_argument("--warmup", type=float, default=3.0)
     args = p.parse_args()
     args.run.mkdir(parents=True, exist_ok=False)
     os.environ.setdefault("YOLO_CONFIG_DIR", str(args.run / "settings"))
@@ -27,5 +28,5 @@ if __name__ == "__main__":
     YOLO(str(args.seed.resolve())).train(data=str(yaml_file), project=str(args.run.resolve()), name="fit",
         imgsz=args.size, epochs=args.epochs, batch=8, workers=0, device=args.device, seed=42,
         amp=False, plots=False, freeze=9, optimizer="AdamW", lr0=args.lr, cos_lr=True,
-        patience=7, mosaic=0.65, close_mosaic=3, hsv_h=0.026, hsv_s=0.65, hsv_v=0.48,
+        patience=7, warmup_epochs=args.warmup, mosaic=0.65, close_mosaic=3, hsv_h=0.026, hsv_s=0.65, hsv_v=0.48,
         degrees=15, scale=0.4, verbose=False)
