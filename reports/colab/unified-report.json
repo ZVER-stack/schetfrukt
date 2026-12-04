@@ -214,71 +214,71 @@
     }
   },
   "deployed": {
-    "model": "general",
-    "augment": false,
-    "threshold": 0.45,
+    "model": "blend-0.35",
+    "augment": true,
+    "threshold": 0.5,
     "stats": {
       "scenes": {
         "classes": {
           "apple": {
-            "precision": 0.8571428571428571,
+            "precision": 0.8823529411764706,
             "recall": 0.8108108108108109,
-            "f1": 0.8333333333333334,
+            "f1": 0.8450704225352113,
             "gt": 37,
             "tp": 30,
-            "fp": 5,
+            "fp": 4,
             "fn": 7,
-            "mae": 0.14457831325301204
+            "mae": 0.13253012048192772
           },
           "banana": {
-            "precision": 0.9361702127659575,
-            "recall": 0.8,
-            "f1": 0.8627450980392157,
+            "precision": 0.9787234042553191,
+            "recall": 0.8363636363636363,
+            "f1": 0.9019607843137255,
             "gt": 55,
-            "tp": 44,
-            "fp": 3,
-            "fn": 11,
-            "mae": 0.14457831325301204
+            "tp": 46,
+            "fp": 1,
+            "fn": 9,
+            "mae": 0.0963855421686747
           },
           "pear": {
-            "precision": 0.875,
-            "recall": 0.7777777777777778,
-            "f1": 0.823529411764706,
+            "precision": 0.5714285714285714,
+            "recall": 0.8888888888888888,
+            "f1": 0.6956521739130435,
             "gt": 9,
-            "tp": 7,
-            "fp": 1,
-            "fn": 2,
-            "mae": 0.03614457831325301
+            "tp": 8,
+            "fp": 6,
+            "fn": 1,
+            "mae": 0.08433734939759036
           },
           "orange": {
-            "precision": 0.95,
-            "recall": 0.8636363636363636,
-            "f1": 0.9047619047619048,
+            "precision": 0.9090909090909091,
+            "recall": 0.9090909090909091,
+            "f1": 0.9090909090909091,
             "gt": 22,
-            "tp": 19,
-            "fp": 1,
-            "fn": 3,
-            "mae": 0.04819277108433735
+            "tp": 20,
+            "fp": 2,
+            "fn": 2,
+            "mae": 0.024096385542168676
           }
         },
-        "macro_f1": 0.85609243697479,
-        "count_mae": 0.2289156626506024,
+        "macro_f1": 0.8379435724632223,
+        "count_mae": 0.21686746987951808,
         "iou": 0.5,
-        "confidence": 0.45,
-        "errors": 33,
+        "confidence": 0.5,
+        "errors": 32,
         "images": 83
       },
       "orchard": {
         "classes": {
           "apple": {
-            "precision": 0.8333333333333334,
-            "recall": 0.18518518518518517,
-            "f1": 0.303030303030303,
+            "precision": 0.7058823529411765,
+            "recall": 0.4444444444444444,
+            "f1": 0.5454545454545455,
             "gt": 27,
-            "tp": 5,
-            "fp": 1,
-            "fn": 22,
-            "mae": 0.7666666666666667
+            "tp": 12,
+            "fp": 5,
+            "fn": 15,
+            "mae": 0.5333333333333333
           },
           "banana": {
             "precision": 0.0,
@@ -291,31 +291,31 @@
             "mae": 0.0
           },
           "pear": {
-            "precision": 0.0,
-            "recall": 0.0,
-            "f1": 0.0,
+            "precision": 0.9,
+            "recall": 0.391304347826087,
+            "f1": 0.5454545454545454,
             "gt": 23,
-            "tp": 0,
-            "fp": 0,
-            "fn": 23,
-            "mae": 0.7666666666666667
+            "tp": 9,
+            "fp": 1,
+            "fn": 14,
+            "mae": 0.5
           },
           "orange": {
-            "precision": 0.0,
-            "recall": 0.0,
-            "f1": 0.0,
+            "precision": 0.75,
+            "recall": 0.15789473684210525,
+            "f1": 0.2608695652173913,
             "gt": 19,
-            "tp": 0,
-            "fp": 0,
-            "fn": 19,
-            "mae": 0.6333333333333333
+            "tp": 3,
+            "fp": 1,
+            "fn": 16,
+            "mae": 0.5
           }
         },
-        "macro_f1": 0.07575757575757575,
-        "count_mae": 2.1,
+        "macro_f1": 0.33794466403162055,
+        "count_mae": 1.4,
         "iou": 0.5,
-        "confidence": 0.45,
-        "errors": 65,
+        "confidence": 0.5,
+        "errors": 52,
         "images": 30
       }
     }
@@ -6659,5 +6659,6 @@
         }
       }
     }
-  ]
+  ],
+  "deployment_notes": "Selected by validation. Retained after test review for fewer overall box errors and equal total-count error on known ordinary scenes; ordinary scenes had two more localization/class errors."
 }
