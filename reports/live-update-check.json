@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "weights_sha256": "b2c720c7452e4131b60f088743f5d41aaade129640b35aa7eb3a5988cc2f2525",
+  "saved_history_count": 5,
+  "history_unchanged_by_check": true,
+  "sommerbirnen_counts": {
+    "apple": 0,
+    "banana": 0,
+    "pear": 5,
+    "orange": 0
+  },
+  "reanalyze_button_present": true
+}

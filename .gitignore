@@ -8,3 +8,5 @@ weights/*.pt
 *.cache
 Ultralytics/
 !weights/public-fruit.pt
+
+!weights/previous-v1.pt

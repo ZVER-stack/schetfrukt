@@ -30,6 +30,17 @@ class Settings:
     image_size: int = 640
     max_det: int = 100
     augment: bool = False
+    tile_size: int = 0
+    tile_overlap: float = 0.35
+    merge_iou: float = 0.5
+    merge_ios: float = 0.85
+    refiner: bool = False
+    refiner_sha256: str | None = None
+    refiner_reject: float = 0.8
+    refiner_relabel: float = 0.85
+    refiner_margin: float = 0.15
+    refiner_fusion: bool = False
+    refiner_min_score: float = 0.03
 
     def __post_init__(self):
         if not 0 < self.score_floor <= self.confidence <= 1:
@@ -38,6 +49,10 @@ class Settings:
             raise ValueError('Некорректные параметры NMS или max_det.')
         if self.image_size < 320 or self.image_size % 32:
             raise ValueError('image_size должен быть не меньше 320 и кратен 32.')
+        if self.tile_size < 0 or not 0 <= self.tile_overlap < .8 or not 0 < self.merge_iou <= 1 or not 0 < self.merge_ios <= 1:
+            raise ValueError('Некорректные параметры обработки фрагментов.')
+        if not all(0 <= value <= 1 for value in (self.refiner_reject,self.refiner_relabel,self.refiner_margin,self.refiner_min_score)):
+            raise ValueError('Некорректные параметры уточнения классов.')
 
 
 def sha256(path):
@@ -108,6 +123,13 @@ class Detector:
         self.settings = settings
         self.device = device
         self.lock = threading.Lock()
+        self.refiner = None
+        if settings.refiner:
+            refiner_path=path.parent/'crop-refiner.pt'
+            if not refiner_path.is_file():raise ValueError('Не найдены локальные веса уточнения классов crop-refiner.pt.')
+            if settings.refiner_sha256 and sha256(refiner_path)!=settings.refiner_sha256:raise ValueError('Хеш уточняющей модели не совпадает с конфигурацией.')
+            from crop_refiner import CropRefiner
+            self.refiner=CropRefiner(refiner_path)
 
     def predict(self, photo, *, full_scores=False):
         options = self.settings
@@ -119,11 +141,32 @@ class Detector:
                 verbose=False, agnostic_nms=False, augment=options.augment,
             )[0]
             rows = result.boxes.data.cpu().tolist()
+            combined = [
+                {'class': self.classes[int(class_id)], 'confidence': score, 'xyxy': [x1, y1, x2, y2], '_view': 0}
+                for x1,y1,x2,y2,score,class_id in rows
+                if int(class_id) in self.classes and x2>x1 and y2>y1
+            ]
+            if options.tile_size:
+                from detection_views import regions,map_box,merge
+                for view_id,region in enumerate(regions(photo.width,photo.height,options.tile_size,options.tile_overlap),1):
+                    result=self.model.predict(source=photo.crop(region),conf=options.score_floor,iou=options.nms_iou,
+                        imgsz=options.image_size,max_det=options.max_det,device=self.device,verbose=False,
+                        agnostic_nms=False,augment=False)[0]
+                    for x1,y1,x2,y2,score,class_id in result.boxes.data.cpu().tolist():
+                        if int(class_id) not in self.classes:continue
+                        mapped=map_box([x1,y1,x2,y2],region,photo.width,photo.height)
+                        if mapped and mapped[2]>mapped[0] and mapped[3]>mapped[1]:
+                            combined.append({'class':self.classes[int(class_id)],'confidence':score,'xyxy':mapped,'_view':view_id})
+                combined=merge(combined,options.merge_iou,options.merge_ios,options.max_det)
+            if self.refiner:
+                from crop_refiner import refine
+                from detection_views import merge
+                combined=[box for box in combined if box['confidence']>=options.refiner_min_score and box['xyxy'][2]-box['xyxy'][0]>=8 and box['xyxy'][3]-box['xyxy'][1]>=8]
+                probabilities=self.refiner.probabilities(photo,combined)
+                combined=refine(combined,probabilities,options.refiner_reject,options.refiner_relabel,options.refiner_margin,options.refiner_fusion)
+                combined=[{k:v for k,v in box.items() if not k.startswith('_')} for box in combined]
+                combined=merge(combined,max(.85,options.merge_iou),max(.98,options.merge_ios),options.max_det)
             elapsed = round((perf_counter() - start) * 1000, 1)
         threshold = options.score_floor if full_scores else options.confidence
-        boxes = [
-            {'class': self.classes[int(class_id)], 'confidence': score, 'xyxy': [x1, y1, x2, y2]}
-            for x1, y1, x2, y2, score, class_id in rows
-            if int(class_id) in self.classes and score >= threshold and x2 > x1 and y2 > y1
-        ]
+        boxes = [{k:v for k,v in box.items() if not k.startswith('_')} for box in combined if box['confidence'] >= threshold]
         return boxes, elapsed

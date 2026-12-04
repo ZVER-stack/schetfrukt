@@ -1,0 +1,33 @@
+test_coordinates_and_truncated_crop_edges (test_detection_views.ViewTests.test_coordinates_and_truncated_crop_edges) ... ok
+test_merge_removes_same_instance_but_retains_neighbors_and_other_classes (test_detection_views.ViewTests.test_merge_removes_same_instance_but_retains_neighbors_and_other_classes) ... ok
+test_overlap_preserves_multiple_instances_seen_in_one_view (test_detection_views.ViewTests.test_overlap_preserves_multiple_instances_seen_in_one_view) ... ok
+test_views_cover_boundaries_and_have_bounded_cost (test_detection_views.ViewTests.test_views_cover_boundaries_and_have_bounded_cost) ... ok
+test_invalid_upload_and_unrelated_origin (test_project.AppTests.test_invalid_upload_and_unrelated_origin) ... 127.0.0.1 - - [04/Dec/2026 23:04:16] "POST /api/detect HTTP/1.1" 400 -
+127.0.0.1 - - [04/Dec/2026 23:04:16] "POST /api/detect HTTP/1.1" 403 -
+ok
+test_jpeg_and_png_then_save_reopen_export (test_project.AppTests.test_jpeg_and_png_then_save_reopen_export) ... 127.0.0.1 - - [04/Dec/2026 23:04:17] "POST /api/detect HTTP/1.1" 201 -
+127.0.0.1 - - [04/Dec/2026 23:04:17] "POST /api/detect HTTP/1.1" 201 -
+127.0.0.1 - - [04/Dec/2026 23:04:17] "GET /api/history HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 23:04:17] "POST /api/scenes/155be80ba5ec4fd5b7056429cfe35a01 HTTP/1.1" 201 -
+127.0.0.1 - - [04/Dec/2026 23:04:17] "POST /api/scenes/155be80ba5ec4fd5b7056429cfe35a01 HTTP/1.1" 201 -
+127.0.0.1 - - [04/Dec/2026 23:04:17] "GET /api/history HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 23:04:17] "GET /api/scenes/155be80ba5ec4fd5b7056429cfe35a01 HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 23:04:17] "GET /api/scenes/155be80ba5ec4fd5b7056429cfe35a01/photo HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 23:04:17] "GET /api/export?format=json&id=155be80ba5ec4fd5b7056429cfe35a01 HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 23:04:17] "GET /api/export?format=csv HTTP/1.1" 200 -
+ok
+test_editor_saves_a_box_and_a_negative_frame (test_project.DatasetTests.test_editor_saves_a_box_and_a_negative_frame) ... 127.0.0.1 - - [04/Dec/2026 23:04:18] "POST /api/item/0 HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 23:04:18] "POST /api/item/1 HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 23:04:18] "GET /api/item/0 HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 23:04:18] "GET /api/list HTTP/1.1" 200 -
+ok
+test_minima_include_sixty_per_class_overall (test_project.DatasetTests.test_minima_include_sixty_per_class_overall) ... ok
+test_refuses_cross_split_series_and_missing_labels (test_project.DatasetTests.test_refuses_cross_split_series_and_missing_labels) ... ok
+test_coco_perfect_boxes (test_project.MetricTests.test_coco_perfect_boxes) ... ok
+test_duplicate_and_negative_frame_count (test_project.MetricTests.test_duplicate_and_negative_frame_count) ... ok
+test_review_excludes_ambiguous_frames_and_does_not_mutate_source (test_robust.ReviewedValidationTests.test_review_excludes_ambiguous_frames_and_does_not_mutate_source) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 2.549s
+
+OK
