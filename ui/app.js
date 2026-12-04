@@ -23,6 +23,7 @@ let current = null;
 let history = [];
 let busy = false;
 let showBoxes = true;
+let activeModelHash = null;
 
 function status(message, error = false) {
   elements.status.hidden = !message;
@@ -48,6 +49,7 @@ async function request(path, options) {
 function setControls() {
   elements.choose.disabled = busy;
   elements.replace.disabled = busy;
+  elements.reanalyze.disabled = busy || !current;
   elements.save.disabled = busy || !current || Boolean(current.saved_at);
   elements.save.textContent = current?.saved_at ? 'Сохранено' : 'Сохранить';
   elements['export-one'].disabled = busy || !current?.saved_at;
@@ -83,6 +85,7 @@ function draw(record) {
   elements.empty.hidden = Boolean(record);
   elements['image-frame'].hidden = !record;
   elements.replace.hidden = !record;
+  elements.reanalyze.hidden = !record;
   elements['show-boxes'].hidden = !record?.boxes.length;
   elements.details.hidden = !record?.boxes.length;
   elements.threshold.hidden = !record;
@@ -117,7 +120,9 @@ function drawHistory() {
     button.append(name, description);
     button.addEventListener('click', () => {
       draw(record);
-      status('Открыта сохранённая сцена.');
+      status(activeModelHash && record.weights_sha256 !== activeModelHash
+        ? 'Сохранён результат предыдущей версии модели. Нажмите «Распознать заново» для новой проверки.'
+        : 'Открыта сохранённая сцена.');
       elements['scene-title'].scrollIntoView({block: 'nearest'});
     });
     row.append(button);
@@ -126,7 +131,7 @@ function drawHistory() {
   setControls();
 }
 
-async function detect(file, name = file.name) {
+async function detect(file, name = file.name, repeated = false) {
   if (busy) return;
   busy = true;
   setControls();
@@ -134,7 +139,9 @@ async function detect(file, name = file.name) {
   try {
     const record = await request('/api/detect', {method: 'POST', headers: {'X-Filename': encodeURIComponent(name)}, body: file});
     draw(record);
-    status(record.boxes.length ? 'Распознавание завершено.' : 'Целевые фрукты с заданной уверенностью не найдены.');
+    status(record.boxes.length
+      ? repeated ? 'Повторное распознавание завершено. Новый результат можно сохранить отдельно.' : 'Распознавание завершено.'
+      : 'Целевые фрукты с заданной уверенностью не найдены.');
   } catch (error) {
     status(error.message || 'Не удалось обработать фото.', true);
   } finally {
@@ -144,6 +151,26 @@ async function detect(file, name = file.name) {
 }
 
 for (const id of ['choose', 'replace']) elements[id].addEventListener('click', () => elements.upload.click());
+
+elements.reanalyze.addEventListener('click', async () => {
+  if (!current || busy) return;
+  const previous = current;
+  busy = true;
+  setControls();
+  status('Загружаем исходное фото для новой проверки…');
+  try {
+    const response = await fetch(previous.photo_url);
+    if (!response.ok) throw new Error('Не удалось открыть сохранённое фото.');
+    const original = await response.blob();
+    busy = false;
+    await detect(original, previous.filename, true);
+  } catch (error) {
+    status(error.message || 'Не удалось повторить распознавание.', true);
+  } finally {
+    busy = false;
+    setControls();
+  }
+});
 elements.upload.addEventListener('change', () => {
   const [file] = elements.upload.files;
   if (file) void detect(file);
@@ -194,5 +221,6 @@ elements['export-all'].addEventListener('click', () => exportRecords());
 draw(null);
 request('/api/history').then(records => { history = records; drawHistory(); }).catch(error => status(error.message, true));
 request('/api/status').then(info => {
+  activeModelHash = info.weights_sha256;
   elements.model.textContent = info.frozen ? 'Локальная модель · зафиксированные веса' : info.public_weights ? 'YOLO · обучение на открытых фото' : 'Локальная модель';
 }).catch(error => status(error.message, true));

@@ -1,0 +1,30 @@
+{
+  "model": {
+    "status": "public-finetuned",
+    "vocabulary": "four",
+    "weights_sha256": "b2c720c7452e4131b60f088743f5d41aaade129640b35aa7eb3a5988cc2f2525",
+    "selection_source": "reviewed development validation only",
+    "settings": {
+      "confidence": 0.45,
+      "score_floor": 0.001,
+      "nms_iou": 0.6,
+      "image_size": 640,
+      "max_det": 100,
+      "augment": false,
+      "tile_size": 0,
+      "tile_overlap": 0.35,
+      "merge_iou": 0.5,
+      "merge_ios": 0.85,
+      "refiner": false,
+      "refiner_sha256": null,
+      "refiner_reject": 0.8,
+      "refiner_relabel": 0.85,
+      "refiner_margin": 0.15,
+      "refiner_fusion": false,
+      "refiner_min_score": 0.03
+    },
+    "selection_candidate": "blend-0.5"
+  },
+  "test_manifest_sha256": "4d1e07da6a0d386ae74ccc82954168d992edc23f018e69d13e6c266c28235b06",
+  "rule": "No updates after independent test predictions."
+}

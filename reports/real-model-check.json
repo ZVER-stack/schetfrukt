@@ -1,0 +1,34 @@
+{
+  "passed": true,
+  "weights_sha256": "b2c720c7452e4131b60f088743f5d41aaade129640b35aa7eb3a5988cc2f2525",
+  "checks": [
+    "real JPEG and PNG inference",
+    "class/count consistency",
+    "model hash",
+    "save",
+    "history after server restart",
+    "JSON and CSV export",
+    "status exposes current model hash",
+    "reanalyze stored photo without changing original saved record"
+  ],
+  "examples": [
+    {
+      "image": "apples-and-pear.jpg",
+      "counts": {
+        "apple": 2,
+        "banana": 0,
+        "pear": 1,
+        "orange": 0
+      }
+    },
+    {
+      "image": "fruit-bowl.jpg",
+      "counts": {
+        "apple": 3,
+        "banana": 0,
+        "pear": 0,
+        "orange": 0
+      }
+    }
+  ]
+}

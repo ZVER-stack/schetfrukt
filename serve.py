@@ -131,7 +131,7 @@ class Handler(BaseHTTPRequestHandler):
         if url.path == '/api/history':
             return self.json(store.history())
         if url.path == '/api/status':
-            return self.json({'model': self.server.detector.name, 'frozen': self.server.frozen, 'public_weights': self.server.public_weights})
+            return self.json({'model': self.server.detector.name, 'weights_sha256': self.server.detector.weights_hash, 'frozen': self.server.frozen, 'public_weights': self.server.public_weights})
         if url.path == '/api/export':
             arguments = parse_qs(url.query)
             scene_id = arguments.get('id', [None])[0]
