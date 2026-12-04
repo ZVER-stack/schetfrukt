@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "bitwise_equal_state_dict": true,
+  "maximum_parameter_difference": 0.0,
+  "training_crops": 847,
+  "epochs": 100,
+  "note": "Compared state tensors after full portable reproduction on the same local CPU; serialized file metadata need not match."
+}

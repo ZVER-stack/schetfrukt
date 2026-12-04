@@ -41,6 +41,7 @@ class Settings:
     refiner_margin: float = 0.15
     refiner_fusion: bool = False
     refiner_min_score: float = 0.03
+    refiner_classes: tuple[str, ...] = CLASSES
 
     def __post_init__(self):
         if not 0 < self.score_floor <= self.confidence <= 1:
@@ -53,6 +54,8 @@ class Settings:
             raise ValueError('Некорректные параметры обработки фрагментов.')
         if not all(0 <= value <= 1 for value in (self.refiner_reject,self.refiner_relabel,self.refiner_margin,self.refiner_min_score)):
             raise ValueError('Некорректные параметры уточнения классов.')
+        if not self.refiner_classes or not set(self.refiner_classes)<=set(CLASSES) or len(set(self.refiner_classes))!=len(self.refiner_classes):
+            raise ValueError('Некорректные классы уточняющей модели.')
 
 
 def sha256(path):
@@ -161,11 +164,19 @@ class Detector:
             if self.refiner:
                 from crop_refiner import refine
                 from detection_views import merge
-                combined=[box for box in combined if box['confidence']>=options.refiner_min_score and box['xyxy'][2]-box['xyxy'][0]>=8 and box['xyxy'][3]-box['xyxy'][1]>=8]
-                probabilities=self.refiner.probabilities(photo,combined)
-                combined=refine(combined,probabilities,options.refiner_reject,options.refiner_relabel,options.refiner_margin,options.refiner_fusion)
+                # The crop classifier only processes eligible proposals. Small or
+                # low-score detector boxes remain available for other confidence
+                # settings and AP evaluation, rather than disappearing silently.
+                eligible=lambda box: box['class'] in options.refiner_classes and box['confidence']>=options.refiner_min_score and box['xyxy'][2]-box['xyxy'][0]>=8 and box['xyxy'][3]-box['xyxy'][1]>=8
+                candidates=[{**box,'_original_class':box['class']} for box in combined if eligible(box)]
+                untouched=[box for box in combined if not eligible(box)]
+                probabilities=self.refiner.probabilities(photo,candidates) if candidates else []
+                refined=refine(candidates,probabilities,options.refiner_reject,options.refiner_relabel,options.refiner_margin,options.refiner_fusion)
+                relabeled=any(box['class']!=box['_original_class'] for box in refined)
+                combined=untouched+refined
                 combined=[{k:v for k,v in box.items() if not k.startswith('_')} for box in combined]
-                combined=merge(combined,max(.85,options.merge_iou),max(.98,options.merge_ios),options.max_det)
+                if relabeled:
+                    combined=merge(combined,max(.85,options.merge_iou),max(.98,options.merge_ios),options.max_det)
             elapsed = round((perf_counter() - start) * 1000, 1)
         threshold = options.score_floor if full_scores else options.confidence
         boxes = [{k:v for k,v in box.items() if not k.startswith('_')} for box in combined if box['confidence'] >= threshold]

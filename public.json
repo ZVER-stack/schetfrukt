@@ -2,7 +2,6 @@
   "status": "public-finetuned",
   "vocabulary": "four",
   "weights_sha256": "b2c720c7452e4131b60f088743f5d41aaade129640b35aa7eb3a5988cc2f2525",
-  "selection_source": "reviewed development validation only",
   "settings": {
     "confidence": 0.45,
     "score_floor": 0.001,
@@ -14,13 +13,16 @@
     "tile_overlap": 0.35,
     "merge_iou": 0.5,
     "merge_ios": 0.85,
-    "refiner": false,
-    "refiner_sha256": null,
-    "refiner_reject": 0.8,
-    "refiner_relabel": 0.85,
+    "refiner": true,
+    "refiner_sha256": "33cf87ef77f238feb6d3273f209ebf4f57f14164ae01aa629680db0c176b76da",
+    "refiner_reject": 0.9,
+    "refiner_relabel": 1.0,
     "refiner_margin": 0.15,
     "refiner_fusion": false,
-    "refiner_min_score": 0.03
+    "refiner_min_score": 0.03,
+    "refiner_classes": [
+      "apple"
+    ]
   },
-  "selection_candidate": "blend-0.5"
+  "selection": "Conservative 0.9 unknown-class rejection, no class relabeling; checked on development only."
 }

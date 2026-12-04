@@ -3,6 +3,7 @@ from __future__ import annotations
 import argparse
 import csv
 import io
+import hashlib
 import json
 import re
 import sqlite3
@@ -10,6 +11,7 @@ import threading
 import uuid
 import webbrowser
 from collections import OrderedDict
+from dataclasses import asdict
 from contextlib import closing
 from datetime import datetime
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -76,18 +78,23 @@ class SceneStore:
             return [json.loads(row[0]) for row in rows]
 
 
+def model_signature(detector):
+    payload={'weights_sha256':detector.weights_hash,'settings':asdict(detector.settings)}
+    return hashlib.sha256(json.dumps(payload,sort_keys=True,separators=(',',':')).encode()).hexdigest()
+
+
 def csv_data(records):
     output = io.StringIO(newline='')
     writer = csv.writer(output)
     writer.writerow(['id', 'filename', 'saved_at', 'photo_url', 'width', 'height', *CLASSES,
-                     'model', 'weights_sha256', 'confidence_threshold', 'boxes_xyxy_json'])
+                     'model', 'weights_sha256', 'model_signature', 'confidence_threshold', 'boxes_xyxy_json'])
     for row in records:
         name = row['filename']
         if name.lstrip().startswith(('=', '+', '-', '@')):
             name = "'" + name
         writer.writerow([row['id'], name, row['saved_at'], row['photo_url'], row['width'], row['height'],
                          *(row['counts'][key] for key in CLASSES), row['model'], row['weights_sha256'],
-                         row['confidence_threshold'], json.dumps(row['boxes'], ensure_ascii=False)])
+                         row.get('model_signature',''), row['confidence_threshold'], json.dumps(row['boxes'], ensure_ascii=False)])
     return output.getvalue().encode('utf-8-sig')
 
 
@@ -131,7 +138,8 @@ class Handler(BaseHTTPRequestHandler):
         if url.path == '/api/history':
             return self.json(store.history())
         if url.path == '/api/status':
-            return self.json({'model': self.server.detector.name, 'weights_sha256': self.server.detector.weights_hash, 'frozen': self.server.frozen, 'public_weights': self.server.public_weights})
+            return self.json({'model': self.server.detector.name, 'weights_sha256': self.server.detector.weights_hash,
+                'model_signature':model_signature(self.server.detector),'frozen': self.server.frozen, 'public_weights': self.server.public_weights})
         if url.path == '/api/export':
             arguments = parse_qs(url.query)
             scene_id = arguments.get('id', [None])[0]
@@ -180,7 +188,8 @@ class Handler(BaseHTTPRequestHandler):
             record = {'id': scene_id, 'filename': filename, 'width': photo.width, 'height': photo.height,
                       'photo_url': f'/api/scenes/{scene_id}/photo', 'saved_at': None, 'detected_at': now(),
                       'counts': counts(boxes), 'boxes': boxes, 'inference_ms': elapsed, 'model': detector.name,
-                      'confidence_threshold': detector.settings.confidence, 'weights_sha256': detector.weights_hash}
+                      'confidence_threshold': detector.settings.confidence, 'weights_sha256': detector.weights_hash,
+                      'model_signature':model_signature(detector),'model_settings':asdict(detector.settings)}
             self.server.store.stage(record, photo_bytes(photo))
             return self.json(record, 201)
         match = RECORD_ROUTE.fullmatch(path)

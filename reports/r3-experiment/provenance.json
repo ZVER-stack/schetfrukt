@@ -1,0 +1,887 @@
+{
+  "human_archive_sha256": "fc868cd24ba6a1390be80dc03b37149cb4eced1944c918eed03e4c6a35f11e63",
+  "replacement_cases": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    8
+  ],
+  "whole_basket": "Excluded: partially hidden citrus/green fruit identity remains uncertain. Lower-right pomegranate is not apple.",
+  "train_unique": 541,
+  "train_weighted": 738,
+  "mined_negative_crops": [
+    {
+      "image": "hard-negative-case-8-0.jpg",
+      "parent": "case-8.jpg",
+      "region": [
+        219,
+        0,
+        496,
+        278
+      ],
+      "mining_box": {
+        "class": "apple",
+        "confidence": 0.8299230337142944,
+        "xyxy": [
+          256.0693054199219,
+          22.74521827697754,
+          459.21966552734375,
+          238.9845428466797
+        ]
+      },
+      "truth": "Verified negative parent, no target class; not pseudo-positive labels."
+    },
+    {
+      "image": "hard-negative-case-8-1.jpg",
+      "parent": "case-8.jpg",
+      "region": [
+        248,
+        270,
+        522,
+        408
+      ],
+      "mining_box": {
+        "class": "apple",
+        "confidence": 0.7727592587471008,
+        "xyxy": [
+          284.539794921875,
+          291.5181884765625,
+          486.05816650390625,
+          408.0
+        ]
+      },
+      "truth": "Verified negative parent, no target class; not pseudo-positive labels."
+    },
+    {
+      "image": "hard-negative-negative-009dfe7e81b732cb-0.jpg",
+      "parent": "negative-009dfe7e81b732cb.jpg",
+      "region": [
+        69,
+        101,
+        656,
+        1024
+      ],
+      "mining_box": {
+        "class": "banana",
+        "confidence": 0.25906047224998474,
+        "xyxy": [
+          147.41445922851562,
+          236.8505859375,
+          578.2435302734375,
+          988.1511840820312
+        ]
+      },
+      "truth": "Verified negative parent, no target class; not pseudo-positive labels."
+    },
+    {
+      "image": "hard-negative-negative-06047edced02a386-0.jpg",
+      "parent": "negative-06047edced02a386.jpg",
+      "region": [
+        811,
+        401,
+        1024,
+        720
+      ],
+      "mining_box": {
+        "class": "apple",
+        "confidence": 0.7263949513435364,
+        "xyxy": [
+          844.1417846679688,
+          443.83648681640625,
+          1024.0,
+          677.464111328125
+        ]
+      },
+      "truth": "Verified negative parent, no target class; not pseudo-positive labels."
+    },
+    {
+      "image": "hard-negative-negative-06047edced02a386-1.jpg",
+      "parent": "negative-06047edced02a386.jpg",
+      "region": [
+        50,
+        146,
+        223,
+        391
+      ],
+      "mining_box": {
+        "class": "apple",
+        "confidence": 0.5707444548606873,
+        "xyxy": [
+          73.55064392089844,
+          179.14894104003906,
+          200.10293579101562,
+          358.88360595703125
+        ]
+      },
+      "truth": "Verified negative parent, no target class; not pseudo-positive labels."
+    },
+    {
+      "image": "hard-negative-negative-099bf27e8fc86ec3-0.jpg",
+      "parent": "negative-099bf27e8fc86ec3.jpg",
+      "region": [
+        14,
+        0,
+        1024,
+        1024
+      ],
+      "mining_box": {
+        "class": "pear",
+        "confidence": 0.5531439781188965,
+        "xyxy": [
+          162.28076171875,
+          70.2291030883789,
+          984.0328369140625,
+          960.0404052734375
+        ]
+      },
+      "truth": "Verified negative parent, no target class; not pseudo-positive labels."
+    },
+    {
+      "image": "hard-negative-negative-0e9135fa9d27282f-0.jpg",
+      "parent": "negative-0e9135fa9d27282f.jpg",
+      "region": [
+        172,
+        400,
+        364,
+        631
+      ],
+      "mining_box": {
+        "class": "orange",
+        "confidence": 0.39117154479026794,
+        "xyxy": [
+          197.7237548828125,
+          431.35076904296875,
+          338.91278076171875,
+          600.9222412109375
+        ]
+      },
+      "truth": "Verified negative parent, no target class; not pseudo-positive labels."
+    },
+    {
+      "image": "hard-negative-negative-0e9135fa9d27282f-1.jpg",
+      "parent": "negative-0e9135fa9d27282f.jpg",
+      "region": [
+        454,
+        258,
+        613,
+        456
+      ],
+      "mining_box": {
+        "class": "pear",
+        "confidence": 0.17647023499011993,
+        "xyxy": [
+          475.03125,
+          284.8863220214844,
+          591.77978515625,
+          429.84686279296875
+        ]
+      },
+      "truth": "Verified negative parent, no target class; not pseudo-positive labels."
+    },
+    {
+      "image": "hard-negative-negative-1079896bc0e3834d-0.jpg",
+      "parent": "negative-1079896bc0e3834d.jpg",
+      "region": [
+        6,
+        0,
+        834,
+        768
+      ],
+      "mining_box": {
+        "class": "apple",
+        "confidence": 0.8366882801055908,
+        "xyxy": [
+          116.0560302734375,
+          77.45649719238281,
+          724.3099365234375,
+          685.8130493164062
+        ]
+      },
+      "truth": "Verified negative parent, no target class; not pseudo-positive labels."
+    },
+    {
+      "image": "hard-negative-negative-12fda97ed0de705d-0.jpg",
+      "parent": "negative-12fda97ed0de705d.jpg",
+      "region": [
+        79,
+        0,
+        768,
+        700
+      ],
+      "mining_box": {
+        "class": "apple",
+        "confidence": 0.7715505957603455,
+        "xyxy": [
+          182.99942016601562,
+          0.0,
+          755.2832641601562,
+          593.4869995117188
+        ]
+      },
+      "truth": "Verified negative parent, no target class; not pseudo-positive labels."
+    },
+    {
+      "image": "hard-negative-negative-12fda97ed0de705d-1.jpg",
+      "parent": "negative-12fda97ed0de705d.jpg",
+      "region": [
+        492,
+        215,
+        768,
+        768
+      ],
+      "mining_box": {
+        "class": "banana",
+        "confidence": 0.5081656575202942,
+        "xyxy": [
+          534.7823486328125,
+          299.40411376953125,
+          768.0,
+          768.0
+        ]
+      },
+      "truth": "Verified negative parent, no target class; not pseudo-positive labels."
+    },
+    {
+      "image": "hard-negative-negative-148dd42e9c031846-0.jpg",
+      "parent": "negative-148dd42e9c031846.jpg",
+      "region": [
+        819,
+        413,
+        1024,
+        768
+      ],
+      "mining_box": {
+        "class": "orange",
+        "confidence": 0.12972931563854218,
+        "xyxy": [
+          850.6361083984375,
+          466.51824951171875,
+          1023.7814331054688,
+          760.9885864257812
+        ]
+      },
+      "truth": "Verified negative parent, no target class; not pseudo-positive labels."
+    },
+    {
+      "image": "hard-negative-negative-1524a2879e7a1290-0.jpg",
+      "parent": "negative-1524a2879e7a1290.jpg",
+      "region": [
+        33,
+        397,
+        919,
+        768
+      ],
+      "mining_box": {
+        "class": "apple",
+        "confidence": 0.7990246415138245,
+        "xyxy": [
+          150.62509155273438,
+          453.92657470703125,
+          801.47802734375,
+          768.0
+        ]
+      },
+      "truth": "Verified negative parent, no target class; not pseudo-positive labels."
+    },
+    {
+      "image": "hard-negative-negative-1524a2879e7a1290-1.jpg",
+      "parent": "negative-1524a2879e7a1290.jpg",
+      "region": [
+        110,
+        0,
+        800,
+        622
+      ],
+      "mining_box": {
+        "class": "apple",
+        "confidence": 0.7453432083129883,
+        "xyxy": [
+          201.9124755859375,
+          16.718896865844727,
+          708.3896484375,
+          529.5205688476562
+        ]
+      },
+      "truth": "Verified negative parent, no target class; not pseudo-positive labels."
+    },
+    {
+      "image": "hard-negative-negative-2afd33acdae1db65-0.jpg",
+      "parent": "negative-2afd33acdae1db65.jpg",
+      "region": [
+        521,
+        495,
+        945,
+        883
+      ],
+      "mining_box": {
+        "class": "apple",
+        "confidence": 0.7629198431968689,
+        "xyxy": [
+          577.6585083007812,
+          547.17333984375,
+          888.5921020507812,
+          831.8463745117188
+        ]
+      },
+      "truth": "Verified negative parent, no target class; not pseudo-positive labels."
+    },
+    {
+      "image": "hard-negative-negative-2b8a97d8d8075d4c-0.jpg",
+      "parent": "negative-2b8a97d8d8075d4c.jpg",
+      "region": [
+        486,
+        660,
+        768,
+        768
+      ],
+      "mining_box": {
+        "class": "apple",
+        "confidence": 0.10212097316980362,
+        "xyxy": [
+          529.2536010742188,
+          676.9385986328125,
+          768.0,
+          767.7467651367188
+        ]
+      },
+      "truth": "Verified negative parent, no target class; not pseudo-positive labels."
+    },
+    {
+      "image": "hard-negative-negative-3284e53e6c7b2902-0.jpg",
+      "parent": "negative-3284e53e6c7b2902.jpg",
+      "region": [
+        350,
+        0,
+        714,
+        212
+      ],
+      "mining_box": {
+        "class": "apple",
+        "confidence": 0.8717681169509888,
+        "xyxy": [
+          398.7257995605469,
+          0.0,
+          666.1015625,
+          179.73672485351562
+        ]
+      },
+      "truth": "Verified negative parent, no target class; not pseudo-positive labels."
+    },
+    {
+      "image": "hard-negative-negative-3284e53e6c7b2902-1.jpg",
+      "parent": "negative-3284e53e6c7b2902.jpg",
+      "region": [
+        424,
+        81,
+        770,
+        413
+      ],
+      "mining_box": {
+        "class": "apple",
+        "confidence": 0.7815613150596619,
+        "xyxy": [
+          470.27618408203125,
+          125.2742691040039,
+          724.4386596679688,
+          369.15447998046875
+        ]
+      },
+      "truth": "Verified negative parent, no target class; not pseudo-positive labels."
+    },
+    {
+      "image": "hard-negative-negative-38d3eb00e52365e5-0.jpg",
+      "parent": "negative-38d3eb00e52365e5.jpg",
+      "region": [
+        0,
+        264,
+        463,
+        768
+      ],
+      "mining_box": {
+        "class": "apple",
+        "confidence": 0.8538218140602112,
+        "xyxy": [
+          0.0,
+          337.35546875,
+          392.3405456542969,
+          739.3688354492188
+        ]
+      },
+      "truth": "Verified negative parent, no target class; not pseudo-positive labels."
+    },
+    {
+      "image": "hard-negative-negative-38d3eb00e52365e5-1.jpg",
+      "parent": "negative-38d3eb00e52365e5.jpg",
+      "region": [
+        55,
+        0,
+        638,
+        509
+      ],
+      "mining_box": {
+        "class": "apple",
+        "confidence": 0.850455641746521,
+        "xyxy": [
+          132.38613891601562,
+          30.426916122436523,
+          560.7498779296875,
+          436.31011962890625
+        ]
+      },
+      "truth": "Verified negative parent, no target class; not pseudo-positive labels."
+    },
+    {
+      "image": "hard-negative-negative-42498a88ba8df18e-0.jpg",
+      "parent": "negative-42498a88ba8df18e.jpg",
+      "region": [
+        723,
+        64,
+        1024,
+        383
+      ],
+      "mining_box": {
+        "class": "apple",
+        "confidence": 0.9023812413215637,
+        "xyxy": [
+          765.234375,
+          106.38822174072266,
+          996.4859619140625,
+          340.50091552734375
+        ]
+      },
+      "truth": "Verified negative parent, no target class; not pseudo-positive labels."
+    },
+    {
+      "image": "hard-negative-negative-42498a88ba8df18e-1.jpg",
+      "parent": "negative-42498a88ba8df18e.jpg",
+      "region": [
+        63,
+        464,
+        377,
+        771
+      ],
+      "mining_box": {
+        "class": "apple",
+        "confidence": 0.8929380178451538,
+        "xyxy": [
+          105.15058898925781,
+          507.7359313964844,
+          335.4606018066406,
+          747.4591064453125
+        ]
+      },
+      "truth": "Verified negative parent, no target class; not pseudo-positive labels."
+    },
+    {
+      "image": "hard-negative-negative-53e87587bbc62a7a-0.jpg",
+      "parent": "negative-53e87587bbc62a7a.jpg",
+      "region": [
+        551,
+        0,
+        1024,
+        617
+      ],
+      "mining_box": {
+        "class": "pear",
+        "confidence": 0.6348898410797119,
+        "xyxy": [
+          622.0372924804688,
+          38.172752380371094,
+          1015.5266723632812,
+          528.6846313476562
+        ]
+      },
+      "truth": "Verified negative parent, no target class; not pseudo-positive labels."
+    },
+    {
+      "image": "hard-negative-negative-53e87587bbc62a7a-1.jpg",
+      "parent": "negative-53e87587bbc62a7a.jpg",
+      "region": [
+        774,
+        0,
+        998,
+        296
+      ],
+      "mining_box": {
+        "class": "pear",
+        "confidence": 0.5505772829055786,
+        "xyxy": [
+          804.1744384765625,
+          34.517822265625,
+          968.2978515625,
+          255.8119659423828
+        ]
+      },
+      "truth": "Verified negative parent, no target class; not pseudo-positive labels."
+    },
+    {
+      "image": "hard-negative-negative-67034a68f606a071-0.jpg",
+      "parent": "negative-67034a68f606a071.jpg",
+      "region": [
+        764,
+        0,
+        1024,
+        177
+      ],
+      "mining_box": {
+        "class": "apple",
+        "confidence": 0.9195670485496521,
+        "xyxy": [
+          803.8092041015625,
+          0.24718017876148224,
+          1024.0,
+          150.33206176757812
+        ]
+      },
+      "truth": "Verified negative parent, no target class; not pseudo-positive labels."
+    },
+    {
+      "image": "hard-negative-negative-67034a68f606a071-1.jpg",
+      "parent": "negative-67034a68f606a071.jpg",
+      "region": [
+        545,
+        17,
+        863,
+        324
+      ],
+      "mining_box": {
+        "class": "apple",
+        "confidence": 0.8893274664878845,
+        "xyxy": [
+          587.8125,
+          58.459327697753906,
+          820.62353515625,
+          283.80853271484375
+        ]
+      },
+      "truth": "Verified negative parent, no target class; not pseudo-positive labels."
+    },
+    {
+      "image": "hard-negative-negative-8827ed44a6f8e5cb-0.jpg",
+      "parent": "negative-8827ed44a6f8e5cb.jpg",
+      "region": [
+        0,
+        0,
+        564,
+        488
+      ],
+      "mining_box": {
+        "class": "apple",
+        "confidence": 0.7844343781471252,
+        "xyxy": [
+          50.61723709106445,
+          12.057421684265137,
+          485.9368591308594,
+          415.0018615722656
+        ]
+      },
+      "truth": "Verified negative parent, no target class; not pseudo-positive labels."
+    },
+    {
+      "image": "hard-negative-negative-9f844386435dcaa3-0.jpg",
+      "parent": "negative-9f844386435dcaa3.jpg",
+      "region": [
+        419,
+        704,
+        1024,
+        1024
+      ],
+      "mining_box": {
+        "class": "pear",
+        "confidence": 0.23084713518619537,
+        "xyxy": [
+          511.4678649902344,
+          752.8878173828125,
+          1024.0,
+          1024.0
+        ]
+      },
+      "truth": "Verified negative parent, no target class; not pseudo-positive labels."
+    },
+    {
+      "image": "hard-negative-negative-9f844386435dcaa3-1.jpg",
+      "parent": "negative-9f844386435dcaa3.jpg",
+      "region": [
+        595,
+        0,
+        1024,
+        965
+      ],
+      "mining_box": {
+        "class": "pear",
+        "confidence": 0.2166900634765625,
+        "xyxy": [
+          660.7188720703125,
+          0.0,
+          1023.7883911132812,
+          818.0643920898438
+        ]
+      },
+      "truth": "Verified negative parent, no target class; not pseudo-positive labels."
+    },
+    {
+      "image": "hard-negative-negative-a9c229552df9ac7c-0.jpg",
+      "parent": "negative-a9c229552df9ac7c.jpg",
+      "region": [
+        595,
+        508,
+        789,
+        834
+      ],
+      "mining_box": {
+        "class": "apple",
+        "confidence": 0.584023118019104,
+        "xyxy": [
+          621.2852783203125,
+          551.5338745117188,
+          763.4324951171875,
+          791.05126953125
+        ]
+      },
+      "truth": "Verified negative parent, no target class; not pseudo-positive labels."
+    },
+    {
+      "image": "hard-negative-negative-a9c229552df9ac7c-1.jpg",
+      "parent": "negative-a9c229552df9ac7c.jpg",
+      "region": [
+        192,
+        629,
+        518,
+        939
+      ],
+      "mining_box": {
+        "class": "apple",
+        "confidence": 0.5322126746177673,
+        "xyxy": [
+          235.31689453125,
+          670.1064453125,
+          474.55462646484375,
+          898.3138427734375
+        ]
+      },
+      "truth": "Verified negative parent, no target class; not pseudo-positive labels."
+    },
+    {
+      "image": "hard-negative-negative-b070680d412fd643-0.jpg",
+      "parent": "negative-b070680d412fd643.jpg",
+      "region": [
+        0,
+        63,
+        766,
+        869
+      ],
+      "mining_box": {
+        "class": "apple",
+        "confidence": 0.8976571559906006,
+        "xyxy": [
+          55.099365234375,
+          170.1867218017578,
+          657.27685546875,
+          762.2990112304688
+        ]
+      },
+      "truth": "Verified negative parent, no target class; not pseudo-positive labels."
+    },
+    {
+      "image": "hard-negative-negative-baed270155f40552-0.jpg",
+      "parent": "negative-baed270155f40552.jpg",
+      "region": [
+        215,
+        378,
+        459,
+        603
+      ],
+      "mining_box": {
+        "class": "apple",
+        "confidence": 0.9527232050895691,
+        "xyxy": [
+          247.94833374023438,
+          408.05535888671875,
+          426.51104736328125,
+          573.5202026367188
+        ]
+      },
+      "truth": "Verified negative parent, no target class; not pseudo-positive labels."
+    },
+    {
+      "image": "hard-negative-negative-baed270155f40552-1.jpg",
+      "parent": "negative-baed270155f40552.jpg",
+      "region": [
+        360,
+        432,
+        578,
+        650
+      ],
+      "mining_box": {
+        "class": "apple",
+        "confidence": 0.8922262787818909,
+        "xyxy": [
+          389.5414123535156,
+          461.70074462890625,
+          549.24462890625,
+          621.3516235351562
+        ]
+      },
+      "truth": "Verified negative parent, no target class; not pseudo-positive labels."
+    },
+    {
+      "image": "hard-negative-negative-c3241e09dac30d65-0.jpg",
+      "parent": "negative-c3241e09dac30d65.jpg",
+      "region": [
+        294,
+        116,
+        725,
+        552
+      ],
+      "mining_box": {
+        "class": "apple",
+        "confidence": 0.7396032810211182,
+        "xyxy": [
+          351.7022399902344,
+          174.22537231445312,
+          667.8059692382812,
+          494.33465576171875
+        ]
+      },
+      "truth": "Verified negative parent, no target class; not pseudo-positive labels."
+    },
+    {
+      "image": "hard-negative-negative-c3241e09dac30d65-1.jpg",
+      "parent": "negative-c3241e09dac30d65.jpg",
+      "region": [
+        407,
+        0,
+        810,
+        336
+      ],
+      "mining_box": {
+        "class": "apple",
+        "confidence": 0.6502289175987244,
+        "xyxy": [
+          460.974365234375,
+          1.50927734375,
+          756.8916625976562,
+          285.112548828125
+        ]
+      },
+      "truth": "Verified negative parent, no target class; not pseudo-positive labels."
+    },
+    {
+      "image": "hard-negative-new-oi-85aaef881bbd03ae-0.jpg",
+      "parent": "new-oi-85aaef881bbd03ae.jpg",
+      "region": [
+        659,
+        0,
+        1024,
+        289
+      ],
+      "mining_box": {
+        "class": "apple",
+        "confidence": 0.6745014786720276,
+        "xyxy": [
+          714.837890625,
+          0.0,
+          1024.0,
+          244.70004272460938
+        ]
+      },
+      "truth": "Verified negative parent, no target class; not pseudo-positive labels."
+    },
+    {
+      "image": "hard-negative-new-oi-85aaef881bbd03ae-1.jpg",
+      "parent": "new-oi-85aaef881bbd03ae.jpg",
+      "region": [
+        0,
+        0,
+        276,
+        537
+      ],
+      "mining_box": {
+        "class": "pear",
+        "confidence": 0.5110122561454773,
+        "xyxy": [
+          0.29621583223342896,
+          4.214697360992432,
+          234.23587036132812,
+          455.97088623046875
+        ]
+      },
+      "truth": "Verified negative parent, no target class; not pseudo-positive labels."
+    },
+    {
+      "image": "hard-negative-new-oi-8ce6d8afb2779d20-0.jpg",
+      "parent": "new-oi-8ce6d8afb2779d20.jpg",
+      "region": [
+        0,
+        0,
+        953,
+        768
+      ],
+      "mining_box": {
+        "class": "apple",
+        "confidence": 0.8154827952384949,
+        "xyxy": [
+          87.78581237792969,
+          0.0,
+          820.7352294921875,
+          703.8881225585938
+        ]
+      },
+      "truth": "Verified negative parent, no target class; not pseudo-positive labels."
+    },
+    {
+      "image": "hard-negative-new-oi-93a65ad209801d34-0.jpg",
+      "parent": "new-oi-93a65ad209801d34.jpg",
+      "region": [
+        0,
+        0,
+        1024,
+        1024
+      ],
+      "mining_box": {
+        "class": "apple",
+        "confidence": 0.6298866868019104,
+        "xyxy": [
+          96.4659194946289,
+          37.20771408081055,
+          970.3524169921875,
+          949.3299560546875
+        ]
+      },
+      "truth": "Verified negative parent, no target class; not pseudo-positive labels."
+    },
+    {
+      "image": "user-pomegranate-negative-0.jpg",
+      "parent": "case-7.jpg",
+      "region": [
+        660,
+        625,
+        810,
+        740
+      ],
+      "truth": "User-identified pomegranate; no apple annotation."
+    },
+    {
+      "image": "user-pomegranate-negative-1.jpg",
+      "parent": "case-7.jpg",
+      "region": [
+        680,
+        640,
+        790,
+        730
+      ],
+      "truth": "User-identified pomegranate; no apple annotation."
+    }
+  ],
+  "evaluation": "87 development val retained; 13 prior test photos remain excluded from train and are now known regression, not a new independent test.",
+  "quarantined_parents": {
+    "new-wc-162557717.jpg": "Avocados photo also contains visible apples at left/background. Empty whole-image label is incomplete.",
+    "new-oi-a4dd75d633c1d657.jpg": "Turkey photo contains two apples in background; not a valid whole-image negative.",
+    "oi-6d7f17b17e058de9.jpg": "Whole yellow citrus identity uncertain; do not use as an empty target label.",
+    "oi-8a32ad6d6dcc35ab.jpg": "Whole yellow citrus species uncertain; quarantine instead of guessing."
+  },
+  "crop_review": "All 88 proposed crops visually reviewed. Kept only certain peaches, nectarines, mango/pomegranate/lemon lookalikes, quince and user-identified pomegranate. Removed uncertain whole-fruit, illustrations and screen/photo crops."
+}

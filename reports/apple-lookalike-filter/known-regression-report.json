@@ -1,0 +1,51 @@
+{
+  "warning": "These 13 photos are a previously viewed regression set. This is not a new independent test and did not calibrate the 0.9 filter threshold.",
+  "map50": 0.8089717900361465,
+  "map50_95": 0.48319410666282636,
+  "classes": {
+    "apple": {
+      "precision": 0.6666666666666666,
+      "recall": 0.7692307692307693,
+      "f1": 0.7142857142857142,
+      "gt": 13,
+      "tp": 10,
+      "fp": 5,
+      "fn": 3,
+      "mae": 0.46153846153846156
+    },
+    "banana": {
+      "precision": 1.0,
+      "recall": 0.7777777777777778,
+      "f1": 0.8750000000000001,
+      "gt": 9,
+      "tp": 7,
+      "fp": 0,
+      "fn": 2,
+      "mae": 0.15384615384615385
+    },
+    "pear": {
+      "precision": 0.9230769230769231,
+      "recall": 0.6,
+      "f1": 0.7272727272727274,
+      "gt": 20,
+      "tp": 12,
+      "fp": 1,
+      "fn": 8,
+      "mae": 0.6923076923076923
+    },
+    "orange": {
+      "precision": 1.0,
+      "recall": 0.8333333333333334,
+      "f1": 0.9090909090909091,
+      "gt": 6,
+      "tp": 5,
+      "fp": 0,
+      "fn": 1,
+      "mae": 0.07692307692307693
+    }
+  },
+  "macro_f1": 0.8064123376623377,
+  "count_mae": 0.7692307692307693,
+  "iou": 0.5,
+  "confidence": 0.45
+}
