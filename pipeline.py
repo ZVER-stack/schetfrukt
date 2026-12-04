@@ -164,7 +164,7 @@ def main():
     check.add_argument('--output', type=Path, default=ROOT / 'reports/data-audit.json')
     fit = commands.add_parser('train')
     fit.add_argument('--root', type=Path, default=ROOT / 'data/own')
-    fit.add_argument('--seed-weights', type=Path, default=ROOT / 'weights/yolo11n.pt')
+    fit.add_argument('--seed-weights', type=Path, default=ROOT / 'weights/public-fruit.pt')
     fit.add_argument('--output', type=Path, default=ROOT / 'weights/final.pt')
     fit.add_argument('--run', type=Path, default=ROOT / 'runs/own-01')
     fit.add_argument('--epochs', type=int, default=20)

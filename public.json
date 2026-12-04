@@ -1,0 +1,12 @@
+{
+  "status": "public-finetuned",
+  "weights_sha256": "9292a2bbe553568db4272265495e65c9d2e0dd86c4a6cfc4600b3c3fa361b12d",
+  "vocabulary": "four",
+  "settings": {
+    "confidence": 0.4,
+    "score_floor": 0.001,
+    "nms_iou": 0.6,
+    "image_size": 448,
+    "max_det": 100
+  }
+}

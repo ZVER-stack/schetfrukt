@@ -6,3 +6,5 @@ data/
 runs/
 weights/*.pt
 *.cache
+Ultralytics/
+!weights/public-fruit.pt

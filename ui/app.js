@@ -93,7 +93,8 @@ function draw(record) {
     elements['image-name'].textContent = record.filename;
     const time = record.saved_at ? ` · ${localDate(record.saved_at)}` : '';
     elements['image-info'].textContent = `${record.width} × ${record.height} · ${Math.round(record.inference_ms)} мс${time}`;
-    elements.threshold.textContent = `Порог уверенности ${percent(record.confidence_threshold)}`;
+    const source = record.model ? ` · ${record.model}` : '';
+    elements.threshold.textContent = `Порог уверенности ${percent(record.confidence_threshold)}${source}`;
     for (const box of record.boxes) addBox(box, record);
   }
   drawHistory();
@@ -193,5 +194,5 @@ elements['export-all'].addEventListener('click', () => exportRecords());
 draw(null);
 request('/api/history').then(records => { history = records; drawHistory(); }).catch(error => status(error.message, true));
 request('/api/status').then(info => {
-  elements.model.textContent = info.frozen ? 'Локальная модель · зафиксированные веса' : 'Локальная модель · демонстрационные веса';
+  elements.model.textContent = info.frozen ? 'Локальная модель · зафиксированные веса' : info.public_weights ? 'YOLO · обучение на открытых фото' : 'Локальная модель';
 }).catch(error => status(error.message, true));

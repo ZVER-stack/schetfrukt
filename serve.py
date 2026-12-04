@@ -131,7 +131,7 @@ class Handler(BaseHTTPRequestHandler):
         if url.path == '/api/history':
             return self.json(store.history())
         if url.path == '/api/status':
-            return self.json({'model': self.server.detector.name, 'frozen': self.server.frozen})
+            return self.json({'model': self.server.detector.name, 'frozen': self.server.frozen, 'public_weights': self.server.public_weights})
         if url.path == '/api/export':
             arguments = parse_qs(url.query)
             scene_id = arguments.get('id', [None])[0]
@@ -191,11 +191,12 @@ class Handler(BaseHTTPRequestHandler):
         return self.missing()
 
 
-def server(detector, db, port=8000, frozen=False):
+def server(detector, db, port=8000, frozen=False, public_weights=False):
     instance = ThreadingHTTPServer(('127.0.0.1', port), Handler)
     instance.store = SceneStore(db)
     instance.detector = detector
     instance.frozen = frozen
+    instance.public_weights = public_weights
     return instance
 
 
@@ -212,14 +213,16 @@ if __name__ == '__main__':
     release_config = ROOT / 'release.json'
     if args.weights is None and args.config is None and release_weights.is_file() and release_config.is_file():
         args.weights, args.config = release_weights, release_config
-    args.weights = args.weights or ROOT / 'weights/demo-fruit.pt'
-    args.config = args.config or ROOT / 'demo.json'
+    args.weights = args.weights or ROOT / 'weights/public-fruit.pt'
+    args.config = args.config or ROOT / 'public.json'
     try:
         settings, weights_hash, vocabulary = config(args.config)
         detector = Detector(args.weights, settings, weights_hash, args.device, vocabulary)
     except (ValueError, OSError, ImportError) as exc:
         parser.exit(1, f'{exc}\n')
-    with server(detector, args.db, args.port, frozen=bool(weights_hash) and vocabulary == 'four') as instance:
+    stage = json.loads(args.config.read_text(encoding='utf-8-sig')).get('status')
+    with server(detector, args.db, args.port, frozen=stage == 'frozen-after-own-validation',
+                public_weights=stage == 'public-finetuned') as instance:
         address = f'http://127.0.0.1:{instance.server_port}'
         print(f'СчётФрукт — {address}', flush=True)
         if args.open:

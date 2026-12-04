@@ -1,0 +1,19 @@
+{
+  "images": {
+    "val": 60,
+    "train": 240
+  },
+  "objects": {
+    "train": {
+      "apple": 156,
+      "banana": 169,
+      "orange": 140
+    },
+    "val": {
+      "apple": 35,
+      "banana": 40,
+      "orange": 42
+    }
+  },
+  "omitted": []
+}

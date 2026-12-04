@@ -29,6 +29,7 @@ class Settings:
     nms_iou: float = 0.6
     image_size: int = 640
     max_det: int = 100
+    augment: bool = False
 
     def __post_init__(self):
         if not 0 < self.score_floor <= self.confidence <= 1:
@@ -115,7 +116,7 @@ class Detector:
             result = self.model.predict(
                 source=photo, conf=options.score_floor, iou=options.nms_iou,
                 imgsz=options.image_size, max_det=options.max_det, device=self.device,
-                verbose=False, agnostic_nms=False,
+                verbose=False, agnostic_nms=False, augment=options.augment,
             )[0]
             rows = result.boxes.data.cpu().tolist()
             elapsed = round((perf_counter() - start) * 1000, 1)
