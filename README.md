@@ -1,4 +1,4 @@
-> **Готовая Windows-сборка** — [СчётФрукт v0.4.1](https://github.com/ZVER-stack/schetfrukt/releases/tag/v0.4.1). В архиве `SchetFrukt-Final-Windows.zip` объединены распознавание V5 с весами Colab для садовых кадров, уточнение рамок и КБЖУ. [Запуск на порту 8002](docs/nutrition-final-build.md).
+> **Готовая Windows-сборка** — [СчётФрукт v0.4.2](https://github.com/ZVER-stack/schetfrukt/releases/tag/v0.4.2). В архиве `SchetFrukt-Final-Windows.zip` объединены распознавание V5 с весами Colab для садовых кадров, уточнение рамок и КБЖУ. [Запуск на порту 8002](docs/nutrition-final-build.md).
 >
 > Предыдущие [сборка с КБЖУ](https://github.com/ZVER-stack/schetfrukt/releases/tag/v0.3.10-nutrition) и [сборка с уточнением рамок](https://github.com/ZVER-stack/schetfrukt/releases/tag/v0.3.11-tight-boxes-testing) доступны в архиве релизов.
 >

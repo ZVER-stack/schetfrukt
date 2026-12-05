@@ -98,7 +98,7 @@ class SceneStore:
 
 def model_signature(detector):
     settings = asdict(detector.settings)
-    for name in ('tight_boxes', 'banana_recheck'):
+    for name in ('tight_boxes', 'banana_recheck', 'focus_recheck'):
         if not settings.get(name):
             settings.pop(name, None)
     payload = {'weights_sha256': detector.weights_hash, 'settings': settings}

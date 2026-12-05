@@ -54,10 +54,11 @@ class Settings:
     class_score_offsets: tuple[float, ...] = (0.,0.,0.,0.)
     tight_boxes: bool = False
     banana_recheck: bool = False
+    focus_recheck: bool = False
 
     def __post_init__(self):
-        if self.banana_recheck and not self.refiner:
-            raise ValueError('Для повторной проверки бананов нужна уточняющая модель.')
+        if (self.banana_recheck or self.focus_recheck) and not self.refiner:
+            raise ValueError('Для повторной проверки нужна уточняющая модель.')
         if not 0 < self.score_floor <= self.confidence <= 1:
             raise ValueError('Некорректный порог уверенности.')
         if not 0 < self.nms_iou <= 1 or self.max_det != 100:
@@ -169,7 +170,7 @@ class Detector:
                 raise ValueError('Хеш модели выбора сцены не совпадает с конфигурацией.')
             from scene_router import SceneRouter
             self.scene_router=SceneRouter(router_path,self.refiner,sha256(path.parent/'crop-refiner.pt'))
-            expert_settings=replace(settings,scene_router_sha256=None,orchard_weights_sha256=None,image_size=settings.orchard_image_size,tight_boxes=False,banana_recheck=False,
+            expert_settings=replace(settings,scene_router_sha256=None,orchard_weights_sha256=None,image_size=settings.orchard_image_size,tight_boxes=False,banana_recheck=False,focus_recheck=False,
                 refiner_sha256=settings.orchard_refiner_sha256 or settings.refiner_sha256,
                 refiner_reject=settings.orchard_refiner_reject,refiner_relabel=settings.orchard_refiner_relabel,refiner_classes=settings.orchard_refiner_classes,class_score_offsets=(0.,0.,0.,0.))
             self.orchard_detector=Detector(path.parent/'orchard/public-fruit.pt',expert_settings,settings.orchard_weights_sha256,device,vocabulary)
@@ -235,11 +236,14 @@ class Detector:
                     combined=merge(combined,max(.85,options.merge_iou),max(.98,options.merge_ios),options.max_det)
             offsets=dict(zip(CLASSES,options.class_score_offsets))
             combined=[{**box,'confidence':calibrate_score(box['confidence'],offsets[box['class']])} for box in combined]
+            threshold = options.score_floor if full_scores else options.confidence
+            boxes = [{k:v for k,v in box.items() if not k.startswith('_')} for box in combined if box['confidence'] >= threshold]
+            if options.focus_recheck and not full_scores:
+                from focused_fruit import recheck_group
+                boxes = recheck_group(self, photo, boxes)
             elapsed = round((perf_counter() - start) * 1000, 1)
-        threshold = options.score_floor if full_scores else options.confidence
-        boxes = [{k:v for k,v in box.items() if not k.startswith('_')} for box in combined if box['confidence'] >= threshold]
         if options.tight_boxes and not full_scores:
             from tight_fruit_boxes import tighten_boxes
-            boxes = tighten_boxes(photo, boxes)
+            boxes = tighten_boxes(photo, boxes, refine_colour=options.focus_recheck)
             elapsed = round((perf_counter() - start) * 1000, 1)
         return boxes, elapsed
