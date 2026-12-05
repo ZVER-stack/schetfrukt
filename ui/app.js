@@ -265,5 +265,4 @@ request('/api/nutrition').then(reference => {
 request('/api/status').then(info => {
   activeModelHash = info.weights_sha256;
   activeModelSignature = info.model_signature;
-  elements.model.textContent = info.model_label || (info.frozen ? 'Локальная модель · зафиксированные веса' : info.public_weights ? 'YOLO · обучение на открытых фото' : 'Локальная модель');
 }).catch(error => status(error.message, true));

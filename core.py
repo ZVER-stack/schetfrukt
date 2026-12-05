@@ -52,6 +52,7 @@ class Settings:
     orchard_refiner_relabel: float = 1.
     orchard_refiner_classes: tuple[str, ...] = ('apple',)
     class_score_offsets: tuple[float, ...] = (0.,0.,0.,0.)
+    tight_boxes: bool = False
 
     def __post_init__(self):
         if not 0 < self.score_floor <= self.confidence <= 1:
@@ -165,7 +166,7 @@ class Detector:
                 raise ValueError('Хеш модели выбора сцены не совпадает с конфигурацией.')
             from scene_router import SceneRouter
             self.scene_router=SceneRouter(router_path,self.refiner,sha256(path.parent/'crop-refiner.pt'))
-            expert_settings=replace(settings,scene_router_sha256=None,orchard_weights_sha256=None,image_size=settings.orchard_image_size,
+            expert_settings=replace(settings,scene_router_sha256=None,orchard_weights_sha256=None,image_size=settings.orchard_image_size,tight_boxes=False,
                 refiner_sha256=settings.orchard_refiner_sha256 or settings.refiner_sha256,
                 refiner_reject=settings.orchard_refiner_reject,refiner_relabel=settings.orchard_refiner_relabel,refiner_classes=settings.orchard_refiner_classes,class_score_offsets=(0.,0.,0.,0.))
             self.orchard_detector=Detector(path.parent/'orchard/public-fruit.pt',expert_settings,settings.orchard_weights_sha256,device,vocabulary)
@@ -222,4 +223,8 @@ class Detector:
             elapsed = round((perf_counter() - start) * 1000, 1)
         threshold = options.score_floor if full_scores else options.confidence
         boxes = [{k:v for k,v in box.items() if not k.startswith('_')} for box in combined if box['confidence'] >= threshold]
+        if options.tight_boxes and not full_scores:
+            from tight_fruit_boxes import tighten_boxes
+            boxes = tighten_boxes(photo, boxes)
+            elapsed = round((perf_counter() - start) * 1000, 1)
         return boxes, elapsed
