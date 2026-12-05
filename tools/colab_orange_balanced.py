@@ -55,18 +55,31 @@ def prepare(root,public,own_root):
 def train(a):
  import torch,ultralytics
  from ultralytics import YOLO
- if not torch.cuda.is_available():raise RuntimeError('Select a GPU runtime')
+ device=getattr(a,'device','0');threads=getattr(a,'threads',4)
+ if device!='cpu' and not torch.cuda.is_available():raise RuntimeError('Select a GPU runtime or explicitly use --device cpu')
+ torch.set_num_threads(threads)
  plan=prepare(a.root,a.public,a.own);run=a.run
+ if getattr(a,'resume',False):
+  recipe=json.loads((run/'recipe.json').read_text())
+  if recipe['plan_fingerprint']!=plan['fingerprint']:raise ValueError('Resume data or split changed')
+  if recipe['seed_sha256']!=ASSETS['own-adapted-seed.pt']:raise ValueError('Resume seed differs')
+  if (run/'training-complete.json').is_file():print('Training already complete; evaluate the preserved run.',flush=True);return
+  checkpoint=run/'fit/weights/last.pt'
+  if not checkpoint.is_file():raise ValueError('No saved last.pt to resume')
+  events=run/'resume-events.json';history=json.loads(events.read_text()) if events.exists() else []
+  history.append({'checkpoint_sha256':c.sha(checkpoint),'device':device,'python':sys.version,'torch':torch.__version__,'ultralytics':ultralytics.__version__});c.write_json(events,history)
+  YOLO(str(checkpoint)).train(resume=True,device=device,workers=0 if device=='cpu' else 2)
+  c.write_json(run/'training-complete.json',{'weights':{p.name:c.sha(p) for p in (run/'fit/weights').glob('*.pt')}});print('BALANCED ORANGE RESUME COMPLETE',run,flush=True);return
  if (run/'fit').exists():raise ValueError('Choose a new run directory; preserve previous results')
  run.mkdir(parents=True,exist_ok=True);seed=a.root/'downloads/own-adapted-seed.pt'
- options=dict(data=str(a.root/'data.yaml'),project=str(run),name='fit',epochs=a.epochs,patience=8,imgsz=640,batch=8,device='0',workers=2,
+ options=dict(data=str(a.root/'data.yaml'),project=str(run),name='fit',epochs=a.epochs,patience=8,imgsz=getattr(a,'size',640),batch=8,device=device,workers=2,freeze=getattr(a,'freeze',None),
   optimizer='AdamW',lr0=.0001,lrf=.1,weight_decay=.0005,warmup_epochs=1,mosaic=.35,close_mosaic=4,mixup=0.,degrees=8,translate=.08,scale=.3,
   hsv_h=.012,hsv_s=.35,hsv_v=.4,fliplr=.5,flipud=0.,seed=20261205,deterministic=True,save=True,save_period=5,plots=True,cache=False,max_det=100)
- c.write_json(run/'recipe.json',{'seed_sha256':c.sha(seed),'plan_fingerprint':plan['fingerprint'],'options':options,'environment':{'python':sys.version,'torch':torch.__version__,'ultralytics':ultralytics.__version__,'gpu':torch.cuda.get_device_name(0)}})
+ c.write_json(run/'recipe.json',{'seed_sha256':c.sha(seed),'plan_fingerprint':plan['fingerprint'],'options':options,'environment':{'python':sys.version,'torch':torch.__version__,'ultralytics':ultralytics.__version__,'device':device,'threads':threads,'gpu':torch.cuda.get_device_name(0) if device!='cpu' else None}})
  shutil.copy2(a.root/'plan.json',run/'plan.json');YOLO(str(seed)).train(**options)
  c.write_json(run/'training-complete.json',{'weights':{p.name:c.sha(p) for p in (run/'fit/weights').glob('*.pt')}});print('BALANCED ORANGE TRAINING COMPLETE',run,flush=True)
 if __name__=='__main__':
- p=argparse.ArgumentParser(description=__doc__);p.add_argument('stage',choices=['prepare','train']);p.add_argument('--root',type=Path,required=True);p.add_argument('--public',type=Path,required=True);p.add_argument('--own',type=Path,required=True);p.add_argument('--run',type=Path);p.add_argument('--epochs',type=int,default=20);a=p.parse_args()
+ p=argparse.ArgumentParser(description=__doc__);p.add_argument('stage',choices=['prepare','train']);p.add_argument('--root',type=Path,required=True);p.add_argument('--public',type=Path,required=True);p.add_argument('--own',type=Path,required=True);p.add_argument('--run',type=Path);p.add_argument('--epochs',type=int,default=20);p.add_argument('--device',default='0');p.add_argument('--threads',type=int,default=4);p.add_argument('--freeze',type=int);p.add_argument('--size',type=int,default=640);p.add_argument('--resume',action='store_true');a=p.parse_args()
  if a.stage=='prepare':prepare(a.root,a.public,a.own)
  else:
   if not a.run:p.error('--run required')
