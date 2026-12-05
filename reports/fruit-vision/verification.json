@@ -1,0 +1,25 @@
+{
+  "passed": true,
+  "weights_unchanged": true,
+  "inference_code_unchanged": true,
+  "model_signature": "1aa58c4abae891ef01e1b56b20882837c2ba7dee17ae6d7e1708d1c6c91dfcfa",
+  "live_url": "http://127.0.0.1:8002/",
+  "live_title": "Fruit Vision",
+  "tests": {
+    "status": "passed",
+    "count": 66,
+    "command": "python -m unittest discover -s tests -v"
+  },
+  "full_pipeline_batch_smoke": {
+    "image": "20261205_002719.jpg",
+    "counts": {
+      "apple": 1,
+      "banana": 3,
+      "pear": 0,
+      "orange": 0
+    },
+    "passed": true
+  },
+  "cached_metrics_reproduced": true,
+  "readme_local_links_valid": true
+}

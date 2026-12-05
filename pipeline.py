@@ -157,7 +157,7 @@ def organizers(args):
 
 
 def main():
-    parser = argparse.ArgumentParser(description='Данные, обучение и проверка СчётФрукта.')
+    parser = argparse.ArgumentParser(description='Данные, обучение и проверка Fruit Vision.')
     commands = parser.add_subparsers(dest='command', required=True)
     check = commands.add_parser('audit')
     check.add_argument('--root', type=Path, default=ROOT / 'data/own')
