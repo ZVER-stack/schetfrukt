@@ -1,0 +1,109 @@
+{
+  "classes": {
+    "apple": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "gt": 0,
+      "tp": 0,
+      "fp": 37,
+      "fn": 0,
+      "mae": 2.0555555555555554
+    },
+    "banana": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "gt": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "mae": 0.0
+    },
+    "pear": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "gt": 0,
+      "tp": 0,
+      "fp": 5,
+      "fn": 0,
+      "mae": 0.2777777777777778
+    },
+    "orange": {
+      "precision": 0.5,
+      "recall": 0.045454545454545456,
+      "f1": 0.08333333333333334,
+      "gt": 22,
+      "tp": 1,
+      "fp": 1,
+      "fn": 21,
+      "mae": 1.1111111111111112
+    }
+  },
+  "macro_f1": 0.020833333333333336,
+  "count_mae": 2.2222222222222223,
+  "iou": 0.5,
+  "confidence": 0.45,
+  "map50": 0.061076732673267325,
+  "map50_95": 0.030926155115511552,
+  "classes_present": [
+    "orange"
+  ],
+  "macro_f1_present": 0.08333333333333334,
+  "images": 18,
+  "mean_inference_ms": 255.77777777777777,
+  "negative_false_positives": 0,
+  "by_source": {
+    "orange-audit18": {
+      "images": 18,
+      "classes": {
+        "apple": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "gt": 0,
+          "tp": 0,
+          "fp": 37,
+          "fn": 0,
+          "mae": 2.0555555555555554
+        },
+        "banana": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "gt": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "mae": 0.0
+        },
+        "pear": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "gt": 0,
+          "tp": 0,
+          "fp": 5,
+          "fn": 0,
+          "mae": 0.2777777777777778
+        },
+        "orange": {
+          "precision": 0.5,
+          "recall": 0.045454545454545456,
+          "f1": 0.08333333333333334,
+          "gt": 22,
+          "tp": 1,
+          "fp": 1,
+          "fn": 21,
+          "mae": 1.1111111111111112
+        }
+      },
+      "macro_f1": 0.020833333333333336,
+      "count_mae": 2.2222222222222223,
+      "iou": 0.5,
+      "confidence": 0.45,
+      "macro_f1_present": 0.08333333333333334
+    }
+  }
+}
