@@ -1,0 +1,151 @@
+{
+  "weights_sha256": "b2c720c7452e4131b60f088743f5d41aaade129640b35aa7eb3a5988cc2f2525",
+  "settings": {
+    "confidence": 0.35,
+    "score_floor": 0.001,
+    "nms_iou": 0.6,
+    "image_size": 640,
+    "max_det": 100,
+    "augment": false,
+    "tile_size": 0,
+    "tile_overlap": 0.35,
+    "merge_iou": 0.5,
+    "merge_ios": 0.85,
+    "refiner": true,
+    "refiner_sha256": "84a166204123c90aa4a2adb55d2a73724db3f042756bca4e39fcc7af41923fa9",
+    "refiner_reject": 0.9,
+    "refiner_relabel": 0.75,
+    "refiner_margin": 0.15,
+    "refiner_fusion": false,
+    "refiner_min_score": 0.03,
+    "refiner_classes": [
+      "apple",
+      "banana",
+      "pear",
+      "orange"
+    ],
+    "scene_router_sha256": "bfd2197474346fc025c62da4a10e3d0704d62bf610a14c285d741d7d627c78a4",
+    "orchard_weights_sha256": "0c5669dd31af9364d387b410fd9ce8c241dbecce053f3aaa249c854a7dbd5d5e",
+    "scene_router_threshold": 0.6,
+    "orchard_image_size": 768,
+    "orchard_refiner_sha256": "33cf87ef77f238feb6d3273f209ebf4f57f14164ae01aa629680db0c176b76da",
+    "orchard_refiner_reject": 0.9,
+    "orchard_refiner_relabel": 1.0,
+    "orchard_refiner_classes": [
+      "apple"
+    ],
+    "class_score_offsets": [
+      -0.4183685129440723,
+      0.0,
+      0.0,
+      -0.6190392084062235
+    ]
+  },
+  "warning": "Fixed-configuration regression check; these are known scenes, not an independent test.",
+  "groups": {
+    "known-regression": {
+      "images": 13,
+      "classes": {
+        "apple": {
+          "precision": 0.625,
+          "recall": 0.7692307692307693,
+          "f1": 0.6896551724137931,
+          "gt": 13,
+          "tp": 10,
+          "fp": 6,
+          "fn": 3,
+          "mae": 0.5384615384615384
+        },
+        "banana": {
+          "precision": 1.0,
+          "recall": 0.7777777777777778,
+          "f1": 0.8750000000000001,
+          "gt": 9,
+          "tp": 7,
+          "fp": 0,
+          "fn": 2,
+          "mae": 0.15384615384615385
+        },
+        "pear": {
+          "precision": 1.0,
+          "recall": 0.65,
+          "f1": 0.787878787878788,
+          "gt": 20,
+          "tp": 13,
+          "fp": 0,
+          "fn": 7,
+          "mae": 0.5384615384615384
+        },
+        "orange": {
+          "precision": 1.0,
+          "recall": 0.8333333333333334,
+          "f1": 0.9090909090909091,
+          "gt": 6,
+          "tp": 5,
+          "fp": 0,
+          "fn": 1,
+          "mae": 0.07692307692307693
+        }
+      },
+      "macro_f1": 0.8154062173458726,
+      "count_mae": 0.6923076923076923,
+      "iou": 0.5,
+      "confidence": 0.35,
+      "map50": 0.8062888767060289,
+      "map50_95": 0.4826480918332622,
+      "negative_false_positives": 1
+    },
+    "user-known-training": {
+      "images": 7,
+      "classes": {
+        "apple": {
+          "precision": 1.0,
+          "recall": 0.7857142857142857,
+          "f1": 0.88,
+          "gt": 14,
+          "tp": 11,
+          "fp": 0,
+          "fn": 3,
+          "mae": 0.42857142857142855
+        },
+        "banana": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "gt": 1,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "mae": 0.0
+        },
+        "pear": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "gt": 12,
+          "tp": 12,
+          "fp": 0,
+          "fn": 0,
+          "mae": 0.0
+        },
+        "orange": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "gt": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "mae": 0.0
+        }
+      },
+      "macro_f1": 0.72,
+      "count_mae": 0.42857142857142855,
+      "iou": 0.5,
+      "confidence": 0.35,
+      "map50": 0.9777696833228474,
+      "map50_95": 0.6555513870785072,
+      "negative_false_positives": 0
+    }
+  }
+}

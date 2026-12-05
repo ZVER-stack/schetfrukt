@@ -1,0 +1,50 @@
+{
+  "status": "development-verified-experimental-not-deployed",
+  "vocabulary": "four",
+  "weights_sha256": "b2c720c7452e4131b60f088743f5d41aaade129640b35aa7eb3a5988cc2f2525",
+  "settings": {
+    "confidence": 0.35,
+    "score_floor": 0.001,
+    "nms_iou": 0.6,
+    "image_size": 640,
+    "max_det": 100,
+    "augment": false,
+    "tile_size": 0,
+    "tile_overlap": 0.35,
+    "merge_iou": 0.5,
+    "merge_ios": 0.85,
+    "refiner": true,
+    "refiner_sha256": "84a166204123c90aa4a2adb55d2a73724db3f042756bca4e39fcc7af41923fa9",
+    "refiner_reject": 0.9,
+    "refiner_relabel": 0.75,
+    "refiner_margin": 0.15,
+    "refiner_fusion": false,
+    "refiner_min_score": 0.03,
+    "refiner_classes": [
+      "apple",
+      "banana",
+      "pear",
+      "orange"
+    ],
+    "scene_router_sha256": "bfd2197474346fc025c62da4a10e3d0704d62bf610a14c285d741d7d627c78a4",
+    "orchard_weights_sha256": "0c5669dd31af9364d387b410fd9ce8c241dbecce053f3aaa249c854a7dbd5d5e",
+    "scene_router_threshold": 0.6,
+    "orchard_image_size": 768,
+    "orchard_refiner_sha256": "33cf87ef77f238feb6d3273f209ebf4f57f14164ae01aa629680db0c176b76da",
+    "orchard_refiner_reject": 0.9,
+    "orchard_refiner_classes": [
+      "apple"
+    ],
+    "class_score_offsets": [
+      -0.4183685129440723,
+      0.0,
+      0.0,
+      -0.6190392084062235
+    ],
+    "orchard_refiner_relabel": 1.0
+  },
+  "selection": "Operating points chosen on own development, with public/source and known-case regression guards. Orange audit18 was evaluated once after freezing V5; it is now known to this project and cannot be called fresh for later tuned versions.",
+  "own_data": "https://github.com/ZVER-stack/schetfrukt/releases/tag/v0.3.5-own-reviewed",
+  "rejection": "Own58/public292 gains did not transfer to known13 and seven additional orange scenes; see orange-capture-audit and v4-known-scenes reports.",
+  "limitations": "Orange audit18: TP2/22, orangeF1=0.16. V3 remains production. Some stressed public negative scenes have extra false positives. Organizer evaluation has not occurred."
+}

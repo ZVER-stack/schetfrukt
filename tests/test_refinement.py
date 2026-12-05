@@ -1,7 +1,8 @@
 import threading,unittest
+from unittest.mock import Mock
 from types import SimpleNamespace
 from PIL import Image
-from core import Detector,Settings
+from core import Detector,Settings,calibrate_score
 
 class Rows:
     def __init__(self,rows):self.rows=rows
@@ -41,5 +42,28 @@ class CropRefinementTests(unittest.TestCase):
         model.settings=Settings(refiner=True,refiner_classes=('apple',),refiner_relabel=1.)
         boxes,_=model.predict(Image.new('RGB',(100,100)),full_scores=True)
         self.assertEqual(len(boxes),2)
+
+    def test_normal_inference_skips_unreturnable_crops_but_full_scores_retains_them(self):
+        model=self.detector([[10,10,70,70,.1,0],[12,14,82,88,.9,1]])
+        model.settings=Settings(confidence=.5,refiner=True,refiner_classes=('apple',))
+        model.refiner=Mock();model.refiner.probabilities.return_value=[[0,0,0,0,0,0,1,0]]
+        normal,_=model.predict(Image.new('RGB',(100,100)))
+        model.refiner.probabilities.assert_not_called();self.assertEqual([b['class'] for b in normal],['banana'])
+        model.predict(Image.new('RGB',(100,100)),full_scores=True)
+        self.assertEqual(len(model.refiner.probabilities.call_args.args[1]),1)
+
+    def test_calibration_changes_operating_point_without_changing_boxes_or_score_order(self):
+        import math
+        shift=math.log(.3/.7)
+        self.assertAlmostEqual(calibrate_score(.7,shift),.5)
+        self.assertEqual(calibrate_score(.3,0),.3)
+        model=self.detector([[10,10,70,70,.6,0],[12,14,82,88,.8,0]])
+        model.refiner=None;model.settings=Settings(confidence=.5,class_score_offsets=(shift,0,0,0))
+        boxes,_=model.predict(Image.new('RGB',(100,100)))
+        self.assertEqual(len(boxes),1);self.assertEqual(boxes[0]['xyxy'],[12,14,82,88])
+        scores,_=model.predict(Image.new('RGB',(100,100)),full_scores=True)
+        self.assertLess(scores[0]['confidence'],scores[1]['confidence'])
+        for values in [(0,0,0),(0,0,0,float('nan')),(0,0,0,6)]:
+            with self.assertRaises(ValueError):Settings(class_score_offsets=values)
 
 if __name__=='__main__':unittest.main()

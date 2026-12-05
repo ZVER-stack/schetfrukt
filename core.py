@@ -3,9 +3,10 @@ from __future__ import annotations
 import hashlib
 import io
 import json
+import math
 import os
 import threading
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 from time import perf_counter
 
@@ -42,6 +43,15 @@ class Settings:
     refiner_fusion: bool = False
     refiner_min_score: float = 0.03
     refiner_classes: tuple[str, ...] = CLASSES
+    scene_router_sha256: str | None = None
+    orchard_weights_sha256: str | None = None
+    scene_router_threshold: float = .8
+    orchard_image_size: int = 768
+    orchard_refiner_sha256: str | None = None
+    orchard_refiner_reject: float = .9
+    orchard_refiner_relabel: float = 1.
+    orchard_refiner_classes: tuple[str, ...] = ('apple',)
+    class_score_offsets: tuple[float, ...] = (0.,0.,0.,0.)
 
     def __post_init__(self):
         if not 0 < self.score_floor <= self.confidence <= 1:
@@ -56,11 +66,25 @@ class Settings:
             raise ValueError('Некорректные параметры уточнения классов.')
         if not self.refiner_classes or not set(self.refiner_classes)<=set(CLASSES) or len(set(self.refiner_classes))!=len(self.refiner_classes):
             raise ValueError('Некорректные классы уточняющей модели.')
+        if not 0 < self.scene_router_threshold < 1 or self.orchard_image_size < 320 or self.orchard_image_size % 32:
+            raise ValueError('Некорректные параметры выбора модели сцены.')
+        if bool(self.scene_router_sha256) != bool(self.orchard_weights_sha256) or (self.scene_router_sha256 and not self.refiner):
+            raise ValueError('Для выбора модели нужны хеши обоих компонентов и уточняющая модель.')
+        if not 0 <= self.orchard_refiner_reject <= 1 or not 0 <= self.orchard_refiner_relabel <= 1 or not self.orchard_refiner_classes or not set(self.orchard_refiner_classes)<=set(CLASSES):
+            raise ValueError('Некорректные параметры уточнения садовой модели.')
+        if len(self.class_score_offsets)!=4 or not all(math.isfinite(x) and abs(x)<=5 for x in self.class_score_offsets):
+            raise ValueError('Некорректная калибровка оценок классов.')
 
 
 def sha256(path):
     with Path(path).open('rb') as stream:
         return hashlib.file_digest(stream, 'sha256').hexdigest()
+
+
+def calibrate_score(value,offset):
+    # Monotone operating-point calibration, not a posterior-probability claim.
+    if offset==0 or value<=0 or value>=1:return value
+    return 1/(1+math.exp(-(math.log(value/(1-value))+offset)))
 
 
 def config(path):
@@ -133,11 +157,26 @@ class Detector:
             if settings.refiner_sha256 and sha256(refiner_path)!=settings.refiner_sha256:raise ValueError('Хеш уточняющей модели не совпадает с конфигурацией.')
             from crop_refiner import CropRefiner
             self.refiner=CropRefiner(refiner_path)
+        self.scene_router = None
+        self.orchard_detector = None
+        if settings.scene_router_sha256:
+            router_path=path.parent/'scene-router.pt'
+            if not router_path.is_file() or sha256(router_path)!=settings.scene_router_sha256:
+                raise ValueError('Хеш модели выбора сцены не совпадает с конфигурацией.')
+            from scene_router import SceneRouter
+            self.scene_router=SceneRouter(router_path,self.refiner,sha256(path.parent/'crop-refiner.pt'))
+            expert_settings=replace(settings,scene_router_sha256=None,orchard_weights_sha256=None,image_size=settings.orchard_image_size,
+                refiner_sha256=settings.orchard_refiner_sha256 or settings.refiner_sha256,
+                refiner_reject=settings.orchard_refiner_reject,refiner_relabel=settings.orchard_refiner_relabel,refiner_classes=settings.orchard_refiner_classes,class_score_offsets=(0.,0.,0.,0.))
+            self.orchard_detector=Detector(path.parent/'orchard/public-fruit.pt',expert_settings,settings.orchard_weights_sha256,device,vocabulary)
 
     def predict(self, photo, *, full_scores=False):
         options = self.settings
         with self.lock:
             start = perf_counter()
+            if options.scene_router_sha256 and self.scene_router.probability(photo)>=options.scene_router_threshold:
+                boxes,_=self.orchard_detector.predict(photo,full_scores=full_scores)
+                return boxes,round((perf_counter()-start)*1000,1)
             result = self.model.predict(
                 source=photo, conf=options.score_floor, iou=options.nms_iou,
                 imgsz=options.image_size, max_det=options.max_det, device=self.device,
@@ -167,7 +206,8 @@ class Detector:
                 # The crop classifier only processes eligible proposals. Small or
                 # low-score detector boxes remain available for other confidence
                 # settings and AP evaluation, rather than disappearing silently.
-                eligible=lambda box: box['class'] in options.refiner_classes and box['confidence']>=options.refiner_min_score and box['xyxy'][2]-box['xyxy'][0]>=8 and box['xyxy'][3]-box['xyxy'][1]>=8
+                minimum={cl:options.refiner_min_score if full_scores or options.refiner_fusion else max(options.refiner_min_score,calibrate_score(options.confidence,-offset)) for cl,offset in zip(CLASSES,options.class_score_offsets)}
+                eligible=lambda box: box['class'] in options.refiner_classes and box['confidence']>=minimum[box['class']] and box['xyxy'][2]-box['xyxy'][0]>=8 and box['xyxy'][3]-box['xyxy'][1]>=8
                 candidates=[{**box,'_original_class':box['class']} for box in combined if eligible(box)]
                 untouched=[box for box in combined if not eligible(box)]
                 probabilities=self.refiner.probabilities(photo,candidates) if candidates else []
@@ -177,6 +217,8 @@ class Detector:
                 combined=[{k:v for k,v in box.items() if not k.startswith('_')} for box in combined]
                 if relabeled:
                     combined=merge(combined,max(.85,options.merge_iou),max(.98,options.merge_ios),options.max_det)
+            offsets=dict(zip(CLASSES,options.class_score_offsets))
+            combined=[{**box,'confidence':calibrate_score(box['confidence'],offsets[box['class']])} for box in combined]
             elapsed = round((perf_counter() - start) * 1000, 1)
         threshold = options.score_floor if full_scores else options.confidence
         boxes = [{k:v for k,v in box.items() if not k.startswith('_')} for box in combined if box['confidence'] >= threshold]

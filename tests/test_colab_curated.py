@@ -20,6 +20,18 @@ class ColabDataTests(unittest.TestCase):
   scores['best']['classes']['pear']['f1']=.5
   self.assertEqual(c.choose_checkpoint(scores),('baseline',False,'baseline'))
 
+ def test_ordinary_domain_regression_blocks_orchard_gain(self):
+  scores={'baseline':self.score(.6,2.),'best':self.score(.9,1.)}
+  scores['baseline']['by_source']={'regression':{'images':87,'macro_f1_present':.9,'count_mae':.2}}
+  scores['best']['by_source']={'regression':{'images':87,'macro_f1_present':.7,'count_mae':.5}}
+  self.assertEqual(c.choose_checkpoint(scores),('baseline',False,'baseline'))
+  scores['best']['by_source']['regression']={'images':87,'macro_f1_present':.89,'count_mae':.25}
+  self.assertEqual(c.choose_checkpoint(scores),('best',True,'baseline'))
+
+ def test_source_guard_cannot_be_bypassed_by_missing_candidate_metrics(self):
+  reference=self.score(.7,.5);reference['by_source']={'home':{'images':58,'macro_f1_present':.9,'count_mae':.1}}
+  self.assertFalse(c.safe_score(self.score(.9,.1),reference))
+
  def test_threshold_search_keeps_feasible_model_when_unconstrained_best_is_unsafe(self):
   baseline={**self.score(.8,.4),'confidence':.45}
   unsafe={**self.score(.92,.2),'confidence':.25,'negative_false_positives':3}
