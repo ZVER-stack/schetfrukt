@@ -1,0 +1,9 @@
+{
+  "scope": "Technical CPU smoke check, 12 resized real images; not accuracy evidence",
+  "interrupted_after_epoch": 0,
+  "optimizer_restored": true,
+  "resumed_to_epochs": 3,
+  "selection_and_production_loader_passed": true,
+  "winner": "baseline",
+  "export_sha256_verified": true
+}
