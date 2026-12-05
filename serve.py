@@ -98,8 +98,9 @@ class SceneStore:
 
 def model_signature(detector):
     settings = asdict(detector.settings)
-    if not settings.get('tight_boxes'):
-        settings.pop('tight_boxes', None)
+    for name in ('tight_boxes', 'banana_recheck', 'focus_recheck'):
+        if not settings.get(name):
+            settings.pop(name, None)
     if not settings.get('recovery_weights_sha256'):
         for key in ('recovery_weights_sha256', 'recovery_refiner_sha256', 'recovery_image_size', 'recovery_raw_minimum', 'recovery_crop_minimum', 'recovery_margin', 'recovery_dark_pass'):
             settings.pop(key, None)

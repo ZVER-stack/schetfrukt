@@ -6,20 +6,74 @@ import cv2
 import numpy as np
 
 
-def tighten_boxes(photo, boxes):
+def tighten_boxes(photo, boxes, *, refine_colour=False):
     """Refine each detector rectangle when the pixels support a nearby boundary."""
     if not boxes:
         return boxes
     rgb = np.asarray(photo)
-    return [_tighten(rgb, box) for box in boxes]
+    result = [_tighten(rgb, box, refine_colour) for box in boxes]
+    if refine_colour:
+        return [_trim_banana_shadow(rgb, box) if box['class'] == 'banana' else box for box in result]
+    return result
 
 
-def _tighten(rgb, box):
+def _trim_banana_shadow(rgb, box):
+    x1, y1, x2, y2 = box['xyxy']
+    width, height = x2 - x1, y2 - y1
+    if height < 25 or width < 1.35 * height:
+        return box
+    left, top, right, bottom = math.floor(x1), math.floor(y1), math.ceil(x2), math.ceil(y2)
+    crop = rgb[top:bottom, left:right]
+    lab = cv2.cvtColor(crop, cv2.COLOR_RGB2LAB)
+    hsv = cv2.cvtColor(crop, cv2.COLOR_RGB2HSV)
+    visible = ((lab[:, :, 2] >= 146) & (hsv[:, :, 0] >= 13) &
+               (hsv[:, :, 0] <= 48) & (hsv[:, :, 2] >= 60))
+    _, _, stats, _ = cv2.connectedComponentsWithStats(visible.astype(np.uint8))
+    if len(stats) == 1:
+        return box
+    _, y, w, h, area = (int(n) for n in max(stats[1:], key=lambda row: row[4]))
+    if (.07 * height <= y <= .16 * height and w >= .85 * width
+            and y + h >= .90 * height and area >= .28 * width * height):
+        return {**box, 'xyxy': [x1, top + y - 2, x2, y2]}
+    return box
+
+
+def _red_apple_at_edge(rgb, box):
+    x1, y1, x2, y2 = box['xyxy']
+    height, width = rgb.shape[:2]
+    horizontal = y1 < 2 or y2 > height - 2
+    vertical = x1 < 2 or x2 > width - 2
+    if horizontal == vertical:
+        return None
+    short, long = (y2 - y1, x2 - x1) if horizontal else (x2 - x1, y2 - y1)
+    if short >= .42 * long:
+        return None
+    left, top, right, bottom = math.floor(x1), math.floor(y1), math.ceil(x2), math.ceil(y2)
+    lab = cv2.cvtColor(rgb[top:bottom, left:right], cv2.COLOR_RGB2LAB)
+    red = lab[:, :, 1]
+    threshold = max(143, np.quantile(red, .25) + 11)
+    _, _, stats, _ = cv2.connectedComponentsWithStats((red >= threshold).astype(np.uint8))
+    if len(stats) == 1:
+        return None
+    x, y, w, h, area = (int(n) for n in max(stats[1:], key=lambda row: row[4]))
+    clip = (y <= 2 if y1 < 2 else y + h >= bottom - top - 2) if horizontal else (
+        x <= 2 if x1 < 2 else x + w >= right - left - 2)
+    cross, along = (h, w) if horizontal else (w, h)
+    if not clip or not .28 <= area / (short * long) <= .74 or cross < .52 * short or along < .44 * long:
+        return None
+    return [max(x1, left + x - 2), max(y1, top + y - 2), min(x2, left + x + w + 2), min(y2, top + y + h + 2)]
+
+
+def _tighten(rgb, box, refine_clipped=False):
     x1, y1, x2, y2 = box['xyxy']
     box_width, box_height = x2 - x1, y2 - y1
     if min(box_width, box_height) < 25:
         return box
 
+    if refine_clipped and box['class'] == 'apple':
+        clipped = _red_apple_at_edge(rgb, box)
+        if clipped is not None:
+            return {**box, 'xyxy': clipped}
     image_height, image_width = rgb.shape[:2]
     left = max(0, math.floor(x1 - box_width * .10))
     top = max(0, math.floor(y1 - box_height * .10))

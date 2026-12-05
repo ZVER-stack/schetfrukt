@@ -1,6 +1,6 @@
-> **Готовая Windows-сборка** — [СчётФрукт v0.4.1](https://github.com/ZVER-stack/schetfrukt/releases/tag/v0.4.1). Добавлены подтверждённые находки дополнительной модели и обработка тёмных кадров. Исправлены пять присланных сцен; КБЖУ, история и садовая модель сохранены. [Изменения, метрики, ограничения и запуск](docs/recovery-v041.md).
+> **Готовая Windows-сборка** — [СчётФрукт v0.4.3](https://github.com/ZVER-stack/schetfrukt/releases/tag/v0.4.3). Добавлены подтверждённые находки дополнительной модели и обработка тёмных кадров. Исправлены пять присланных сцен; КБЖУ, история и садовая модель сохранены. [Изменения, метрики, ограничения и запуск](docs/recovery-v041.md).
 >
-> Прежняя [v0.4.0](https://github.com/ZVER-stack/schetfrukt/releases/tag/v0.4.0) доступна для сравнения и отката.
+> Прежние [v0.4.0](https://github.com/ZVER-stack/schetfrukt/releases/tag/v0.4.0) и [v0.4.2](https://github.com/ZVER-stack/schetfrukt/releases/tag/v0.4.2) доступны для сравнения и отката. Режимы проверки коллеги сохранены в исходниках; проверенный профиль v0.4.3 использует дополнительную модель отдельно от них.
 >
 > Предыдущие [сборка с КБЖУ](https://github.com/ZVER-stack/schetfrukt/releases/tag/v0.3.10-nutrition) и [сборка с уточнением рамок](https://github.com/ZVER-stack/schetfrukt/releases/tag/v0.3.11-tight-boxes-testing) доступны в архиве релизов.
 >

@@ -22,7 +22,7 @@ def build(archive, components, output):
         assert all(name.startswith(PREFIX) and '..' not in Path(name).parts for name in source.namelist())
         files={name[len(PREFIX):]:source.read(name) for name in source.namelist() if not name.endswith('/')}
     preserved={name:sha(raw) for name,raw in files.items() if name.startswith('weights/')}
-    for name in ('core.py','serve.py','fruit_recovery.py','docs/recovery-v041.md'):
+    for name in ('core.py','serve.py','fruit_recovery.py','tight_fruit_boxes.py','banana_recheck.py','focused_fruit.py','docs/recovery-v041.md'):
         files[name]=(ROOT/name).read_bytes()
     files['public.json']=(ROOT/'configs/recovery-v041.json').read_bytes()
     profile=json.loads(files['public.json']);settings=profile['settings']
@@ -32,7 +32,7 @@ def build(archive, components, output):
     assert all(sha(files[name])==expected for name,expected in preserved.items())
     assert sha(files['weights/public-fruit.pt'])==profile['weights_sha256']
     assert sha(files['weights/crop-refiner.pt'])==settings['refiner_sha256']
-    files['README.md']=('''# СчётФрукт v0.4.1
+    files['README.md']=('''# СчётФрукт v0.4.3
 
 Распакуйте целиком в новую папку. Запустите start-preview.cmd: http://127.0.0.1:8002.
 Добавлены дополнительная проверка пропущенных объектов и проход для тёмных сцен.
@@ -43,7 +43,7 @@ def build(archive, components, output):
 ''').encode('utf-8')+files['README.md']
     for name in ('working-point.json','reported-cases.json','crop-training.json'):
         files['reports/recovery-v041/'+name]=(ROOT/'reports/recovery-v041'/name).read_bytes()
-    manifest={'build':'v0.4.1','source_commit':subprocess.check_output(['git','-C',str(ROOT),'rev-parse','HEAD'],text=True).strip(),
+    manifest={'build':'v0.4.3','source_commit':subprocess.check_output(['git','-C',str(ROOT),'rev-parse','HEAD'],text=True).strip(),
         'base_release':'v0.4.0','base_archive_sha256':BASE_SHA,'preserved_original_weights':preserved,
         'weights_sha256':{name:sha(raw) for name,raw in files.items() if name.startswith('weights/')},
         'settings_sha256':sha(files['public.json']),'recovery_code_sha256':sha(files['fruit_recovery.py']),

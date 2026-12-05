@@ -14,7 +14,7 @@ BASE_SHA256 = 'c98b23023fe90aeb6161122bc483b02c359b4067569cf81ff337d50ed5ff3c48'
 BASE_PREFIX = 'SchetFrukt-Colab-Preview/'
 FINAL_PREFIX = 'SchetFrukt-Final/'
 OVERLAY = (
-    'core.py', 'serve.py', 'tight_fruit_boxes.py', 'nutrition.py', 'configs/nutrition-usda.json',
+    'core.py', 'serve.py', 'tight_fruit_boxes.py', 'banana_recheck.py', 'focused_fruit.py', 'nutrition.py', 'configs/nutrition-usda.json',
     'ui/index.html', 'ui/app.js', 'ui/style.css', 'ui/nutrition.js',
     'docs/nutrition.md', 'docs/nutrition-final-build.md',
 )
@@ -23,7 +23,7 @@ README = """# СчётФрукт
 
 Распакуйте архив в отдельную папку и запустите start-preview.cmd. Приложение откроется по адресу http://127.0.0.1:8002. Для первой установки нужны интернет и Python 3.12 x64 либо uv.
 
-Загрузите JPG или PNG. Приложение определит яблоки, бананы, груши и апельсины. На обычных фото оно уточняет рамки по границам видимых плодов, а для садовых кадров автоматически выбирает веса из Colab.
+Загрузите JPG или PNG. Приложение определит яблоки, бананы, груши и апельсины. На обычных фото оно уточняет рамки по границам видимых плодов, перепроверяет объекты в компактных группах фруктов на увеличенном фрагменте, а для садовых кадров автоматически выбирает веса из Colab.
 
 Для расчёта КБЖУ введите общую массу съедобной части каждого найденного вида в граммах. Бананы и апельсины взвешивайте без кожуры. Нажмите «Рассчитать», затем «Сохранить». Фото, рамки и расчёт сохраняются локально. КБЖУ включено в экспорт CSV и JSON. Справочные значения и источники показаны в приложении.
 
@@ -68,17 +68,20 @@ def build(base, output):
         files[name] = (ROOT/name).read_bytes()
     profile = json.loads(files['public.json'])
     profile['settings']['tight_boxes'] = True
+    profile['settings']['banana_recheck'] = True
+    profile['settings']['focus_recheck'] = True
     files['public.json'] = (json.dumps(profile, ensure_ascii=False, indent=2)+'\n').encode()
     files['README.md'] = README.encode()
     commit = subprocess.check_output(['git','-C',str(ROOT),'rev-parse','HEAD'], text=True).strip()
     files['BUILD.json'] = (json.dumps({
-        'build': 'v0.4.0',
+        'build': 'v0.4.2',
         'source_commit': commit,
         'base_release': BASE_RELEASE,
         'base_archive_sha256': BASE_SHA256,
         'model_weights_sha256': components,
         'settings_sha256': digest(files['public.json']),
-        'changes': ['nutrition', 'tight-boxes-on-general-scenes', 'hide-header-model-label'],
+        'changes': ['nutrition', 'tight-boxes-on-general-scenes', 'hide-header-model-label', 'recheck-overlapping-bananas', 'filter-large-background',
+                    'recheck-fruit-groups', 'refine-visible-bounds'],
     }, ensure_ascii=False, indent=2)+'\n').encode()
     files.pop('SHA256SUMS.txt')
     files['SHA256SUMS.txt'] = ''.join(f'{digest(data)}  {name}\n' for name,data in sorted(files.items())).encode()

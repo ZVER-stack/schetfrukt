@@ -49,7 +49,9 @@
     "recovery_image_size": 1280,
     "recovery_raw_minimum": 0.6,
     "recovery_crop_minimum": 0.6,
-    "recovery_margin": 0.15
+    "recovery_margin": 0.15,
+    "banana_recheck": false,
+    "focus_recheck": false
   },
   "selection": "v0.4.0 primary and orchard models unchanged. Own-001 auxiliary proposals at1280 plus independently fine-tuned crop head; dark-frame confirmation at640. Verified on235 development views and5 reported training examples.",
   "own_data": "https://github.com/ZVER-stack/schetfrukt/releases/tag/v0.3.5-own-reviewed",
