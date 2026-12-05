@@ -19,6 +19,7 @@ class RecoveryTests(unittest.TestCase):
                 existing=[box(name,.8,[10+i*150,10,110+i*150,110]) for i,name in enumerate(names)]
                 rows=[[*b['xyxy'],.95,('apple','banana','pear','orange').index(b['class'])] for b in existing]
                 model=object.__new__(FruitRecovery);model.model=Mock()
+                model.model.names=dict(enumerate(('apple','banana','pear','orange')))
                 model.model.predict.return_value=[SimpleNamespace(boxes=SimpleNamespace(data=Rows(rows)))]
                 model.refiner=Mock()
                 def probabilities(photo,boxes):
