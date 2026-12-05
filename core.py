@@ -53,8 +53,11 @@ class Settings:
     orchard_refiner_classes: tuple[str, ...] = ('apple',)
     class_score_offsets: tuple[float, ...] = (0.,0.,0.,0.)
     tight_boxes: bool = False
+    banana_recheck: bool = False
 
     def __post_init__(self):
+        if self.banana_recheck and not self.refiner:
+            raise ValueError('Для повторной проверки бананов нужна уточняющая модель.')
         if not 0 < self.score_floor <= self.confidence <= 1:
             raise ValueError('Некорректный порог уверенности.')
         if not 0 < self.nms_iou <= 1 or self.max_det != 100:
@@ -166,7 +169,7 @@ class Detector:
                 raise ValueError('Хеш модели выбора сцены не совпадает с конфигурацией.')
             from scene_router import SceneRouter
             self.scene_router=SceneRouter(router_path,self.refiner,sha256(path.parent/'crop-refiner.pt'))
-            expert_settings=replace(settings,scene_router_sha256=None,orchard_weights_sha256=None,image_size=settings.orchard_image_size,tight_boxes=False,
+            expert_settings=replace(settings,scene_router_sha256=None,orchard_weights_sha256=None,image_size=settings.orchard_image_size,tight_boxes=False,banana_recheck=False,
                 refiner_sha256=settings.orchard_refiner_sha256 or settings.refiner_sha256,
                 refiner_reject=settings.orchard_refiner_reject,refiner_relabel=settings.orchard_refiner_relabel,refiner_classes=settings.orchard_refiner_classes,class_score_offsets=(0.,0.,0.,0.))
             self.orchard_detector=Detector(path.parent/'orchard/public-fruit.pt',expert_settings,settings.orchard_weights_sha256,device,vocabulary)
@@ -201,6 +204,7 @@ class Detector:
                         if mapped and mapped[2]>mapped[0] and mapped[3]>mapped[1]:
                             combined.append({'class':self.classes[int(class_id)],'confidence':score,'xyxy':mapped,'_view':view_id})
                 combined=merge(combined,options.merge_iou,options.merge_ios,options.max_det)
+            recheck = options.banana_recheck and not full_scores
             if self.refiner:
                 from crop_refiner import refine
                 from detection_views import merge
@@ -212,9 +216,20 @@ class Detector:
                 candidates=[{**box,'_original_class':box['class']} for box in combined if eligible(box)]
                 untouched=[box for box in combined if not eligible(box)]
                 probabilities=self.refiner.probabilities(photo,candidates) if candidates else []
+                if recheck:
+                    from banana_recheck import is_large_background
+                    pairs = [(box, scores) for box, scores in zip(candidates, probabilities)
+                             if not is_large_background(photo, box, scores)]
+                    candidates = [box for box, _ in pairs]
+                    probabilities = [scores for _, scores in pairs]
                 refined=refine(candidates,probabilities,options.refiner_reject,options.refiner_relabel,options.refiner_margin,options.refiner_fusion)
                 relabeled=any(box['class']!=box['_original_class'] for box in refined)
-                combined=untouched+refined
+                recovered = []
+                if recheck:
+                    from banana_recheck import recover_bananas
+                    proposals = untouched + refined
+                    recovered = recover_bananas(self, photo, proposals)
+                combined=untouched+refined+recovered
                 combined=[{k:v for k,v in box.items() if not k.startswith('_')} for box in combined]
                 if relabeled:
                     combined=merge(combined,max(.85,options.merge_iou),max(.98,options.merge_ios),options.max_det)
