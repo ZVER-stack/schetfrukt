@@ -49,6 +49,7 @@ class Settings:
     orchard_image_size: int = 768
     orchard_refiner_sha256: str | None = None
     orchard_refiner_reject: float = .9
+    orchard_refiner_relabel: float = 1.
     orchard_refiner_classes: tuple[str, ...] = ('apple',)
     class_score_offsets: tuple[float, ...] = (0.,0.,0.,0.)
 
@@ -69,7 +70,7 @@ class Settings:
             raise ValueError('Некорректные параметры выбора модели сцены.')
         if bool(self.scene_router_sha256) != bool(self.orchard_weights_sha256) or (self.scene_router_sha256 and not self.refiner):
             raise ValueError('Для выбора модели нужны хеши обоих компонентов и уточняющая модель.')
-        if not 0 <= self.orchard_refiner_reject <= 1 or not self.orchard_refiner_classes or not set(self.orchard_refiner_classes)<=set(CLASSES):
+        if not 0 <= self.orchard_refiner_reject <= 1 or not 0 <= self.orchard_refiner_relabel <= 1 or not self.orchard_refiner_classes or not set(self.orchard_refiner_classes)<=set(CLASSES):
             raise ValueError('Некорректные параметры уточнения садовой модели.')
         if len(self.class_score_offsets)!=4 or not all(math.isfinite(x) and abs(x)<=5 for x in self.class_score_offsets):
             raise ValueError('Некорректная калибровка оценок классов.')
@@ -166,7 +167,7 @@ class Detector:
             self.scene_router=SceneRouter(router_path,self.refiner,sha256(path.parent/'crop-refiner.pt'))
             expert_settings=replace(settings,scene_router_sha256=None,orchard_weights_sha256=None,image_size=settings.orchard_image_size,
                 refiner_sha256=settings.orchard_refiner_sha256 or settings.refiner_sha256,
-                refiner_reject=settings.orchard_refiner_reject,refiner_classes=settings.orchard_refiner_classes,class_score_offsets=(0.,0.,0.,0.))
+                refiner_reject=settings.orchard_refiner_reject,refiner_relabel=settings.orchard_refiner_relabel,refiner_classes=settings.orchard_refiner_classes,class_score_offsets=(0.,0.,0.,0.))
             self.orchard_detector=Detector(path.parent/'orchard/public-fruit.pt',expert_settings,settings.orchard_weights_sha256,device,vocabulary)
 
     def predict(self, photo, *, full_scores=False):

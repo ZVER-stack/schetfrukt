@@ -11,6 +11,7 @@ def main(a):
  manifest=json.loads((a.own/'manifest.json').read_text(encoding='utf-8'))
  own=[{**r,'source':'own'} for r in manifest if r['split']=='val']
  identity={'weights':c.sha(a.weights),'own_manifest':c.sha(a.own/'manifest.json'),'size':a.size,'refiner':c.ASSETS['refiner'][1]}
+ identity['code']={name:c.sha(Path(__file__).resolve().parents[1]/name) for name in ['core.py','crop_refiner.py','scene_router.py','metrics.py']}
  settings=None
  if a.config:
   from core import config
