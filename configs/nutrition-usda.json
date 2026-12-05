@@ -1,0 +1,33 @@
+{
+  "version": "usda-sr-legacy-2026-12-05",
+  "source": "USDA FoodData Central — SR Legacy",
+  "verified_on": "2026-12-05",
+  "basis": "100 g edible portion, raw",
+  "note_ru": "Справочные средние значения на 100 г съедобной части сырых фруктов. Яблоко и груша — с кожицей, без несъедобной сердцевины; банан и апельсин — без кожуры. Углеводы USDA включают пищевые волокна. Значения зависят от сорта и зрелости.",
+  "foods": {
+    "apple": {
+      "fdc_id": 171688,
+      "description": "Apples, raw, with skin (Includes foods for USDA's Food Distribution Program)",
+      "source_url": "https://fdc.nal.usda.gov/food-details/171688/nutrients",
+      "per_100g": {"kcal": 52, "protein_g": 0.26, "fat_g": 0.17, "carbs_g": 13.81}
+    },
+    "banana": {
+      "fdc_id": 173944,
+      "description": "Bananas, raw",
+      "source_url": "https://fdc.nal.usda.gov/food-details/173944/nutrients",
+      "per_100g": {"kcal": 89, "protein_g": 1.09, "fat_g": 0.33, "carbs_g": 22.84}
+    },
+    "pear": {
+      "fdc_id": 169118,
+      "description": "Pears, raw",
+      "source_url": "https://fdc.nal.usda.gov/food-details/169118/nutrients",
+      "per_100g": {"kcal": 57, "protein_g": 0.36, "fat_g": 0.14, "carbs_g": 15.23}
+    },
+    "orange": {
+      "fdc_id": 169097,
+      "description": "Oranges, raw, all commercial varieties",
+      "source_url": "https://fdc.nal.usda.gov/food-details/169097/nutrients",
+      "per_100g": {"kcal": 47, "protein_g": 0.94, "fat_g": 0.12, "carbs_g": 11.75}
+    }
+  }
+}

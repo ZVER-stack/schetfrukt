@@ -1,0 +1,70 @@
+{
+  "base_release": "v0.3.8-testing",
+  "source_archive_sha256": "fe5bc3a027ef189f17fd9ae3868a8ed68f614bbda6fee433a0417704436728aa",
+  "model_status_equal": true,
+  "status": {
+    "model": "public-fruit.pt",
+    "weights_sha256": "b2c720c7452e4131b60f088743f5d41aaade129640b35aa7eb3a5988cc2f2525",
+    "model_signature": "bd195922deb5cdb15ae08b4e938f60442605899587c29f392ac08eb1cc76af6c",
+    "frozen": false,
+    "public_weights": false,
+    "model_label": "YOLO · V5 с моделью для садовых сцен"
+  },
+  "files_unchanged": {
+    "public.json": "b68f817d3353ad265b2f6ed2d25934b38d8813182874fac6d0ccbba20465dd17",
+    "core.py": "60550ac9133f11045035f894db27cf32b0b8aeef7387444867e9b12758ad6aed",
+    "crop_refiner.py": "b1fa321b0aee0ab409e8058a5af3722d59fadc2434f396050b98fbcebd86d712",
+    "scene_router.py": "4b7f28dd5a225b397e696d34b79e790a3fe67ddfe1f97ea938ba43080d4a6e27",
+    "detection_views.py": "3ab869735d376cea1ecf331ec403ae1ebd1590d56ebefdb65573f15bc0c04f98",
+    "weights/crop-refiner.pt": "84a166204123c90aa4a2adb55d2a73724db3f042756bca4e39fcc7af41923fa9",
+    "weights/public-fruit.pt": "b2c720c7452e4131b60f088743f5d41aaade129640b35aa7eb3a5988cc2f2525",
+    "weights/scene-router.pt": "bfd2197474346fc025c62da4a10e3d0704d62bf610a14c285d741d7d627c78a4",
+    "weights/orchard/crop-refiner.pt": "33cf87ef77f238feb6d3273f209ebf4f57f14164ae01aa629680db0c176b76da",
+    "weights/orchard/public-fruit.pt": "2755c4adc0b080ebf1344c325713e8dc0452b1afb4bdba1b1c52d360272e87a7"
+  },
+  "cases": [
+    {
+      "image": "apples-and-pear.jpg",
+      "input_sha256": "b6cfe91c6d0a72196abeada9e56fc83bf0c91a54094f403c30144d3acc096583",
+      "counts": {
+        "apple": 2,
+        "banana": 0,
+        "pear": 1,
+        "orange": 0
+      },
+      "prediction_unchanged": true,
+      "nutrition_only_change": true,
+      "photo_bytes_unchanged": true,
+      "json_csv_verified": true
+    },
+    {
+      "image": "20261204_235448.jpg",
+      "input_sha256": "8febcaeb6ee4c08dfd6ae0e814494362eb488e1e8a7e114b2f27630da2fdadd5",
+      "counts": {
+        "apple": 1,
+        "banana": 0,
+        "pear": 1,
+        "orange": 1
+      },
+      "prediction_unchanged": true,
+      "nutrition_only_change": true,
+      "photo_bytes_unchanged": true,
+      "json_csv_verified": true
+    },
+    {
+      "image": "apple76__DSC_1062_17kv10r19k_13.jpg",
+      "input_sha256": "2209ceadb25cacfcd81d2350d7abaca1a5b574319a99a479121a021a2c1aa1a0",
+      "counts": {
+        "apple": 16,
+        "banana": 0,
+        "pear": 0,
+        "orange": 0
+      },
+      "prediction_unchanged": true,
+      "nutrition_only_change": true,
+      "photo_bytes_unchanged": true,
+      "json_csv_verified": true
+    }
+  ],
+  "purpose": "Nutrition integration regression; not an organizer-quality benchmark."
+}
