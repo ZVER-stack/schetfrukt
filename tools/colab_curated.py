@@ -181,6 +181,21 @@ def score_selection(records):
  best=max(candidates,key=lambda x:(x['macro_f1'],-x['count_mae']))
  return summarize(records,best['confidence'])
 
+def choose_checkpoint(scores):
+ """Keep the strongest accepted starting model when training does not beat it."""
+ baseline=scores['baseline']
+ def safe(score,reference):
+  return (all(score['classes'][c]['f1']>=reference['classes'][c]['f1']-.04 for c in NAMES)
+          and score['count_mae']<=reference['count_mae']
+          and score['negative_false_positives']<=reference['negative_false_positives']+1)
+ references=['baseline']
+ if 'colleague' in scores and scores['colleague']['macro_f1']>=baseline['macro_f1'] and safe(scores['colleague'],baseline):references.append('colleague')
+ rank=lambda n:(scores[n]['macro_f1'],-scores[n]['count_mae'])
+ reference=max(references,key=rank)
+ eligible=[n for n,s in scores.items() if n not in {'baseline','colleague'}
+           and s['macro_f1']>scores[reference]['macro_f1'] and safe(s,baseline) and safe(s,scores[reference])]
+ return (max(eligible,key=rank) if eligible else reference),bool(eligible),reference
+
 def train(args):
  import torch
  from ultralytics import YOLO
@@ -230,19 +245,14 @@ def select(args):
   records=predict(path,plan['selection'],dataset,args.device,args.size)
   scores[name]=score_selection(records);digests[digest]=name
   write_json(out/(name+'-selection-predictions.json'),records);write_json(out/'selection-scores.json',scores)
- baseline=scores['baseline'];eligible=[]
- for name,s in scores.items():
-  if name in {'baseline','colleague'}:continue
-  no_class_regression=all(s['classes'][c]['f1']>=baseline['classes'][c]['f1']-.04 for c in NAMES)
-  if no_class_regression and s['macro_f1']>baseline['macro_f1'] and s['count_mae']<=baseline['count_mae'] and s['negative_false_positives']<=baseline['negative_false_positives']+1:eligible.append(name)
- winner=max(eligible,key=lambda n:(scores[n]['macro_f1'],-scores[n]['count_mae'])) if eligible else 'baseline'
+ winner,candidate_passed,reference=choose_checkpoint(scores)
  config={'status':'public-development-selected','vocabulary':'four','weights_sha256':sha(candidates[winner]),
          'settings':{**service_settings().__dict__,'confidence':scores[winner]['confidence'],'image_size':args.size},
          'selection':'Public development selection with class/negative/count guards; not organizer test.'}
  export=run/'export';export.mkdir(exist_ok=True)
  shutil.copy2(candidates[winner],export/'selected.pt');shutil.copy2(root/'weights/crop-refiner.pt',export/'crop-refiner.pt')
  write_json(export/'selected.json',config)
- report={'winner':winner,'candidate_passed':bool(eligible),'selection':scores,'plan_fingerprint':plan['fingerprint'],
+ report={'winner':winner,'candidate_passed':candidate_passed,'reference':reference,'selection':scores,'plan_fingerprint':plan['fingerprint'],
          'warning':plan['warning'],'no_deployment_performed':True,
          'evaluation':'All detectors use identical size, NMS and conservative crop refiner. Confidence selected on development only; colleague TTA configuration is not used in this standardized comparison.'}
  if plan['audit'] and not args.skip_audit:
@@ -253,7 +263,7 @@ def select(args):
  shutil.copy2(run/'fit/results.csv',export/'training-results.csv')
  with ZipFile(run/'schetfrukt-colab-results.zip','w',ZIP_DEFLATED) as z:
   for p in export.iterdir():z.write(p,p.name)
- print(json.dumps({'winner':winner,'candidate_passed':bool(eligible),'result':str(run/'schetfrukt-colab-results.zip')},indent=2),flush=True)
+ print(json.dumps({'winner':winner,'candidate_passed':candidate_passed,'reference':reference,'result':str(run/'schetfrukt-colab-results.zip')},indent=2),flush=True)
 
 if __name__=='__main__':
  p=argparse.ArgumentParser(description=__doc__);p.add_argument('stage',choices=['prepare','train','select'])

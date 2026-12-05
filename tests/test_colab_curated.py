@@ -6,6 +6,20 @@ SPEC=importlib.util.spec_from_file_location('curated',Path(__file__).resolve().p
 c=importlib.util.module_from_spec(SPEC);SPEC.loader.exec_module(c)
 
 class ColabDataTests(unittest.TestCase):
+ def score(self,f1,mae):
+  return {'macro_f1':f1,'count_mae':mae,'negative_false_positives':0,'classes':{n:{'f1':f1} for n in c.NAMES}}
+
+ def test_does_not_replace_better_colleague_with_weaker_new_weights(self):
+  scores={'baseline':self.score(.8,.4),'colleague':self.score(.9,.2),'best':self.score(.85,.3)}
+  self.assertEqual(c.choose_checkpoint(scores),('colleague',False,'colleague'))
+  scores['best']=self.score(.92,.15)
+  self.assertEqual(c.choose_checkpoint(scores),('best',True,'colleague'))
+
+ def test_class_regression_blocks_better_overall_score(self):
+  scores={'baseline':self.score(.8,.4),'best':self.score(.9,.3)}
+  scores['best']['classes']['pear']['f1']=.5
+  self.assertEqual(c.choose_checkpoint(scores),('baseline',False,'baseline'))
+
  def test_labels_reject_invalid_values(self):
   with tempfile.TemporaryDirectory() as d:
    p=Path(d)/'x.txt'

@@ -4,6 +4,7 @@
   "optimizer_restored": true,
   "resumed_to_epochs": 3,
   "selection_and_production_loader_passed": true,
-  "winner": "baseline",
-  "export_sha256_verified": true
+  "winner": "colleague",
+  "export_sha256_verified": true,
+  "selection_policy": "New checkpoint must beat the strongest accepted starting model, preserving colleague improvements."
 }

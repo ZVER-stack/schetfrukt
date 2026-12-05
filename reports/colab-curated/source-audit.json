@@ -4,7 +4,8 @@
   "colab_notebook_head": "972dbab",
   "colleague_seed_commit": "93efde2a767aefe66ed80421312c9d38fbbbdf25",
   "colleague_weights_sha256": "5c33729669d711553d507f2b3318c968c9b28b1d5b2747d3888d844cc2476a4d",
-  "gpu_training_executed": false,
   "data_archive_sha256": "a802937335ed4827290ba236990a42db45d4b44fb85809654e8b3128e3219729",
-  "scope": "Curated successor. Original colleague branches and deployed service weights retained. Team camera/export mapping unresolved."
+  "scope": "Curated successor. Original colleague branches and deployed service weights retained. Team camera/export mapping unresolved.",
+  "full_gpu_run_completed": false,
+  "gpu_training_status": "Running in Colab on Tesla T4; no final result yet."
 }
