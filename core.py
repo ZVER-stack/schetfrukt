@@ -53,12 +53,21 @@ class Settings:
     orchard_refiner_classes: tuple[str, ...] = ('apple',)
     class_score_offsets: tuple[float, ...] = (0.,0.,0.,0.)
     tight_boxes: bool = False
+    recovery_weights_sha256: str | None = None
+    recovery_refiner_sha256: str | None = None
+    recovery_image_size: int = 1280
+    recovery_raw_minimum: float = .6
+    recovery_crop_minimum: float = .6
+    recovery_margin: float = .15
+    recovery_dark_pass: bool = False
     banana_recheck: bool = False
     focus_recheck: bool = False
 
     def __post_init__(self):
         if (self.banana_recheck or self.focus_recheck) and not self.refiner:
             raise ValueError('Для повторной проверки нужна уточняющая модель.')
+        if self.recovery_weights_sha256 and (self.banana_recheck or self.focus_recheck):
+            raise ValueError('Выберите один режим дополнительной проверки объектов.')
         if not 0 < self.score_floor <= self.confidence <= 1:
             raise ValueError('Некорректный порог уверенности.')
         if not 0 < self.nms_iou <= 1 or self.max_det != 100:
@@ -79,6 +88,12 @@ class Settings:
             raise ValueError('Некорректные параметры уточнения садовой модели.')
         if len(self.class_score_offsets)!=4 or not all(math.isfinite(x) and abs(x)<=5 for x in self.class_score_offsets):
             raise ValueError('Некорректная калибровка оценок классов.')
+        if self.recovery_weights_sha256 and not self.refiner:
+            raise ValueError('Дополнительной модели требуется проверка классов по фрагментам.')
+        if bool(self.recovery_weights_sha256) != bool(self.recovery_refiner_sha256):
+            raise ValueError('Укажите хеши обоих компонентов дополнительной модели.')
+        if self.recovery_image_size < 320 or self.recovery_image_size % 32 or not all(0 <= x <= 1 for x in (self.recovery_raw_minimum, self.recovery_crop_minimum, self.recovery_margin)):
+            raise ValueError('Некорректные параметры дополнительной модели.')
 
 
 def sha256(path):
@@ -170,10 +185,20 @@ class Detector:
                 raise ValueError('Хеш модели выбора сцены не совпадает с конфигурацией.')
             from scene_router import SceneRouter
             self.scene_router=SceneRouter(router_path,self.refiner,sha256(path.parent/'crop-refiner.pt'))
-            expert_settings=replace(settings,scene_router_sha256=None,orchard_weights_sha256=None,image_size=settings.orchard_image_size,tight_boxes=False,banana_recheck=False,focus_recheck=False,
+            expert_settings=replace(settings,scene_router_sha256=None,orchard_weights_sha256=None,image_size=settings.orchard_image_size,tight_boxes=False,recovery_weights_sha256=None,recovery_refiner_sha256=None,banana_recheck=False,focus_recheck=False,
                 refiner_sha256=settings.orchard_refiner_sha256 or settings.refiner_sha256,
                 refiner_reject=settings.orchard_refiner_reject,refiner_relabel=settings.orchard_refiner_relabel,refiner_classes=settings.orchard_refiner_classes,class_score_offsets=(0.,0.,0.,0.))
             self.orchard_detector=Detector(path.parent/'orchard/public-fruit.pt',expert_settings,settings.orchard_weights_sha256,device,vocabulary)
+        self.recovery = None
+        if settings.recovery_weights_sha256:
+            recovery_path = path.parent / 'recovery-fruit.pt'
+            if not recovery_path.is_file() or sha256(recovery_path) != settings.recovery_weights_sha256:
+                raise ValueError('Хеш дополнительной модели не совпадает с конфигурацией.')
+            recovery_refiner_path = path.parent / 'recovery-refiner.pt'
+            if not recovery_refiner_path.is_file() or sha256(recovery_refiner_path) != settings.recovery_refiner_sha256:
+                raise ValueError('Хеш дополнительного классификатора не совпадает с конфигурацией.')
+            from fruit_recovery import FruitRecovery
+            self.recovery = FruitRecovery(recovery_path, recovery_refiner_path)
 
     def predict(self, photo, *, full_scores=False):
         options = self.settings
@@ -242,8 +267,30 @@ class Detector:
                 from focused_fruit import recheck_group
                 boxes = recheck_group(self, photo, boxes)
             elapsed = round((perf_counter() - start) * 1000, 1)
+        verify_recovery = False
+        if options.recovery_weights_sha256:
+            low_scores = [box for box in boxes if box['confidence'] < options.confidence]
+            active = [box for box in boxes if box['confidence'] >= options.confidence]
+            with self.lock:
+                boxes, verify_recovery = self.recovery.predict(photo, active, image_size=options.recovery_image_size,
+                    raw_minimum=options.recovery_raw_minimum, crop_minimum=options.recovery_crop_minimum,
+                    margin=options.recovery_margin, device=self.device, max_det=options.max_det,
+                    dark_pass=options.recovery_dark_pass)
+            if full_scores:
+                from detection_views import overlap
+                boxes += [box for box in low_scores if not any((lambda pair: pair[0] >= .5 or pair[1] >= .85)(overlap(box, kept)) for kept in boxes)]
+            boxes = [box for box in boxes if box['confidence'] >= threshold]
+            elapsed = round((perf_counter() - start) * 1000, 1)
         if options.tight_boxes and not full_scores:
             from tight_fruit_boxes import tighten_boxes
             boxes = tighten_boxes(photo, boxes, refine_colour=options.focus_recheck)
+            elapsed = round((perf_counter() - start) * 1000, 1)
+        if options.recovery_weights_sha256:
+            from fruit_recovery import verify_existing
+            if verify_recovery:
+                with self.lock:
+                    boxes = verify_existing(photo, boxes, self.recovery.refiner.probabilities(photo, boxes) if boxes else [])
+            boxes = [box for box in boxes if box['confidence'] >= threshold]
+            boxes = sorted(boxes, key=lambda box: -box['confidence'])[:options.max_det]
             elapsed = round((perf_counter() - start) * 1000, 1)
         return boxes, elapsed
