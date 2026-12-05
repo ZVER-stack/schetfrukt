@@ -145,10 +145,10 @@ def service_settings():
  return Settings(confidence=.45,image_size=640,refiner=True,refiner_sha256=ASSETS['refiner'][1],
                  refiner_reject=.9,refiner_relabel=1.,refiner_classes=('apple',))
 
-def predict(weights,entries,dataset,device,size):
+def predict(weights,entries,dataset,device,size,settings=None):
  from core import Detector
  from PIL import Image
- detector=Detector(weights,replace(service_settings(),image_size=size),device=device)
+ detector=Detector(weights,replace(settings or service_settings(),image_size=size),device=device)
  records=[]
  for n,r in enumerate(entries):
   with Image.open(dataset/r['output']) as im:
@@ -178,7 +178,28 @@ def summarize(records,threshold):
 def safe_score(score,reference):
  return (all(score['classes'][c]['f1']>=reference['classes'][c]['f1']-.04 for c in NAMES)
          and score['count_mae']<=reference['count_mae']
-         and score['negative_false_positives']<=reference['negative_false_positives']+1)
+         and score['negative_false_positives']<=reference['negative_false_positives']+1
+         and safe_sources(score,reference))
+
+
+def source_scores(records,threshold):
+ from metrics import working_metrics
+ result={}
+ for source in sorted({r['source'] for r in records}):
+  subset=[r for r in records if r['source']==source];m=working_metrics(subset,threshold)
+  active=[v['f1'] for v in m['classes'].values() if v['gt']]
+  result[source]={'images':len(subset),**m,'macro_f1_present':sum(active)/len(active) if active else None}
+ return result
+
+
+def safe_sources(score,reference):
+ # An orchard improvement must not hide an ordinary-scene regression.
+ for source,r in reference.get('by_source',{}).items():
+  if r['images']<20 or r['macro_f1_present'] is None:continue
+  s=score.get('by_source',{}).get(source)
+  if s is None or s['macro_f1_present'] is None:return False
+  if s['macro_f1_present']<r['macro_f1_present']-.04 or s['count_mae']>r['count_mae']+.1:return False
+ return True
 
 
 def threshold_curve(records):
@@ -187,6 +208,7 @@ def threshold_curve(records):
  for x in range(25,71,5):
   score=working_metrics(records,x/100)
   score['negative_false_positives']=sum(sum(b['confidence']>=x/100 for b in r['boxes']) for r in records if not r['truth'])
+  score['by_source']=source_scores(records,x/100)
   candidates.append(score)
  return candidates
 
