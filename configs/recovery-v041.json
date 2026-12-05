@@ -1,0 +1,58 @@
+{
+  "status": "local-testing",
+  "vocabulary": "four",
+  "weights_sha256": "b2c720c7452e4131b60f088743f5d41aaade129640b35aa7eb3a5988cc2f2525",
+  "settings": {
+    "confidence": 0.35,
+    "score_floor": 0.001,
+    "nms_iou": 0.6,
+    "image_size": 640,
+    "max_det": 100,
+    "augment": false,
+    "tile_size": 0,
+    "tile_overlap": 0.35,
+    "merge_iou": 0.5,
+    "merge_ios": 0.85,
+    "refiner": true,
+    "refiner_sha256": "84a166204123c90aa4a2adb55d2a73724db3f042756bca4e39fcc7af41923fa9",
+    "refiner_reject": 0.9,
+    "refiner_relabel": 0.75,
+    "refiner_margin": 0.15,
+    "refiner_fusion": false,
+    "refiner_min_score": 0.03,
+    "refiner_classes": [
+      "apple",
+      "banana",
+      "pear",
+      "orange"
+    ],
+    "scene_router_sha256": "bfd2197474346fc025c62da4a10e3d0704d62bf610a14c285d741d7d627c78a4",
+    "orchard_weights_sha256": "6f47192423aaeadcbe69e51a3c4ad024986e4c4f479e5980d6986af4c8ca5793",
+    "scene_router_threshold": 0.6,
+    "orchard_image_size": 640,
+    "orchard_refiner_sha256": "33cf87ef77f238feb6d3273f209ebf4f57f14164ae01aa629680db0c176b76da",
+    "orchard_refiner_reject": 0.9,
+    "orchard_refiner_classes": [
+      "apple"
+    ],
+    "class_score_offsets": [
+      -0.4183685129440723,
+      0.0,
+      0.0,
+      -0.6190392084062235
+    ],
+    "orchard_refiner_relabel": 1.0,
+    "tight_boxes": true,
+    "recovery_weights_sha256": "2755c4adc0b080ebf1344c325713e8dc0452b1afb4bdba1b1c52d360272e87a7",
+    "recovery_dark_pass": true,
+    "recovery_refiner_sha256": "769ca49a22a806d2f8ad3f0ea889d895ff628ad8ccae03a15fa2d9b0745521b4",
+    "recovery_image_size": 1280,
+    "recovery_raw_minimum": 0.6,
+    "recovery_crop_minimum": 0.6,
+    "recovery_margin": 0.15
+  },
+  "selection": "v0.4.0 primary and orchard models unchanged. Own-001 auxiliary proposals at1280 plus independently fine-tuned crop head; dark-frame confirmation at640. Verified on235 development views and5 reported training examples.",
+  "own_data": "https://github.com/ZVER-stack/schetfrukt/releases/tag/v0.3.5-own-reviewed",
+  "limitations": "Development only. Paired own views are not independent; reported examples were already in training. Public-general MacroF1 .8576 -> .8532; count MAE .3235 -> .2843. Own-orange F1 falls slightly. Not a guarantee on arbitrary scenes.",
+  "display_name": "YOLO · V5 + Colab orchard + own-photo recovery"
+}

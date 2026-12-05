@@ -1,0 +1,139 @@
+{
+  "classes": {
+    "apple": 821,
+    "banana": 700,
+    "pear": 519,
+    "orange": 370,
+    "mango": 9,
+    "pomegranate": 17,
+    "peach": 63,
+    "other": 245
+  },
+  "epochs": [
+    {
+      "epoch": 1,
+      "train_loss": 0.2672495201621042
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.2606365104632197
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.2585303673069957
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.2571273908323171
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.2559286216083838
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.25480439854954146
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.2537772886607112
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.25283323684517217
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.2532090052049987
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.25206591584244553
+    },
+    {
+      "epoch": 11,
+      "train_loss": 0.25176563359384285
+    },
+    {
+      "epoch": 12,
+      "train_loss": 0.25088617257752155
+    },
+    {
+      "epoch": 13,
+      "train_loss": 0.2502833760340777
+    },
+    {
+      "epoch": 14,
+      "train_loss": 0.2490182047161347
+    },
+    {
+      "epoch": 15,
+      "train_loss": 0.24914473651449465
+    },
+    {
+      "epoch": 16,
+      "train_loss": 0.24884242475380355
+    },
+    {
+      "epoch": 17,
+      "train_loss": 0.2485117279753393
+    },
+    {
+      "epoch": 18,
+      "train_loss": 0.2473366301365566
+    },
+    {
+      "epoch": 19,
+      "train_loss": 0.24794977221301276
+    },
+    {
+      "epoch": 20,
+      "train_loss": 0.24709457406670984
+    },
+    {
+      "epoch": 21,
+      "train_loss": 0.24621620148680995
+    },
+    {
+      "epoch": 22,
+      "train_loss": 0.2463697841928582
+    },
+    {
+      "epoch": 23,
+      "train_loss": 0.24656383906091964
+    },
+    {
+      "epoch": 24,
+      "train_loss": 0.24663317646646638
+    },
+    {
+      "epoch": 25,
+      "train_loss": 0.24600571133304963
+    },
+    {
+      "epoch": 26,
+      "train_loss": 0.24588586072880048
+    },
+    {
+      "epoch": 27,
+      "train_loss": 0.24592016493961347
+    },
+    {
+      "epoch": 28,
+      "train_loss": 0.24456955010272324
+    },
+    {
+      "epoch": 29,
+      "train_loss": 0.24432081661836053
+    },
+    {
+      "epoch": 30,
+      "train_loss": 0.24506895274532084
+    }
+  ],
+  "initial": "outputs\\recovery-candidate-v041\\weights\\crop-refiner.pt",
+  "lr": 0.0003,
+  "label_smoothing": 0.05,
+  "frozen_backbone": true,
+  "validation": "Training loss only. Select the complete detector+filter on a separate whole-photo validation set. Numeric retraining may differ across platforms; use published checkpoint hashes for exact inference reproduction."
+}

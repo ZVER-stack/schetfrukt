@@ -100,7 +100,12 @@ def model_signature(detector):
     settings = asdict(detector.settings)
     if not settings.get('tight_boxes'):
         settings.pop('tight_boxes', None)
+    if not settings.get('recovery_weights_sha256'):
+        for key in ('recovery_weights_sha256', 'recovery_refiner_sha256', 'recovery_image_size', 'recovery_raw_minimum', 'recovery_crop_minimum', 'recovery_margin', 'recovery_dark_pass'):
+            settings.pop(key, None)
     payload = {'weights_sha256': detector.weights_hash, 'settings': settings}
+    if settings.get('recovery_weights_sha256'):
+        payload['recovery_code_sha256'] = hashlib.sha256((ROOT / 'fruit_recovery.py').read_bytes()).hexdigest()
     return hashlib.sha256(json.dumps(payload,sort_keys=True,separators=(',',':')).encode()).hexdigest()
 
 
