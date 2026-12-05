@@ -1,0 +1,54 @@
+{
+  "source": "own_team_photos",
+  "ownership": "Photographs taken by our team, as explicitly stated by the contributor.",
+  "collection": "Фото1",
+  "photos": 295,
+  "photo_bytes": 871965585,
+  "annotation_records": 295,
+  "boxes": 620,
+  "objects_by_class": {
+    "banana": 165,
+    "apple": 209,
+    "orange": 118,
+    "pear": 128
+  },
+  "negative_annotation_records": 51,
+  "export_dimensions": {
+    "2252x4000": 261,
+    "4000x2252": 34
+  },
+  "source_class_order": {
+    "0": "banana",
+    "1": "pear",
+    "2": "apple",
+    "3": "orange"
+  },
+  "project_class_order": {
+    "0": "apple",
+    "1": "banana",
+    "2": "pear",
+    "3": "orange"
+  },
+  "source_to_project_class_id": {
+    "0": 1,
+    "1": 2,
+    "2": 0,
+    "3": 3
+  },
+  "exports_crosscheck": "All 295 individual JSON records exactly match the aggregated CSV predictions.",
+  "pairing_status": "Unresolved: export hashes differ from original camera filenames. Never pair by row order.",
+  "archives": [
+    {
+      "kind": "individual_results",
+      "file": "original-exports/al-c6dc72483de4-export-part-individual_results-file-2f48a9f7-bdc3-4655-95f6-3bdaf1c34eee.tar.gz",
+      "bytes": 39331,
+      "sha256": "9b27f77606b0c1d5257eb3f87f1621b5c1e11c71082651fd1827e9ae213fac22"
+    },
+    {
+      "kind": "aggregated_results",
+      "file": "original-exports/al-c6dc72483de4-export-part-aggregated_results-file-2f48a9f7-bdc3-4655-95f6-3bdaf1c34eee.tar.gz",
+      "bytes": 30131,
+      "sha256": "22093726001ca901da39af651cacece0a531bade9f996a6d9eeeccc5281f6237"
+    }
+  ]
+}

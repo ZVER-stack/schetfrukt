@@ -1,0 +1,1 @@
+{"output_image": "<deducted_image>", "counts_by_class": {"pear": 1}, "total_count": 1, "predictions": {"image": {"width": 2252, "height": 4000}, "predictions": [{"width": 1232.0, "height": 1160.0, "x": 995.0, "y": 1510.0, "confidence": 1.0, "class_id": 1, "class": "pear", "detection_id": "162a56ac-6494-4427-9951-69a4f63aac69", "parent_id": "image"}]}, "detection_error": false}
