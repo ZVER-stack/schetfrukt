@@ -7,10 +7,19 @@ from pathlib import Path
 from urllib.error import HTTPError
 
 from nutrition import calculate, catalog
-from test_project import http, image_bytes, live_server
+from test_project import TestDetector, http, image_bytes, live_instance, live_server
+from serve import server
 
 
 class NutritionTests(unittest.TestCase):
+    def test_colleague_model_label_survives_nutrition_integration(self):
+        with tempfile.TemporaryDirectory() as temp:
+            instance = server(TestDetector(), Path(temp) / 'db.sqlite', port=0,
+                              model_label='YOLO · V5 с моделью для садовых сцен')
+            with live_instance(instance) as base:
+                self.assertEqual(json.loads(http(base + '/api/status')[1])['model_label'],
+                                 'YOLO · V5 с моделью для садовых сцен')
+
     def test_portions_are_total_user_mass_not_multiplied_by_count(self):
         result = calculate({'apple': 150, 'banana': 200}, {'apple': 3, 'banana': 5, 'pear': 1})
         self.assertEqual(result['totals'], {

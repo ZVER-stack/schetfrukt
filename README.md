@@ -1,4 +1,6 @@
-> Актуальное состояние на5 декабря: **рабочая модель V3**, **V5 — экспериментальный кандидат, не установленный в сервис**. [Метрики, завершённые обучения и ограничения](docs/project-status-dec05.md).
+> **Готовая Windows-сборка коллеги с КБЖУ:** [скачать v0.3.9-nutrition](https://github.com/ZVER-stack/schetfrukt/releases/tag/v0.3.9-nutrition). Модели и настройки взяты без изменений из `v0.3.8-testing`: V5 для обычных фото, own-001 для садовых сцен. [Состав и запуск](docs/nutrition-final-build.md).
+>
+> Корневая пара `public.json` / `weights/public-fruit.pt` в исходниках сохраняет прежнюю V3 для воспроизводимости. Для запуска сборки коллеги используйте полный Windows-архив выше. [Метрики прежних вариантов и ограничения](docs/project-status-dec05.md).
 >
 > [Рабочая сборка V3](https://github.com/ZVER-stack/schetfrukt/releases/tag/v0.3.1-lookalikes) · [Последние отчёты, экспериментальные веса и логи](https://github.com/ZVER-stack/schetfrukt/releases/tag/v0.3.7-results-dec05) · [Colab для напарника](docs/Colab-Orange-Continue.ipynb) · [Проверенные собственные данные](https://github.com/ZVER-stack/schetfrukt/releases/tag/v0.3.5-own-reviewed).
 

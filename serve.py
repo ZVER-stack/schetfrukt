@@ -165,7 +165,7 @@ class Handler(BaseHTTPRequestHandler):
             return self.json(catalog())
         if url.path == '/api/status':
             return self.json({'model': self.server.detector.name, 'weights_sha256': self.server.detector.weights_hash,
-                'model_signature':model_signature(self.server.detector),'frozen': self.server.frozen, 'public_weights': self.server.public_weights})
+                'model_signature':model_signature(self.server.detector),'frozen': self.server.frozen, 'public_weights': self.server.public_weights, 'model_label': self.server.model_label})
         if url.path == '/api/export':
             arguments = parse_qs(url.query)
             scene_id = arguments.get('id', [None])[0]
@@ -239,12 +239,13 @@ class Handler(BaseHTTPRequestHandler):
         return self.missing()
 
 
-def server(detector, db, port=8000, frozen=False, public_weights=False):
+def server(detector, db, port=8000, frozen=False, public_weights=False, model_label=None):
     instance = ThreadingHTTPServer(('127.0.0.1', port), Handler)
     instance.store = SceneStore(db)
     instance.detector = detector
     instance.frozen = frozen
     instance.public_weights = public_weights
+    instance.model_label = model_label
     return instance
 
 
@@ -268,9 +269,10 @@ if __name__ == '__main__':
         detector = Detector(args.weights, settings, weights_hash, args.device, vocabulary)
     except (ValueError, OSError, ImportError) as exc:
         parser.exit(1, f'{exc}\n')
-    stage = json.loads(args.config.read_text(encoding='utf-8-sig')).get('status')
+    release = json.loads(args.config.read_text(encoding='utf-8-sig'))
+    stage = release.get('status')
     with server(detector, args.db, args.port, frozen=stage == 'frozen-after-own-validation',
-                public_weights=stage == 'public-finetuned') as instance:
+                public_weights=stage == 'public-finetuned', model_label=release.get('display_name')) as instance:
         address = f'http://127.0.0.1:{instance.server_port}'
         print(f'СчётФрукт — {address}', flush=True)
         if args.open:
