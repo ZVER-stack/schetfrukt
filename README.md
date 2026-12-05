@@ -1,6 +1,6 @@
-> **Актуальная Windows-сборка коллеги с КБЖУ:** [скачать v0.3.10-nutrition](https://github.com/ZVER-stack/schetfrukt/releases/tag/v0.3.10-nutrition), архив `SchetFrukt-Colab-Orange-Nutrition-Windows.zip`. Модели и настройки взяты без изменений из `v0.3.9-colab-orange-testing`: V5 для обычных фото, `best.pt` из Colab-прогона `orange-gpu-teammate-001` для садовых сцен. [Состав и запуск на порту 8002](docs/nutrition-final-build.md).
+> **Готовая Windows-сборка** — [СчётФрукт v0.4.0](https://github.com/ZVER-stack/schetfrukt/releases/tag/v0.4.0). В архиве `SchetFrukt-Final-Windows.zip` объединены распознавание V5 с весами Colab для садовых кадров, уточнение рамок и КБЖУ. [Запуск на порту 8002](docs/nutrition-final-build.md).
 >
-> Предыдущая [v0.3.9-nutrition](https://github.com/ZVER-stack/schetfrukt/releases/tag/v0.3.9-nutrition) для базы `v0.3.8-testing` сохранена как архивная сборка с own-001.
+> Предыдущие [сборка с КБЖУ](https://github.com/ZVER-stack/schetfrukt/releases/tag/v0.3.10-nutrition) и [сборка с уточнением рамок](https://github.com/ZVER-stack/schetfrukt/releases/tag/v0.3.11-tight-boxes-testing) доступны в архиве релизов.
 >
 > Корневая пара `public.json` / `weights/public-fruit.pt` в исходниках сохраняет прежнюю V3 для воспроизводимости. Для запуска сборки коллеги используйте полный Windows-архив выше. [Метрики прежних вариантов и ограничения](docs/project-status-dec05.md).
 >

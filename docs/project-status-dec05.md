@@ -1,6 +1,6 @@
 # Актуальное состояние проекта — 5 декабря 2026
 
-Актуальная готовая сборка — [v0.3.10-nutrition](https://github.com/ZVER-stack/schetfrukt/releases/tag/v0.3.10-nutrition), архив `SchetFrukt-Colab-Orange-Nutrition-Windows.zip`. Основа — новая сборка коллеги `v0.3.9-colab-orange-testing`: V5 для обычных фото, `best.pt` из Colab-прогона `orange-gpu-teammate-001` для садовых сцен. Веса и настройки базы сохранены, добавлены КБЖУ; запуск на порту 8002. [Состав, запуск и проверка](nutrition-final-build.md).
+Актуальная готовая сборка — [СчётФрукт v0.4.0](https://github.com/ZVER-stack/schetfrukt/releases/tag/v0.4.0), архив SchetFrukt-Final-Windows.zip. В нём V5 для обычных фото, садовые веса Colab, уточнение рамок и КБЖУ. [Запуск и состав](nutrition-final-build.md).
 
 Предыдущая [v0.3.9-nutrition](https://github.com/ZVER-stack/schetfrukt/releases/tag/v0.3.9-nutrition) на основе `v0.3.8-testing` с садовым own-001 сохранена как архивная. Таблицы ниже описывают конкретные прежние варианты; их нельзя приписывать последней комбинации моделей. Для новой базы коллега сообщил 8 сопоставленных апельсинов из 22 и 3 лишние рамки orange на 18 садовых кадрах в `comparison-colab-orange.json`. Эти кадры уже известны проекту; это внутренняя проверка, не результат на наборе организаторов.
 
