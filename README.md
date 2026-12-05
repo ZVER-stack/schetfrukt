@@ -206,8 +206,6 @@ python tools/train_crop_classifier.py D:\data\recovery-crops D:\runs\recovery-re
 
 ## Материалы и сдача
 
-README подготовлен по «Конечные условия.pdf»: идея, аудитория, функции, запуск, структура, данные, обучение, качество, тесты, демонстрация, команда и источники. Репозиторий — до **21:00 5 декабря 2026**, презентация — до **10:00 6 декабря**, защита — **5 минут + 3 минуты вопросов**. Передача ссылки и презентации в форму/папку организаторов выполняется командой; наличие README не означает её отправку.
-
 Полный архив — релиз v1.0.0; оригиналы — Google Drive; проверенные данные — v0.3.5-own-reviewed; журналы и результаты — `reports/` и релизы выше. Презентацию команды нужно приложить отдельным файлом или ссылкой перед сдачей: входная презентация организаторов не является презентацией проекта.
 
 Основы и лицензии: [Ultralytics YOLO11](https://docs.ultralytics.com/models/yolo11/), [COCO Evaluation](https://cocodataset.org/dataset/detection-eval.htm), [USDA FDC](https://fdc.nal.usda.gov/). Ultralytics — [AGPL-3.0](docs/AGPL-3.0.txt). Иллюстрации: [Fruit bowl.jpg, Yosarian — CC BY-SA 3.0](https://commons.wikimedia.org/wiki/File:Fruit_bowl.jpg), [Frutas manzanas y peras.jpg, Susana Alonso — CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:Frutas_manzanas_y_peras.jpg); в исторических снимках интерфейса оригиналы масштабированы и дополнены рамками с сохранением лицензий.
