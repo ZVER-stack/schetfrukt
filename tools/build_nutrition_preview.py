@@ -1,4 +1,4 @@
-"""Add nutrition to the exact colleague v0.3.8 Windows build, preserving its model."""
+"""Add nutrition to the exact colleague Colab-orange Windows build, preserving its model."""
 from __future__ import annotations
 
 import argparse
@@ -9,9 +9,9 @@ from pathlib import Path, PurePosixPath
 from zipfile import ZIP_DEFLATED, ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
-BASE_URL = 'https://github.com/ZVER-stack/schetfrukt/releases/download/v0.3.8-testing/SchetFrukt-Preview-Windows.zip'
-BASE_SHA256 = 'fe5bc3a027ef189f17fd9ae3868a8ed68f614bbda6fee433a0417704436728aa'
-PREFIX = 'SchetFrukt-Preview/'
+BASE_URL = 'https://github.com/ZVER-stack/schetfrukt/releases/download/v0.3.9-colab-orange-testing/SchetFrukt-Colab-Orange-Windows.zip'
+BASE_SHA256 = '0ac9dcb9770049ec27f8d1e99e14b30ace103ef733a493377db9597d5896c0cd'
+PREFIX = 'SchetFrukt-Colab-Preview/'
 OVERLAY = ('serve.py', 'nutrition.py', 'configs/nutrition-usda.json',
            'ui/app.js', 'ui/nutrition.js', 'ui/index.html', 'ui/style.css',
            'docs/nutrition.md', 'docs/nutrition-final-build.md')
@@ -27,7 +27,7 @@ def build(archive, output):
     if archive.resolve() == output.resolve():
         raise ValueError('Output must differ from the original colleague archive.')
     if digest(archive.read_bytes()) != BASE_SHA256:
-        raise ValueError('Base archive does not match the published v0.3.8 colleague build.')
+        raise ValueError('Base archive does not match the published v0.3.9-colab-orange-testing build.')
     original = {}
     with ZipFile(archive) as source:
         for item in source.infolist():
@@ -50,8 +50,9 @@ def build(archive, output):
 ## Сборка с КБЖУ
 
 В эту сборку добавлен расчёт КБЖУ. Веса, public.json, пороги и выбор садовой модели
-сохранены из v0.3.8-testing без изменений. Запуск: start-preview.cmd, адрес:
-http://127.0.0.1:8001. Сначала распакуйте весь архив, а затем запускайте приложение.
+сохранены из v0.3.9-colab-orange-testing без изменений. Запуск: start-preview.cmd,
+адрес: http://127.0.0.1:8002. Сначала распакуйте весь архив в новую папку,
+а затем запускайте приложение. Не используйте папку с чужими release.json/final.pt.
 
 После распознавания введите общую массу съедобной части каждого вида фруктов,
 в граммах, и нажмите «Рассчитать». Для бананов и апельсинов — без кожуры.
@@ -65,11 +66,11 @@ docs/nutrition.md. Интернет для КБЖУ после установк�
 BUILD.json и SHA256SUMS.txt позволяют проверить состав и происхождение сборки.
 '''.encode('utf-8')
     preserved = {name: digest(raw) for name, raw in original.items()
-                 if name.startswith('weights/') or name in ('public.json', *MODEL_CODE, 'start-preview.cmd', 'start.cmd', 'comparison.json')}
+                 if name.startswith('weights/') or name in ('public.json', *MODEL_CODE, 'start-preview.cmd', 'start.cmd', 'comparison.json', 'comparison-colab-orange.json')}
     assert all(files[name] == original[name] for name in preserved)
     commit = subprocess.check_output(['git', '-C', str(ROOT), 'rev-parse', 'HEAD'], text=True).strip()
-    manifest = {'build': 'v0.3.9-nutrition', 'source_commit': commit,
-                'base_release': 'v0.3.8-testing', 'base_archive_url': BASE_URL,
+    manifest = {'build': 'v0.3.10-nutrition', 'source_commit': commit,
+                'base_release': 'v0.3.9-colab-orange-testing', 'base_archive_url': BASE_URL,
                 'base_archive_sha256': BASE_SHA256, 'model_changed': False,
                 'preserved_sha256': preserved, 'overlay': list(OVERLAY),
                 'notes': 'Nutrition UI/API only. Original local-testing model status and limitations remain in public.json.'}
