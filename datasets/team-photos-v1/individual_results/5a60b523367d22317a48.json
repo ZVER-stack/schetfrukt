@@ -1,0 +1,1 @@
+{"output_image": "<deducted_image>", "counts_by_class": {"apple": 1}, "total_count": 1, "predictions": {"image": {"width": 2252, "height": 4000}, "predictions": [{"width": 1063.0, "height": 1015.0, "x": 1115.5, "y": 1939.5, "confidence": 1.0, "class_id": 2, "class": "apple", "detection_id": "77263bb1-d9bd-427f-bc34-85eb3e8cc9a3", "parent_id": "image"}]}, "detection_error": false}

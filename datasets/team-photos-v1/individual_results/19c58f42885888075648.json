@@ -1,0 +1,1 @@
+{"output_image": "<deducted_image>", "counts_by_class": {"orange": 1}, "total_count": 1, "predictions": {"image": {"width": 2252, "height": 4000}, "predictions": [{"width": 842.0, "height": 867.0, "x": 1376.0, "y": 3142.5, "confidence": 1.0, "class_id": 3, "class": "orange", "detection_id": "fb464d46-00f4-407d-a77d-85f36b077cb4", "parent_id": "image"}]}, "detection_error": false}

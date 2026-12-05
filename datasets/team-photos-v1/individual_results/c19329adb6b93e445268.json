@@ -1,0 +1,1 @@
+{"output_image": "<deducted_image>", "counts_by_class": {"banana": 1}, "total_count": 1, "predictions": {"image": {"width": 2252, "height": 4000}, "predictions": [{"width": 816.0, "height": 1459.0, "x": 947.0, "y": 1817.5, "confidence": 1.0, "class_id": 0, "class": "banana", "detection_id": "b9c82023-865f-4e79-af89-f6e6de7b81bb", "parent_id": "image"}]}, "detection_error": false}
