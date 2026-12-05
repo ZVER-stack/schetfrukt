@@ -25,6 +25,7 @@ let busy = false;
 let showBoxes = true;
 let activeModelHash = null;
 let activeModelSignature = null;
+let nutrition = null;
 
 function status(message, error = false) {
   elements.status.hidden = !message;
@@ -53,8 +54,9 @@ function setControls() {
   elements.reanalyze.disabled = busy || !current;
   elements.save.disabled = busy || !current || Boolean(current.saved_at);
   elements.save.textContent = current?.saved_at ? 'Сохранено' : 'Сохранить';
-  elements['export-one'].disabled = busy || !current?.saved_at;
-  elements['export-all'].disabled = busy || !history.length;
+  elements['export-one'].disabled = busy || !current?.saved_at || Boolean(nutrition?.dirty);
+  elements['export-all'].disabled = busy || !history.length || Boolean(nutrition?.dirty);
+  nutrition?.setBusy(busy);
   for (const button of elements['history-list'].querySelectorAll('button')) button.disabled = busy;
 }
 
@@ -81,6 +83,7 @@ function addBox(box, photo) {
 
 function draw(record) {
   current = record;
+  nutrition?.draw(record);
   for (const [name, number] of tally) number.textContent = record?.counts[name] ?? '—';
   elements.total.textContent = record?.boxes.length ?? '—';
   elements.empty.hidden = Boolean(record);
@@ -199,15 +202,45 @@ elements['show-boxes'].addEventListener('click', () => {
 
 elements.save.addEventListener('click', async () => {
   if (!current || busy) return;
+  const masses = nutrition?.dirty ? nutrition.masses() : undefined;
+  if (masses === null) return;
   busy = true;
   setControls();
   try {
+    if (masses !== undefined) current = await applyNutrition(masses);
     const record = await request(`/api/scenes/${current.id}`, {method: 'POST'});
     history = [record, ...history.filter(item => item.id !== record.id)];
     draw(record);
     status('Сцена сохранена в истории.');
   } catch (error) {
     status(error.message, true);
+  } finally {
+    busy = false;
+    setControls();
+  }
+});
+
+async function applyNutrition(masses) {
+  return request(`/api/scenes/${current.id}/nutrition`, {
+    method: 'POST', headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({masses_g: masses}),
+  });
+}
+
+elements['nutrition-form'].addEventListener('submit', async event => {
+  event.preventDefault();
+  if (!nutrition || !current || busy) return;
+  const masses = nutrition.masses();
+  if (masses === null) return;
+  busy = true;
+  setControls();
+  try {
+    const record = await applyNutrition(masses);
+    if (record.saved_at) history = history.map(item => item.id === record.id ? record : item);
+    draw(record);
+    status(record.saved_at ? 'Расчёт КБЖУ обновлён в истории.' : 'КБЖУ рассчитаны по введённой массе.');
+  } catch (error) {
+    status(error.message || 'Не удалось рассчитать КБЖУ.', true);
   } finally {
     busy = false;
     setControls();
@@ -224,6 +257,11 @@ elements['export-one'].addEventListener('click', () => exportRecords(current?.id
 elements['export-all'].addEventListener('click', () => exportRecords());
 draw(null);
 request('/api/history').then(records => { history = records; drawHistory(); }).catch(error => status(error.message, true));
+request('/api/nutrition').then(reference => {
+  nutrition = new NutritionPanel(reference, classes, setControls);
+  nutrition.draw(current);
+  setControls();
+}).catch(error => status(`Не удалось загрузить справочник КБЖУ: ${error.message}`, true));
 request('/api/status').then(info => {
   activeModelHash = info.weights_sha256;
   activeModelSignature = info.model_signature;

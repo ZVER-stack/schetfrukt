@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>СчётФрукт</title>
   <link rel="stylesheet" href="/style.css">
+  <script defer src="/nutrition.js"></script>
   <script defer src="/app.js"></script>
 </head>
 <body>
@@ -43,6 +44,20 @@
         <p id="threshold" class="hint" hidden></p>
       </aside>
     </div>
+    <section id="nutrition" class="card nutrition" aria-labelledby="nutrition-title" hidden>
+      <div class="card-top"><h2 id="nutrition-title">КБЖУ порции</h2><span class="model">На основе введённой массы</span></div>
+      <p class="nutrition-intro">Введите общую массу съедобной части для каждого вида фруктов, в граммах. Для бананов и апельсинов — без кожуры. Масса не определяется по фотографии.</p>
+      <form id="nutrition-form">
+        <div id="nutrition-cards" class="nutrition-cards"></div>
+        <div class="nutrition-footer"><button id="nutrition-calculate" class="primary" type="submit">Рассчитать</button><p id="nutrition-message" role="status" aria-live="polite"></p></div>
+      </form>
+      <div id="nutrition-result" class="nutrition-result" hidden>
+        <h3 id="nutrition-total-title">Итого по введённым порциям</h3>
+        <dl id="nutrition-totals" class="nutrition-totals"></dl>
+        <p id="nutrition-partial" class="hint" hidden></p>
+      </div>
+      <details class="nutrition-source"><summary>Источник и база расчёта</summary><p id="nutrition-source-note"></p><p>Источник: USDA FoodData Central, SR Legacy. Значения на 100 г умножаются на введённую массу и делятся на 100. Калорийность берётся из базы USDA.</p><p>Это справочный расчёт: сорт и зрелость влияют на состав. Пустое поле означает, что порция не включена в итог; 0 г — явно указанная нулевая порция.</p></details>
+    </section>
     <section class="card history" aria-labelledby="history-title">
       <div class="card-top">
         <h2 id="history-title">История</h2>

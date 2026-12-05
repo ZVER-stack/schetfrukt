@@ -19,13 +19,16 @@ from pathlib import Path
 from urllib.parse import parse_qs, unquote, urlsplit
 
 from core import CLASSES, MAX_BYTES, ROOT, Detector, config, counts, decode_photo, photo_bytes
+from nutrition import calculate, catalog
 
 STATIC = {
     '/': (ROOT / 'ui/index.html', 'text/html; charset=utf-8'),
     '/style.css': (ROOT / 'ui/style.css', 'text/css; charset=utf-8'),
     '/app.js': (ROOT / 'ui/app.js', 'text/javascript; charset=utf-8'),
+    '/nutrition.js': (ROOT / 'ui/nutrition.js', 'text/javascript; charset=utf-8'),
 }
 RECORD_ROUTE = re.compile(r'/api/scenes/([0-9a-f]{32})(/photo)?')
+NUTRITION_ROUTE = re.compile(r'/api/scenes/([0-9a-f]{32})/nutrition')
 
 
 def now():
@@ -77,6 +80,21 @@ class SceneStore:
                 'SELECT payload FROM scenes ORDER BY rowid DESC')
             return [json.loads(row[0]) for row in rows]
 
+    def set_nutrition(self, scene_id, masses):
+        with self.lock, closing(sqlite3.connect(self.path)) as db, db:
+            row = db.execute('SELECT payload FROM scenes WHERE id=?', (scene_id,)).fetchone()
+            draft = self.drafts.get(scene_id)
+            if not row and not draft:
+                return None
+            previous = json.loads(row[0]) if row else draft[0]
+            record = {**previous, 'nutrition': {**calculate(masses, previous['counts']), 'updated_at': now()}}
+            if row:
+                db.execute('UPDATE scenes SET payload=? WHERE id=?',
+                           (json.dumps(record, ensure_ascii=False), scene_id))
+            else:
+                self.drafts[scene_id] = (record, draft[1])
+            return record
+
 
 def model_signature(detector):
     payload={'weights_sha256':detector.weights_hash,'settings':asdict(detector.settings)}
@@ -87,14 +105,20 @@ def csv_data(records):
     output = io.StringIO(newline='')
     writer = csv.writer(output)
     writer.writerow(['id', 'filename', 'saved_at', 'photo_url', 'width', 'height', *CLASSES,
-                     'model', 'weights_sha256', 'model_signature', 'confidence_threshold', 'boxes_xyxy_json'])
+                     'model', 'weights_sha256', 'model_signature', 'confidence_threshold', 'boxes_xyxy_json',
+                     'nutrition_mass_g', 'nutrition_kcal', 'nutrition_protein_g', 'nutrition_fat_g',
+                     'nutrition_carbs_g', 'nutrition_json'])
     for row in records:
         name = row['filename']
         if name.lstrip().startswith(('=', '+', '-', '@')):
             name = "'" + name
+        nutrition = row.get('nutrition')
+        totals = nutrition['totals'] if nutrition and nutrition['portions'] else {}
         writer.writerow([row['id'], name, row['saved_at'], row['photo_url'], row['width'], row['height'],
                          *(row['counts'][key] for key in CLASSES), row['model'], row['weights_sha256'],
-                         row.get('model_signature',''), row['confidence_threshold'], json.dumps(row['boxes'], ensure_ascii=False)])
+                         row.get('model_signature',''), row['confidence_threshold'], json.dumps(row['boxes'], ensure_ascii=False),
+                         *(totals.get(key, '') for key in ('mass_g', 'kcal', 'protein_g', 'fat_g', 'carbs_g')),
+                         json.dumps(nutrition, ensure_ascii=False) if nutrition else ''])
     return output.getvalue().encode('utf-8-sig')
 
 
@@ -137,6 +161,8 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send(200, path.read_bytes(), mime)
         if url.path == '/api/history':
             return self.json(store.history())
+        if url.path == '/api/nutrition':
+            return self.json(catalog())
         if url.path == '/api/status':
             return self.json({'model': self.server.detector.name, 'weights_sha256': self.server.detector.weights_hash,
                 'model_signature':model_signature(self.server.detector),'frozen': self.server.frozen, 'public_weights': self.server.public_weights})
@@ -165,6 +191,19 @@ class Handler(BaseHTTPRequestHandler):
         if not self.local_request():
             return self.bad_address()
         path = urlsplit(self.path).path
+        match = NUTRITION_ROUTE.fullmatch(path)
+        if match:
+            try:
+                size = int(self.headers.get('Content-Length', '0'))
+                if not 0 < size <= 4096:
+                    raise ValueError('Некорректный размер запроса КБЖУ.')
+                payload = json.loads(self.rfile.read(size))
+                if not isinstance(payload, dict) or set(payload) != {'masses_g'}:
+                    raise ValueError('Передайте массы в поле masses_g.')
+                record = self.server.store.set_nutrition(match[1], payload['masses_g'])
+            except (ValueError, UnicodeError) as exc:
+                return self.json({'error': str(exc)}, 400)
+            return self.json(record) if record else self.missing()
         if path == '/api/detect':
             try:
                 size = int(self.headers.get('Content-Length', '0'))

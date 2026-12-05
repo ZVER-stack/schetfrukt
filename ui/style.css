@@ -65,6 +65,29 @@ button:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{
 .history-list button span:first-child{overflow-wrap:anywhere}
 .history-list small{color:var(--muted);text-align:right}
 .labeling{cursor:crosshair;touch-action:none;user-select:none}
+.nutrition{margin-top:19px;padding-bottom:18px}
+.nutrition-intro{margin:0 19px 16px;color:var(--muted);font-size:14px;max-width:820px;line-height:1.55}
+.nutrition-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:12px;margin:0 19px}
+.nutrition-fruit{border:1px solid var(--line);border-top:4px solid var(--box-color);border-radius:10px;padding:14px;display:grid;gap:10px;align-content:start}
+.nutrition-fruit h3{font-size:15px;letter-spacing:0}
+.nutrition-basis,.nutrition-link,.nutrition-portion{font-size:12px;line-height:1.5}
+.nutrition-basis{color:var(--muted)}
+.nutrition-link{color:var(--green)}
+.nutrition-fruit label{font-size:13px;font-weight:650;margin-top:3px}
+.nutrition-fruit input{width:100%;min-width:0;background:var(--paper);color:var(--ink);border:1px solid #acbcad;border-radius:8px;padding:10px;font:inherit;font-variant-numeric:tabular-nums}
+.nutrition-fruit input:focus-visible{outline:2px solid #157c77;outline-offset:2px}
+.nutrition-footer{display:flex;align-items:center;gap:14px;margin:16px 19px}
+.nutrition-footer p{font-size:13px;color:var(--muted);line-height:1.45}
+.nutrition-result{margin:16px 19px;background:var(--wash);padding:16px;border-radius:10px}
+.nutrition-result h3{font-size:15px;letter-spacing:0}
+.nutrition-totals{display:flex;flex-wrap:wrap;gap:18px 30px;margin:14px 0 0}
+.nutrition-totals dt{font-size:12px;color:var(--muted)}
+.nutrition-totals dd{margin:3px 0 0;font-size:21px;font-weight:700;font-variant-numeric:tabular-nums}
+.nutrition-result .hint{margin:12px 0 0}
+.nutrition-source{margin:0 19px;font-size:12px;color:var(--muted);line-height:1.6}
+.nutrition-source summary{color:var(--green);cursor:pointer;font-size:13px}
+.nutrition-source p{margin-top:8px;max-width:900px}
+@media(max-width:660px){.nutrition .card-top{align-items:flex-start;flex-direction:column;gap:5px}.nutrition-footer{align-items:flex-start;flex-direction:column}.nutrition-cards{grid-template-columns:1fr}}
 .labeling img{max-height:680px}
 .label-controls{padding:0 18px 6px;display:grid;gap:6px}
 .label-controls button{text-align:left}
