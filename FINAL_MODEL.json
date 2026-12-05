@@ -1,0 +1,28 @@
+{
+  "product": "Fruit Vision",
+  "tag": "v1.0.0",
+  "selected_by_team": "Final version declared by user before organizer data.",
+  "model_release": "v0.4.3",
+  "model_source_commit": "b22468bb4e8daaed6093a00990575e36aee32b03",
+  "model_signature": "1aa58c4abae891ef01e1b56b20882837c2ba7dee17ae6d7e1708d1c6c91dfcfa",
+  "confidence": 0.35,
+  "matching_iou": 0.5,
+  "nms_iou": 0.6,
+  "files_sha256": {
+    "core.py": "9671a9b7384fe31d6b6382aed2e6cb07be838724d80e6295037e97e130e8185b",
+    "crop_refiner.py": "b1fa321b0aee0ab409e8058a5af3722d59fadc2434f396050b98fbcebd86d712",
+    "fruit_recovery.py": "e8a8b51efb46fc0ad9bec2787055257ba2d28d43301ae5360f980891c7076cb7",
+    "public.json": "341374bb0c833ed089963f3c31488537e82d24df752ecf2855cfc829711f22dd",
+    "scene_router.py": "4b7f28dd5a225b397e696d34b79e790a3fe67ddfe1f97ea938ba43080d4a6e27",
+    "tight_fruit_boxes.py": "007f8c93e33a2b5e7be96ef9961cb36b7a5ab55c89a3ea6b4a46f92888c85371",
+    "weights/crop-refiner.pt": "84a166204123c90aa4a2adb55d2a73724db3f042756bca4e39fcc7af41923fa9",
+    "weights/orchard/crop-refiner.pt": "33cf87ef77f238feb6d3273f209ebf4f57f14164ae01aa629680db0c176b76da",
+    "weights/orchard/public-fruit.pt": "6f47192423aaeadcbe69e51a3c4ad024986e4c4f479e5980d6986af4c8ca5793",
+    "weights/public-fruit.pt": "b2c720c7452e4131b60f088743f5d41aaade129640b35aa7eb3a5988cc2f2525",
+    "weights/recovery-fruit.pt": "2755c4adc0b080ebf1344c325713e8dc0452b1afb4bdba1b1c52d360272e87a7",
+    "weights/recovery-refiner.pt": "769ca49a22a806d2f8ad3f0ea889d895ff628ad8ccae03a15fa2d9b0745521b4",
+    "weights/scene-router.pt": "bfd2197474346fc025c62da4a10e3d0704d62bf610a14c285d741d7d627c78a4"
+  },
+  "organizer_data_used": false,
+  "warning": "Development evaluation; not blind organizer test. Do not tune after organizer images open."
+}

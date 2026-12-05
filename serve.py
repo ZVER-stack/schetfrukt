@@ -259,7 +259,7 @@ def server(detector, db, port=8000, frozen=False, public_weights=False, model_la
 
 
 if __name__ == '__main__':
-    parser = argparse.ArgumentParser(description='Локальное приложение СчётФрукт.')
+    parser = argparse.ArgumentParser(description='Локальное приложение Fruit Vision.')
     parser.add_argument('--weights', type=Path)
     parser.add_argument('--config', type=Path)
     parser.add_argument('--db', type=Path, default=ROOT / 'state/scenes.sqlite3')
@@ -283,7 +283,7 @@ if __name__ == '__main__':
     with server(detector, args.db, args.port, frozen=stage == 'frozen-after-own-validation',
                 public_weights=stage == 'public-finetuned', model_label=release.get('display_name')) as instance:
         address = f'http://127.0.0.1:{instance.server_port}'
-        print(f'СчётФрукт — {address}', flush=True)
+        print(f'Fruit Vision — {address}', flush=True)
         if args.open:
             webbrowser.open(address)
         try:
