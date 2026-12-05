@@ -175,25 +175,41 @@ def summarize(records,threshold):
   result['by_source'][source]={'images':len(subset),**m}
  return result
 
-def score_selection(records):
+def safe_score(score,reference):
+ return (all(score['classes'][c]['f1']>=reference['classes'][c]['f1']-.04 for c in NAMES)
+         and score['count_mae']<=reference['count_mae']
+         and score['negative_false_positives']<=reference['negative_false_positives']+1)
+
+
+def threshold_curve(records):
  from metrics import working_metrics
- candidates=[working_metrics(records,x/100) for x in range(25,71,5)]
- best=max(candidates,key=lambda x:(x['macro_f1'],-x['count_mae']))
+ candidates=[]
+ for x in range(25,71,5):
+  score=working_metrics(records,x/100)
+  score['negative_false_positives']=sum(sum(b['confidence']>=x/100 for b in r['boxes']) for r in records if not r['truth'])
+  candidates.append(score)
+ return candidates
+
+
+def choose_threshold(candidates,references=(),minimum_f1=0.):
+ # Search the feasible operating points before rejecting the entire checkpoint.
+ eligible=[s for s in candidates if s['macro_f1']>=minimum_f1 and all(safe_score(s,r) for r in references)]
+ return max(eligible or candidates,key=lambda s:(s['macro_f1'],-s['count_mae'],-s['negative_false_positives'],s['confidence']))
+
+
+def score_selection(records):
+ best=choose_threshold(threshold_curve(records))
  return summarize(records,best['confidence'])
 
 def choose_checkpoint(scores):
  """Keep the strongest accepted starting model when training does not beat it."""
  baseline=scores['baseline']
- def safe(score,reference):
-  return (all(score['classes'][c]['f1']>=reference['classes'][c]['f1']-.04 for c in NAMES)
-          and score['count_mae']<=reference['count_mae']
-          and score['negative_false_positives']<=reference['negative_false_positives']+1)
  references=['baseline']
- if 'colleague' in scores and scores['colleague']['macro_f1']>=baseline['macro_f1'] and safe(scores['colleague'],baseline):references.append('colleague')
+ if 'colleague' in scores and scores['colleague']['macro_f1']>=baseline['macro_f1'] and safe_score(scores['colleague'],baseline):references.append('colleague')
  rank=lambda n:(scores[n]['macro_f1'],-scores[n]['count_mae'])
  reference=max(references,key=rank)
  eligible=[n for n,s in scores.items() if n not in {'baseline','colleague'}
-           and s['macro_f1']>scores[reference]['macro_f1'] and safe(s,baseline) and safe(s,scores[reference])]
+           and s['macro_f1']>scores[reference]['macro_f1'] and safe_score(s,baseline) and safe_score(s,scores[reference])]
  return (max(eligible,key=rank) if eligible else reference),bool(eligible),reference
 
 def train(args):
@@ -237,13 +253,21 @@ def select(args):
  candidates={'baseline':root/'weights/baseline.pt','colleague':root/'weights/colleague.pt',
              'best':weights/'best.pt','last':weights/'last.pt'}
  for p in sorted(weights.glob('epoch*.pt')):candidates[p.stem]=p
- scores={};digests={}
+ scores={};digests={};curves={}
  for name,path in candidates.items():
   if not path.is_file():continue
   digest=sha(path)
-  if digest in digests:scores[name]=scores[digests[digest]];continue
+  if digest in digests:
+   scores[name]=scores[digests[digest]];curves[name]=curves[digests[digest]];continue
   records=predict(path,plan['selection'],dataset,args.device,args.size)
-  scores[name]=score_selection(records);digests[digest]=name
+  curves[name]=threshold_curve(records);references=[];minimum=0.
+  if name!='baseline':
+   references=[scores['baseline']];minimum=scores['baseline']['macro_f1']
+  if name not in {'baseline','colleague'}:
+   _,_,reference=choose_checkpoint({k:scores[k] for k in ('baseline','colleague') if k in scores})
+   references.append(scores[reference]);minimum=scores[reference]['macro_f1']
+  point=choose_threshold(curves[name],references,minimum)
+  scores[name]=summarize(records,point['confidence']);digests[digest]=name
   write_json(out/(name+'-selection-predictions.json'),records);write_json(out/'selection-scores.json',scores)
  winner,candidate_passed,reference=choose_checkpoint(scores)
  config={'status':'public-development-selected','vocabulary':'four','weights_sha256':sha(candidates[winner]),
@@ -253,7 +277,8 @@ def select(args):
  shutil.copy2(candidates[winner],export/'selected.pt');shutil.copy2(root/'weights/crop-refiner.pt',export/'crop-refiner.pt')
  write_json(export/'selected.json',config)
  report={'winner':winner,'candidate_passed':candidate_passed,'reference':reference,'selection':scores,'plan_fingerprint':plan['fingerprint'],
-         'warning':plan['warning'],'no_deployment_performed':True,
+         'warning':plan['warning'],'no_deployment_performed':True,'development_threshold_curves':curves,
+         'threshold_selection':'Joint checkpoint/threshold selection on development only. Prefer the best feasible operating point under the unchanged class/count/negative guards; preserve the reference if none improves it.',
          'evaluation':'All detectors use identical size, NMS and conservative crop refiner. Confidence selected on development only; colleague TTA configuration is not used in this standardized comparison.'}
  if plan['audit'] and not args.skip_audit:
   audit_records=predict(candidates[winner],plan['audit'],dataset,args.device,args.size)

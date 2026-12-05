@@ -20,6 +20,35 @@ class ColabDataTests(unittest.TestCase):
   scores['best']['classes']['pear']['f1']=.5
   self.assertEqual(c.choose_checkpoint(scores),('baseline',False,'baseline'))
 
+ def test_threshold_search_keeps_feasible_model_when_unconstrained_best_is_unsafe(self):
+  baseline={**self.score(.8,.4),'confidence':.45}
+  unsafe={**self.score(.92,.2),'confidence':.25,'negative_false_positives':3}
+  feasible={**self.score(.9,.25),'confidence':.45,'negative_false_positives':1}
+  chosen=c.choose_threshold([unsafe,feasible],[baseline],baseline['macro_f1'])
+  self.assertEqual(chosen,feasible)
+  self.assertEqual(c.choose_checkpoint({'baseline':baseline,'best':chosen}),('best',True,'baseline'))
+
+ def test_threshold_search_does_not_waive_class_guard(self):
+  baseline={**self.score(.8,.4),'confidence':.45}
+  unsafe={**self.score(.92,.2),'confidence':.25}
+  unsafe['classes']['orange']['f1']=.5
+  feasible={**self.score(.88,.3),'confidence':.4}
+  self.assertEqual(c.choose_threshold([unsafe,feasible],[baseline],.8),feasible)
+
+ def test_all_thresholds_unsafe_still_preserves_reference(self):
+  baseline={**self.score(.8,.4),'confidence':.45}
+  unsafe={**self.score(.9,.5),'confidence':.3}
+  chosen=c.choose_threshold([unsafe],[baseline],.8)
+  self.assertEqual(c.choose_checkpoint({'baseline':baseline,'best':chosen}),('baseline',False,'baseline'))
+
+ def test_threshold_must_preserve_stronger_reference_as_well_as_main(self):
+  baseline={**self.score(.8,.4),'confidence':.45}
+  colleague={**self.score(.9,.2),'confidence':.4}
+  too_many={**self.score(.94,.3),'confidence':.25}
+  feasible={**self.score(.92,.15),'confidence':.5}
+  chosen=c.choose_threshold([too_many,feasible],[baseline,colleague],.9)
+  self.assertEqual(chosen,feasible)
+
  def test_labels_reject_invalid_values(self):
   with tempfile.TemporaryDirectory() as d:
    p=Path(d)/'x.txt'
