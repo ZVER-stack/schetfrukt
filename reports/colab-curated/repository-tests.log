@@ -1,5 +1,7 @@
 test_archive_rejects_escape_before_extract (test_colab_curated.ColabDataTests.test_archive_rejects_escape_before_extract) ... ok
 test_audit_does_not_share_selection_tree (test_colab_curated.ColabDataTests.test_audit_does_not_share_selection_tree) ... ok
+test_class_regression_blocks_better_overall_score (test_colab_curated.ColabDataTests.test_class_regression_blocks_better_overall_score) ... ok
+test_does_not_replace_better_colleague_with_weaker_new_weights (test_colab_curated.ColabDataTests.test_does_not_replace_better_colleague_with_weaker_new_weights) ... ok
 test_labels_reject_invalid_values (test_colab_curated.ColabDataTests.test_labels_reject_invalid_values) ... ok
 test_manifest_detects_scene_leakage (test_colab_curated.ColabDataTests.test_manifest_detects_scene_leakage) ... ok
 test_missing_annotation_is_not_a_negative (test_colab_curated.ColabDataTests.test_missing_annotation_is_not_a_negative) ... ok
@@ -11,31 +13,31 @@ test_coordinates_and_truncated_crop_edges (test_detection_views.ViewTests.test_c
 test_merge_removes_same_instance_but_retains_neighbors_and_other_classes (test_detection_views.ViewTests.test_merge_removes_same_instance_but_retains_neighbors_and_other_classes) ... ok
 test_overlap_preserves_multiple_instances_seen_in_one_view (test_detection_views.ViewTests.test_overlap_preserves_multiple_instances_seen_in_one_view) ... ok
 test_views_cover_boundaries_and_have_bounded_cost (test_detection_views.ViewTests.test_views_cover_boundaries_and_have_bounded_cost) ... ok
-test_same_weights_new_settings_preserve_old_result_and_expose_new_signature (test_model_settings.ModelSettingsHistoryTests.test_same_weights_new_settings_preserve_old_result_and_expose_new_signature) ... 127.0.0.1 - - [05/Dec/2026 03:58:36] "POST /api/detect HTTP/1.1" 201 -
-127.0.0.1 - - [05/Dec/2026 03:58:36] "POST /api/scenes/c14a30360eae4ee987d8c493ca2a0add HTTP/1.1" 201 -
-127.0.0.1 - - [05/Dec/2026 03:58:36] "GET /api/status HTTP/1.1" 200 -
-127.0.0.1 - - [05/Dec/2026 03:58:37] "GET /api/status HTTP/1.1" 200 -
-127.0.0.1 - - [05/Dec/2026 03:58:37] "GET /api/scenes/c14a30360eae4ee987d8c493ca2a0add HTTP/1.1" 200 -
-127.0.0.1 - - [05/Dec/2026 03:58:37] "GET /api/export?format=csv HTTP/1.1" 200 -
+test_same_weights_new_settings_preserve_old_result_and_expose_new_signature (test_model_settings.ModelSettingsHistoryTests.test_same_weights_new_settings_preserve_old_result_and_expose_new_signature) ... 127.0.0.1 - - [05/Dec/2026 04:28:06] "POST /api/detect HTTP/1.1" 201 -
+127.0.0.1 - - [05/Dec/2026 04:28:06] "POST /api/scenes/49dc0667657d418e9190193e472cb61f HTTP/1.1" 201 -
+127.0.0.1 - - [05/Dec/2026 04:28:06] "GET /api/status HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 04:28:06] "GET /api/status HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 04:28:06] "GET /api/scenes/49dc0667657d418e9190193e472cb61f HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 04:28:06] "GET /api/export?format=csv HTTP/1.1" 200 -
 ok
-test_invalid_upload_and_unrelated_origin (test_project.AppTests.test_invalid_upload_and_unrelated_origin) ... 127.0.0.1 - - [05/Dec/2026 03:58:38] "POST /api/detect HTTP/1.1" 400 -
-127.0.0.1 - - [05/Dec/2026 03:58:38] "POST /api/detect HTTP/1.1" 403 -
+test_invalid_upload_and_unrelated_origin (test_project.AppTests.test_invalid_upload_and_unrelated_origin) ... 127.0.0.1 - - [05/Dec/2026 04:28:07] "POST /api/detect HTTP/1.1" 400 -
+127.0.0.1 - - [05/Dec/2026 04:28:07] "POST /api/detect HTTP/1.1" 403 -
 ok
-test_jpeg_and_png_then_save_reopen_export (test_project.AppTests.test_jpeg_and_png_then_save_reopen_export) ... 127.0.0.1 - - [05/Dec/2026 03:58:38] "POST /api/detect HTTP/1.1" 201 -
-127.0.0.1 - - [05/Dec/2026 03:58:38] "POST /api/detect HTTP/1.1" 201 -
-127.0.0.1 - - [05/Dec/2026 03:58:38] "GET /api/history HTTP/1.1" 200 -
-127.0.0.1 - - [05/Dec/2026 03:58:38] "POST /api/scenes/4217471f30624dcd9cc280c9109f2d62 HTTP/1.1" 201 -
-127.0.0.1 - - [05/Dec/2026 03:58:38] "POST /api/scenes/4217471f30624dcd9cc280c9109f2d62 HTTP/1.1" 201 -
-127.0.0.1 - - [05/Dec/2026 03:58:39] "GET /api/history HTTP/1.1" 200 -
-127.0.0.1 - - [05/Dec/2026 03:58:39] "GET /api/scenes/4217471f30624dcd9cc280c9109f2d62 HTTP/1.1" 200 -
-127.0.0.1 - - [05/Dec/2026 03:58:39] "GET /api/scenes/4217471f30624dcd9cc280c9109f2d62/photo HTTP/1.1" 200 -
-127.0.0.1 - - [05/Dec/2026 03:58:39] "GET /api/export?format=json&id=4217471f30624dcd9cc280c9109f2d62 HTTP/1.1" 200 -
-127.0.0.1 - - [05/Dec/2026 03:58:39] "GET /api/export?format=csv HTTP/1.1" 200 -
+test_jpeg_and_png_then_save_reopen_export (test_project.AppTests.test_jpeg_and_png_then_save_reopen_export) ... 127.0.0.1 - - [05/Dec/2026 04:28:07] "POST /api/detect HTTP/1.1" 201 -
+127.0.0.1 - - [05/Dec/2026 04:28:07] "POST /api/detect HTTP/1.1" 201 -
+127.0.0.1 - - [05/Dec/2026 04:28:07] "GET /api/history HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 04:28:08] "POST /api/scenes/e1fa5f41d7954436a8f90b97f2dfb3cf HTTP/1.1" 201 -
+127.0.0.1 - - [05/Dec/2026 04:28:08] "POST /api/scenes/e1fa5f41d7954436a8f90b97f2dfb3cf HTTP/1.1" 201 -
+127.0.0.1 - - [05/Dec/2026 04:28:08] "GET /api/history HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 04:28:08] "GET /api/scenes/e1fa5f41d7954436a8f90b97f2dfb3cf HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 04:28:08] "GET /api/scenes/e1fa5f41d7954436a8f90b97f2dfb3cf/photo HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 04:28:08] "GET /api/export?format=json&id=e1fa5f41d7954436a8f90b97f2dfb3cf HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 04:28:08] "GET /api/export?format=csv HTTP/1.1" 200 -
 ok
-test_editor_saves_a_box_and_a_negative_frame (test_project.DatasetTests.test_editor_saves_a_box_and_a_negative_frame) ... 127.0.0.1 - - [05/Dec/2026 03:58:39] "POST /api/item/0 HTTP/1.1" 200 -
-127.0.0.1 - - [05/Dec/2026 03:58:39] "POST /api/item/1 HTTP/1.1" 200 -
-127.0.0.1 - - [05/Dec/2026 03:58:39] "GET /api/item/0 HTTP/1.1" 200 -
-127.0.0.1 - - [05/Dec/2026 03:58:39] "GET /api/list HTTP/1.1" 200 -
+test_editor_saves_a_box_and_a_negative_frame (test_project.DatasetTests.test_editor_saves_a_box_and_a_negative_frame) ... 127.0.0.1 - - [05/Dec/2026 04:28:09] "POST /api/item/0 HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 04:28:09] "POST /api/item/1 HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 04:28:09] "GET /api/item/0 HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 04:28:09] "GET /api/list HTTP/1.1" 200 -
 ok
 test_minima_include_sixty_per_class_overall (test_project.DatasetTests.test_minima_include_sixty_per_class_overall) ... ok
 test_refuses_cross_split_series_and_missing_labels (test_project.DatasetTests.test_refuses_cross_split_series_and_missing_labels) ... ok
@@ -48,6 +50,6 @@ test_tiny_low_score_fruit_survives_when_crop_classifier_cannot_process_it (test_
 test_review_excludes_ambiguous_frames_and_does_not_mutate_source (test_robust.ReviewedValidationTests.test_review_excludes_ambiguous_frames_and_does_not_mutate_source) ... ok
 
 ----------------------------------------------------------------------
-Ran 26 tests in 3.816s
+Ran 28 tests in 4.105s
 
 OK
