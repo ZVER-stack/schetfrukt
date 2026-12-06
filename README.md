@@ -144,7 +144,7 @@ python tools/train_crop_classifier.py D:\data\recovery-crops D:\runs\recovery-re
 | Те же val, подготовленные копии | 58 | 0,8879 | 0,6582 | 0,8999 | 0,2414 |
 | Публичные обычные сцены | 102 | 0,7965 | 0,5343 | 0,8532 | 0,2843 |
 | Ранее известные сложные сцены | 13 | 0,6967 | 0,4675 | 0,8154 | 0,6923 |
-| Организаторский набор | Ожидается 100 | — | — | — | — |
+| [Набор организаторов](reports/fruit-vision/organizers/README.md) | 367 | 0,5980 | 0,3132 | 0,6697 | 0,7248 |
 
 \* mAP пересчитан **COCOeval по сохранённым выходам полного сервиса с отсечением confidence < 0,35**. Это AP по ранжированным оставшимся детекциям, а не прежний диагностический mAP сырого детектора от 0,001; прямое сравнение с ним некорректно. [Протокол и полный отчёт](reports/fruit-vision/metrics.json). Для отчёта организаторов укажите этот cutoff либо примените объявленный ими протокол.
 
@@ -167,7 +167,7 @@ python tools/train_crop_classifier.py D:\data\recovery-crops D:\runs\recovery-re
 .\.venv\Scripts\python.exe -X utf8 tools/evaluate_final.py --images D:\organizers\images --output reports/organizers-final
 ```
 
-Если передан эталон YOLO TXT, добавьте `--labels D:\organizers\labels`. Инструмент проверяет хеши, вызывает тот же путь предсказания, что и сайт, сохраняет `predictions.json`, `coco-predictions.json`, `image-index.json`, `report.json`. Пересчёт сохранённых выходов с эталоном: `--predictions <predictions.json> --output <новая папка>`. Результаты не перезаписываются. Без эталона метрики не выдумываются. Организаторский прогон на момент публикации не выполнен; результаты добавляются отдельно без изменения модели и ручного исправления предсказаний.
+Если передан эталон YOLO TXT, добавьте `--labels D:\organizers\labels`. Инструмент проверяет хеши, вызывает тот же путь предсказания, что и сайт, сохраняет `predictions.json`, `coco-predictions.json`, `image-index.json`, `report.json`. Пересчёт сохранённых выходов с эталоном: `--predictions <predictions.json> --output <новая папка>`. Результаты не перезаписываются. Без эталона метрики не выдумываются. Для набора организаторов опубликованы [метрики и предсказания](reports/fruit-vision/organizers/README.md).
 
 ## Тесты, демонстрация и ограничения
 

@@ -1,0 +1,67 @@
+{
+  "classes": {
+    "apple": {
+      "precision": 0.579185520361991,
+      "recall": 0.8050314465408805,
+      "f1": 0.6736842105263159,
+      "gt": 159,
+      "tp": 128,
+      "fp": 93,
+      "fn": 31,
+      "mae": 0.33242506811989103
+    },
+    "banana": {
+      "precision": 0.7586206896551724,
+      "recall": 0.7719298245614035,
+      "f1": 0.7652173913043477,
+      "gt": 171,
+      "tp": 132,
+      "fp": 42,
+      "fn": 39,
+      "mae": 0.1989100817438692
+    },
+    "pear": {
+      "precision": 0.5769230769230769,
+      "recall": 0.625,
+      "f1": 0.6,
+      "gt": 168,
+      "tp": 105,
+      "fp": 77,
+      "fn": 63,
+      "mae": 0.33787465940054495
+    },
+    "orange": {
+      "precision": 0.7422680412371134,
+      "recall": 0.5625,
+      "f1": 0.64,
+      "gt": 128,
+      "tp": 72,
+      "fp": 25,
+      "fn": 56,
+      "mae": 0.21525885558583105
+    }
+  },
+  "macro_f1": 0.6697254004576659,
+  "count_mae": 0.7247956403269755,
+  "iou": 0.5,
+  "confidence": 0.35,
+  "map50": 0.5980358014725988,
+  "map50_95": 0.3131651806964741,
+  "release": "v1.0.0",
+  "model_signature": "1aa58c4abae891ef01e1b56b20882837c2ba7dee17ae6d7e1708d1c6c91dfcfa",
+  "scored_images": 367,
+  "total_images": 367,
+  "complete": true,
+  "reference_objects": 626,
+  "prediction_objects": 674,
+  "images_with_box_errors": 185,
+  "exact_class_count_frames": 187,
+  "negative_frames_scored": 0,
+  "negative_frames_with_fp": 0,
+  "duplicate_scenes": [],
+  "ap_protocol": "COCOeval bbox, original image and category IDs, using only detections saved by the UI at the fixed release confidence.",
+  "device": "CPU, Intel Core i5-12450H, 3 Torch CPU threads",
+  "inference_ms_mean": 1072.7722070844686,
+  "inference_ms_median": 906.7,
+  "annotation_sha256": "c09e18bd015249651243c29e314e30f2c95c75c4097cf7d9ca35d99816dce8a6"
+}
